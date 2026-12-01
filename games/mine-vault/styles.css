@@ -183,3 +183,25 @@ dialog::backdrop { background: #0009; }
   .vault, .hosted .vault { padding-inline: .55rem; }
   .field, .controls { padding: .65rem; }
 }
+
+#open-settings, #rules button { padding-inline: .8rem; min-height: 48px; }
+#rules { padding: 0; }
+#rules-form {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: calc(100dvh - 2rem);
+  font-size: 14pt;
+  line-height: 1.45;
+}
+#rules-form > :is(header, footer), .rules-content { padding: 1rem; }
+#rules-form > header { border-bottom: 1px solid var(--line); align-items: center; }
+#rules-form > header h2 { font-size: 20pt; }
+#rules-form > footer { display: flex; justify-content: flex-end; border-top: 1px solid var(--line); }
+#rules-form > footer:has(button[hidden]) { display: none; }
+.rules-content { overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 1rem; }
+.rules-content :is(legend, label) { font-size: 14pt; font-weight: 700; }
+.rules-content legend { margin-block-end: .6rem; }
+.rules-content p { font-size: 12.75pt; color: var(--muted); }
+.rules-content label:not(:first-of-type) { margin-block-start: .55rem; }
+.rules-content :is(input, select) { min-height: 48px; }
+.rules-content dt, .rules-content #multiplier { font-size: 12.75pt; }

@@ -7811,3 +7811,20 @@ html.bingo-embedded-window[data-bingo-theme="classic"] body #app .app-shell.them
     text-overflow: clip !important;
   }
 }
+
+
+/* Keep settings readable across themes and when controls wrap on a phone. */
+html[data-bingo-theme] body #app .dealer-layout :is(.dealer-card, .game-setup-panel, .special-ball-settings, .bingo-schedule-editor, .bingo-prizes-editor) :is(label, legend, button, input:not([type=checkbox]), select) {
+  font-size: 14pt !important;
+  line-height: 1.35 !important;
+}
+html[data-bingo-theme] body #app .dealer-layout :is(.dealer-card, .game-setup-panel, .special-ball-settings, .bingo-schedule-editor, .bingo-prizes-editor) :is(p, small) {
+  font-size: 12.75pt !important;
+  line-height: 1.45 !important;
+}
+html[data-bingo-theme] body :is(.player-hall-controls, .daub-options-overlay) :is(button, label, select) {
+  font-size: 13pt !important;
+  line-height: 1.35 !important;
+  white-space: normal !important;
+}
+html[data-bingo-theme] body .daub-options-overlay :is(header, p) { font-size: 14pt; line-height: 1.4; }

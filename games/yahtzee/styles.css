@@ -478,3 +478,7 @@ a.btn {
     -webkit-overflow-scrolling: touch;
   }
 }
+
+
+#controls :is(span, button), #newGameBtn { font-size: 13.5pt; line-height: 1.4; }
+#controls button, #newGameBtn { min-height: 48px; }

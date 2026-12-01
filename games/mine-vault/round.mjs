@@ -1,6 +1,7 @@
 export const TILE_COUNT = 25;
 export const STARTING_BALANCE = 10_000;
 export const MAX_WAGER = 10_000;
+export const DEFAULT_RULES = { mineCount: 3, payoutRate: 99 };
 export const SAVE_KEY = "muhaCasino.mineVault.v1";
 
 function combinations(total, count) {
@@ -9,9 +10,14 @@ function combinations(total, count) {
   return result;
 }
 
-export function quote(wager, mines, gems) {
+export function validRules({ mineCount, payoutRate }) {
+  return Number.isInteger(mineCount) && mineCount >= 1 && mineCount < TILE_COUNT
+    && Number.isInteger(payoutRate) && payoutRate >= 1 && payoutRate <= 200;
+}
+
+export function quote(wager, mines, gems, payoutRate = DEFAULT_RULES.payoutRate) {
   if (gems === 0) return { multiplier: 1, payout: 0 };
-  const numerator = 99 * combinations(TILE_COUNT, gems);
+  const numerator = payoutRate * combinations(TILE_COUNT, gems);
   const denominator = 100 * combinations(TILE_COUNT - mines, gems);
   return {
     multiplier: numerator / denominator,
@@ -28,10 +34,12 @@ function randomBelow(limit) {
   return sample[0] % limit;
 }
 
-export function startRound(state, wager, mineCount) {
+export function startRound(state, wager) {
+  const rules = state.rules ?? DEFAULT_RULES;
+  const { mineCount, payoutRate } = rules;
   if (state.round?.outcome === "playing") return null;
   if (!Number.isSafeInteger(wager) || wager < 1 || wager > Math.min(state.balance, MAX_WAGER)) return null;
-  if (!Number.isInteger(mineCount) || mineCount < 1 || mineCount >= TILE_COUNT) return null;
+  if (!validRules(rules)) return null;
 
   const positions = Array.from({ length: TILE_COUNT }, (_, index) => index);
   for (let i = 0; i < mineCount; i++) {
@@ -39,10 +47,12 @@ export function startRound(state, wager, mineCount) {
     [positions[i], positions[swap]] = [positions[swap], positions[i]];
   }
   return {
+    ...state,
     balance: state.balance - wager,
     round: {
       id: crypto.getRandomValues(new Uint32Array(4)).join("-"),
       wager,
+      payoutRate,
       mines: positions.slice(0, mineCount),
       picks: [],
       hit: null,
@@ -54,8 +64,8 @@ export function startRound(state, wager, mineCount) {
 export function cashOut(state) {
   const { round } = state;
   if (round?.outcome !== "playing" || round.picks.length === 0) return null;
-  const { payout } = quote(round.wager, round.mines.length, round.picks.length);
-  return { balance: state.balance + payout, round: { ...round, outcome: "paid" } };
+  const { payout } = quote(round.wager, round.mines.length, round.picks.length, round.payoutRate);
+  return { ...state, balance: state.balance + payout, round: { ...round, outcome: "paid" } };
 }
 
 export function revealTile(state, index) {

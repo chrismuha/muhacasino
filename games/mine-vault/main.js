@@ -1,11 +1,15 @@
-import { cashOut, MAX_WAGER, quote, revealTile, SAVE_KEY, startRound, STARTING_BALANCE, TILE_COUNT } from "./round.mjs";
+import { cashOut, DEFAULT_RULES, MAX_WAGER, quote, revealTile, SAVE_KEY, startRound, STARTING_BALANCE, TILE_COUNT, validRules } from "./round.mjs";
 
 const find = (id) => document.getElementById(id);
 const balance = find("balance");
 const board = find("board");
 const status = find("status");
 const error = find("error");
-const settings = find("settings");
+const wagerSettings = find("wager-settings");
+const rulesDialog = find("rules");
+const rulesForm = find("rules-form");
+const payoutRate = find("payout-rate");
+const rulesError = find("rules-error");
 const wager = find("wager");
 const mineCount = find("mine-count");
 const play = find("play");
@@ -17,13 +21,15 @@ const multiplier = new Intl.NumberFormat(undefined, { maximumFractionDigits: 3 }
 const percent = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 1 });
 const showCredits = (cents) => credits.format(cents / 100);
 
-let state = { balance: STARTING_BALANCE, round: null };
+let state = { balance: STARTING_BALANCE, round: null, rules: DEFAULT_RULES };
 let saving = false;
 let storageAvailable = true;
 
 if (window.parent !== window) document.documentElement.classList.add("hosted");
-for (let count = 1; count < TILE_COUNT; count++) mineCount.add(new Option(String(count), count));
-mineCount.value = "3";
+for (let count = 1; count < TILE_COUNT; count++) {
+  const firstChance = percent.format((TILE_COUNT - count) / TILE_COUNT);
+  mineCount.add(new Option(`${count} ${count === 1 ? "mine" : "mines"} · ${firstChance}`, count));
+}
 
 const tiles = Array.from({ length: TILE_COUNT }, (_, index) => {
   const tile = document.createElement("button");
@@ -49,21 +55,13 @@ const tiles = Array.from({ length: TILE_COUNT }, (_, index) => {
 function render() {
   const { round } = state;
   const playing = round?.outcome === "playing";
-  const mines = Number(mineCount.value);
   const picks = round?.picks ?? [];
   const latest = round?.hit ?? picks.at(-1);
-  const displayedMines = round?.mines.length ?? mines;
+  const displayedMines = round?.mines.length ?? state.rules.mineCount;
 
   balance.textContent = showCredits(state.balance);
-  find("gem-count").textContent = `${picks.length} / ${TILE_COUNT - displayedMines} gems`;
-  const offer = round && round.outcome !== "lost" && picks.length
-    ? quote(round.wager, round.mines.length, picks.length) : null;
-  find("cash-value").textContent = offer ? showCredits(offer.payout) : "—";
-  find("multiplier").textContent = offer ? `${multiplier.format(offer.multiplier)}× wager` : "";
-  const safePicks = playing ? picks.length : 0;
-  const chanceMines = playing ? round.mines.length : mines;
-  find("chance-label").textContent = playing ? "Next gem chance" : "First gem chance";
-  find("chance").textContent = percent.format((TILE_COUNT - chanceMines - safePicks) / (TILE_COUNT - safePicks));
+  find("gem-count").textContent = `${picks.length} ${picks.length === 1 ? "gem" : "gems"} found`;
+  if (rulesDialog.open) renderRules();
 
   for (const [index, tile] of tiles.entries()) {
     const reveal = round?.hit === index ? "mine" : picks.includes(index) ? "gem" : "";
@@ -74,7 +72,7 @@ function render() {
     tile.tabIndex = playing ? 0 : -1;
   }
 
-  settings.disabled = playing || !storageAvailable;
+  wagerSettings.disabled = playing || !storageAvailable;
   play.hidden = playing;
   play.disabled = !storageAvailable || state.balance === 0;
   collect.hidden = !playing;
@@ -82,7 +80,7 @@ function render() {
   refill.hidden = playing || state.balance !== 0 || !storageAvailable;
 
   if (round?.outcome === "lost") status.textContent = `Mine hit. You lost ${showCredits(round.wager)} credits.`;
-  else if (round?.outcome === "paid") status.textContent = `Cashed out ${find("cash-value").textContent} credits.`;
+  else if (round?.outcome === "paid") status.textContent = `Cashed out ${showCredits(quote(round.wager, displayedMines, picks.length, round.payoutRate).payout)} credits.`;
   else if (playing && picks.length) status.textContent = `Gem found. Pick again or cash out.`;
   else if (playing) status.textContent = "Pick any tile to look for a gem.";
   else status.textContent = "Set your wager and start a round.";
@@ -90,13 +88,13 @@ function render() {
 
 function readState() {
   const saved = localStorage.getItem(SAVE_KEY);
-  if (saved === null) return { balance: STARTING_BALANCE, round: null };
-  const { balance: savedBalance, round } = JSON.parse(saved);
+  if (saved === null) return { balance: STARTING_BALANCE, round: null, rules: DEFAULT_RULES };
+  const { balance: savedBalance, round, rules = DEFAULT_RULES } = JSON.parse(saved);
   if (!Number.isSafeInteger(savedBalance) || savedBalance < 0 ||
       (round !== null && (!Array.isArray(round?.mines) || !Array.isArray(round?.picks)))) {
     throw new Error("Invalid Mine Vault save");
   }
-  return { balance: savedBalance, round };
+  return { balance: savedBalance, round, rules: rules && validRules(rules) ? rules : DEFAULT_RULES };
 }
 
 function showError(message) {
@@ -110,25 +108,25 @@ function restore() {
     storageAvailable = true;
     if (state.round) {
       wager.value = (state.round.wager / 100).toFixed(2);
-      mineCount.value = String(state.round.mines.length);
     }
   } catch {
     storageAvailable = false;
     showError("Play credits could not be loaded. Check browser storage and reload the game.");
   }
+  if (rulesDialog.open) loadRules();
   render();
 }
 
-function updateState(change) {
+function updateState(change, reportError = showError) {
   if (saving || !storageAvailable) return null;
   saving = true;
-  showError("");
+  reportError("");
   const expectedId = state.round?.id;
   const commit = () => {
     const current = readState();
     state = current;
     if (current.round?.id !== expectedId) {
-      showError("The round changed in another tab. Check the board and try again.");
+      reportError("The round changed in another tab. Check the board and try again.");
       return false;
     }
     const next = change(current);
@@ -141,7 +139,7 @@ function updateState(change) {
     try {
       return navigator.locks ? await navigator.locks.request(SAVE_KEY, commit) : commit();
     } catch {
-      showError("The change could not be saved. Check browser storage and try again.");
+      reportError("The change could not be saved. Check browser storage and try again.");
       return false;
     } finally {
       saving = false;
@@ -154,7 +152,7 @@ function wagerInCents() {
   return Math.round(wager.valueAsNumber * 100);
 }
 
-settings.addEventListener("click", (event) => {
+wagerSettings.addEventListener("click", (event) => {
   const action = event.target.dataset.wager;
   if (!action) return;
   const limit = Math.min(state.balance, MAX_WAGER);
@@ -163,19 +161,18 @@ settings.addEventListener("click", (event) => {
   const amount = { half: Math.floor(current / 2), double: current * 2, max: limit }[action];
   wager.value = (Math.max(1, Math.min(limit, amount)) / 100).toFixed(2);
 });
-mineCount.addEventListener("change", render);
+
 
 play.addEventListener("click", async () => {
   if (!wager.reportValidity()) return;
   const amount = wagerInCents();
-  const mines = Number(mineCount.value);
   if (!Number.isSafeInteger(amount) || amount < 1) return;
   const changed = await updateState((current) => {
     if (amount > current.balance) {
       showError("That wager exceeds your play credits. Enter a lower amount or use Max.");
       return null;
     }
-    return startRound(current, amount, mines);
+    return startRound(current, amount);
   });
   if (changed) tiles[0].focus({ preventScroll: true });
 });
@@ -186,7 +183,7 @@ collect.addEventListener("click", async () => {
 
 refill.addEventListener("click", async () => {
   const changed = await updateState((current) => current.balance === 0 && current.round?.outcome !== "playing"
-    ? { balance: STARTING_BALANCE, round: null } : null);
+    ? { ...current, balance: STARTING_BALANCE, round: null } : null);
   if (changed) play.focus({ preventScroll: true });
 });
 
@@ -199,6 +196,59 @@ board.addEventListener("keydown", (event) => {
   event.preventDefault();
   event.stopPropagation();
   tiles[(index + offset + TILE_COUNT) % TILE_COUNT].focus();
+});
+
+function loadRules() {
+  const { round, rules } = state;
+  const playing = round?.outcome === "playing";
+  mineCount.value = String(playing ? round.mines.length : rules.mineCount);
+  payoutRate.value = String(playing ? round.payoutRate ?? DEFAULT_RULES.payoutRate : rules.payoutRate);
+}
+
+function renderRules() {
+  const { round } = state;
+  const playing = round?.outcome === "playing";
+  if (playing) loadRules();
+  const safePicks = playing ? round.picks.length : 0;
+  const rules = { mineCount: Number(mineCount.value), payoutRate: payoutRate.valueAsNumber };
+  const amount = playing ? round.wager : wagerInCents();
+  const offer = validRules(rules) && Number.isSafeInteger(amount) && amount > 0 && (!playing || safePicks > 0)
+    ? quote(amount, rules.mineCount, playing ? safePicks : 1, rules.payoutRate) : null;
+  find("chance-label").textContent = playing ? "Next gem chance" : "First gem chance";
+  find("chance").textContent = percent.format((TILE_COUNT - rules.mineCount - safePicks) / (TILE_COUNT - safePicks));
+  find("cash-label").textContent = playing ? "Cash-out value" : "First gem payout";
+  find("cash-value").textContent = offer ? `${showCredits(offer.payout)} credits` : "—";
+  find("multiplier").textContent = offer ? `${multiplier.format(offer.multiplier)}× wager` : "";
+  find("rules-locked").hidden = !playing;
+  find("rule-inputs").disabled = playing || !storageAvailable;
+  find("save-rules").hidden = playing || !storageAvailable;
+}
+
+function showRulesError(message) {
+  rulesError.textContent = message;
+  rulesError.hidden = !message;
+}
+
+find("open-settings").addEventListener("click", () => {
+  loadRules();
+  showRulesError("");
+  rulesDialog.showModal();
+  renderRules();
+});
+find("close-settings").addEventListener("click", () => rulesDialog.close());
+rulesForm.addEventListener("input", renderRules);
+rulesForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const rules = { mineCount: Number(mineCount.value), payoutRate: payoutRate.valueAsNumber };
+  if (!validRules(rules)) return;
+  const changed = await updateState((current) => {
+    if (current.round?.outcome === "playing") {
+      showRulesError("Finish the active round before changing its settings.");
+      return null;
+    }
+    return { ...current, rules };
+  }, showRulesError);
+  if (changed) rulesDialog.close();
 });
 
 find("show-notes").addEventListener("click", () => notes.showModal());

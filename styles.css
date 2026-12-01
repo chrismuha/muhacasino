@@ -1017,39 +1017,20 @@ body.game-open .game-view.toolbar-collapsed .game-load-state { inset-block-start
 html { scrollbar-gutter: auto; }
 #launcher { width: 100%; margin-inline: auto; }
 
-.card-deal, .deal-slide { --deal-title-red: #ff8e88; }
-
-.card-deal {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  border-color: #3e6758;
-  background: #10241e;
-}
-
 .card-deal .card-visual {
-  position: relative;
-  min-height: 95px;
-  background:
-    center / contain no-repeat url('games/monopoly-deal/assets/cover.jpg'),
-    radial-gradient(ellipse at center, #34654e, #152e26 75%);
+  background: center 44% / cover no-repeat url('games/monopoly-deal/assets/cover.jpg') #10241e;
 }
 
 .card-deal .mini-reels, .card-deal .card-visual i { display: none; }
 
 .card-deal .card-details {
-  position: relative;
-  padding: 15px 64px 17px 19px;
-  border-top: 1px solid #3e6758;
-  background: #10241e;
+  background: linear-gradient(transparent, #071410eb 68%, #071410);
 }
 
-.card-deal .card-details strong {
-  min-height: 0;
-  color: var(--deal-title-red);
-}
+.card-deal .card-details strong { color: #fff; }
 
 .deal-slide { background: #10241e; }
-.deal-slide .hero-content h1 em { color: var(--deal-title-red); background: none; }
+.deal-slide .hero-content h1 em { color: #ff8e88; background: none; }
 
 .deal-slide .deal-art {
   inset: 0;
@@ -1072,9 +1053,60 @@ html { scrollbar-gutter: auto; }
 }
 
 @media (max-width: 620px) {
-  .card-deal .card-details { padding: 7px 7px 9px; }
   .game-card.card-deal .card-details small { font-size: clamp(8pt, 2.45vw, 9pt); }
-  .card-deal .card-play { top: 7px; bottom: auto; }
+}
+
+.vault-slide {
+  background: radial-gradient(ellipse at 78% 38%, #20604e, #102822 45%, #071813 80%);
+}
+.vault-slide .hero-content h1 em { color: #a3f4ca; background: none; }
+
+.vault-hero-art {
+  right: max(6vw, calc((100vw - 1300px) / 2));
+  bottom: 12%;
+  width: min(37vw, 480px);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 12px);
+  padding: clamp(8px, 2vw, 24px);
+  border: 1px solid #659886;
+  border-radius: clamp(18px, 3vw, 36px);
+  background: #142923;
+  box-shadow: 0 24px 85px #04110ed9;
+  transform: rotate(-7deg);
+}
+.vault-hero-art span {
+  display: grid;
+  place-items: center;
+  border: 1px solid #4b7566;
+  border-radius: clamp(4px, 1vw, 12px);
+  background: #2b4942;
+  box-shadow: inset 0 -3px 0 #0003;
+}
+.vault-hero-gem::before {
+  content: "";
+  width: 58%;
+  aspect-ratio: 1;
+  background: conic-gradient(from 45deg, #9abfaf 0 25%, #537868 0 50%, #6d9685 0 75%, #baddcb 0);
+  clip-path: polygon(50% 0, 96% 32%, 80% 76%, 50% 100%, 20% 76%, 4% 32%);
+}
+.vault-hero-art .vault-hero-pick {
+  background: #286b54;
+  border-color: #9dffd1;
+  box-shadow: inset 0 0 0 2px #9dffd1, 0 0 20px #81ffc08c;
+}
+.vault-hero-pick::before {
+  background: conic-gradient(from 45deg, #adffce 0 25%, #68c197 0 50%, #c6fbe5 0 75%, #edfff4 0);
+}
+
+@media (max-width: 620px) {
+  .vault-hero-art {
+    right: 8vw;
+    bottom: 7%;
+    width: min(66vw, 37svh, 310px);
+    opacity: .7;
+  }
 }
 
 .new-game-badge{position:absolute;z-index:3;top:16px;right:16px;padding:5px 9px;border-radius:20px;background:#ffe297;color:#173f31;font-size:8.25pt;font-weight:900;letter-spacing:1px;box-shadow:0 3px 12px #0005}

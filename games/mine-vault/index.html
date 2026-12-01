@@ -28,9 +28,9 @@
     </section>
 
     <section class="controls" aria-labelledby="round-title">
-      <h2 id="round-title">Your Round</h2>
-      <fieldset id="settings">
-        <legend class="sr-only">Round settings</legend>
+      <div class="field-heading"><h2 id="round-title">Your Round</h2><button id="open-settings" type="button" aria-haspopup="dialog">Settings</button></div>
+      <fieldset id="wager-settings">
+        <legend class="sr-only">Wager</legend>
         <label for="wager">Wager (credits)</label>
         <div class="wager-row">
           <input id="wager" type="number" required min="0.01" max="100" step="0.01" inputmode="decimal" value="1.00">
@@ -38,13 +38,7 @@
           <button type="button" data-wager="double" aria-label="Double wager">2×</button>
           <button type="button" data-wager="max">Max</button>
         </div>
-        <label for="mine-count">Mines</label>
-        <select id="mine-count"></select>
       </fieldset>
-      <dl class="round-values">
-        <div><dt>Cash-out value</dt><dd><span id="cash-value">—</span><small id="multiplier"></small></dd></div>
-        <div><dt id="chance-label">First gem chance</dt><dd id="chance">88%</dd></div>
-      </dl>
       <button id="play" class="primary" type="button">Start Round</button>
       <button id="cash-out" class="primary" type="button" hidden>Cash Out</button>
       <button id="refill" type="button" hidden>Refill Play Credits</button>
@@ -57,6 +51,30 @@
     </section>
   </main>
 
+  <dialog id="rules" aria-labelledby="rules-title">
+    <form id="rules-form">
+      <header class="field-heading"><h2 id="rules-title">Game Settings</h2><button type="button" id="close-settings" autofocus>Close</button></header>
+      <div class="rules-content">
+        <p id="rules-locked" hidden>The odds and payouts are locked for this round.</p>
+        <fieldset id="rule-inputs">
+          <legend>Odds and payouts</legend>
+          <label for="mine-count">Mines and first gem chance</label>
+          <select id="mine-count" aria-describedby="mine-hint"></select>
+          <p id="mine-hint">More mines lower the chance of finding a gem and increase the payout for a safe pick.</p>
+          <label for="payout-rate">Payout rate (%)</label>
+          <input id="payout-rate" type="number" min="1" max="200" step="1" required inputmode="numeric" aria-describedby="payout-hint">
+          <p id="payout-hint">99% is the default. The payout is the wager times this rate divided by the chance of finding that many gems in a row, rounded down to 0.01 credit.</p>
+        </fieldset>
+        <dl class="round-values">
+          <div><dt id="chance-label">First gem chance</dt><dd id="chance"></dd></div>
+          <div><dt id="cash-label">First gem payout</dt><dd><span id="cash-value"></span><small id="multiplier"></small></dd></div>
+        </dl>
+        <p id="rules-error" role="alert" hidden></p>
+      </div>
+      <footer><button class="primary" id="save-rules" type="submit">Save Settings</button></footer>
+    </form>
+  </dialog>
+
   <dialog id="notes" aria-labelledby="notes-title">
     <div class="notes-content">
       <h2 id="notes-title">What’s New in Mine Vault</h2>
@@ -65,11 +83,12 @@
       <h4><span aria-hidden="true">◆</span> Gameplay</h4>
       <ul>
         <li>Choose a wager and a mine count, then uncover gems and cash out in simulated credits.</li>
+        <li>Moved gem chances and payout previews into Settings, with saved mine counts and configurable payout rates that lock during a round.</li>
         <li>Resume your saved round and balance after leaving the game.</li>
       </ul>
       <h4><span aria-hidden="true">▦</span> Interface and accessibility</h4>
       <ul>
-        <li>Brighten the latest pick, dim earlier picks, and keep every unopened tile colored and blank.</li>
+        <li>Brighten the latest pick, dim earlier picks, and keep every unopened tile colored and blank.</li><li>Feature Mine Vault on the home-page carousel with a preview of its tile board and a Play now button.</li>
       </ul>
       <a href="../../about.html#mine-vault" target="_blank" rel="noopener">Release history</a>
       <form method="dialog"><button type="submit" autofocus>Done</button></form>

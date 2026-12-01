@@ -1072,26 +1072,26 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 
 .settings-panel .settings-page-title {
   margin-block: 7px 2px !important;
-  font-size: clamp(12.75pt, 2.5vw, 17.25pt) !important;
+  font-size: clamp(18pt, 3vw, 22pt) !important;
   font-weight: 950 !important;
   line-height: 1.08;
 }
 
 .settings-panel .settings-page-count {
   color: color-mix(in srgb, var(--text, #eef4ff) 82%, var(--accent, #7df9ff)) !important;
-  font-size: clamp(9pt, 1.5vw, 10.5pt) !important;
+  font-size: 12pt !important;
   font-weight: 850 !important;
 }
 
 .settings-panel :is(label, .select label, .checkbox-setting, .credit-controls > label) {
-  font-size: clamp(9.75pt, 1.6vw, 12pt) !important;
+  font-size: 14pt !important;
   font-weight: 800 !important;
-  line-height: 1.22 !important;
+  line-height: 1.35 !important;
 }
 
 .settings-panel :is(small, .overlay-note, .muted, .jackpot-config-setting > small, .slot-wheel-setting small, .slot-withdrawal-setting small) {
   color: color-mix(in srgb, var(--text, #eef4ff) 82%, var(--muted, #8d98b3)) !important;
-  font-size: clamp(9pt, 1.35vw, 10.5pt) !important;
+  font-size: 12.75pt !important;
   font-weight: 650 !important;
   line-height: 1.35 !important;
   opacity: 1 !important;
@@ -1142,12 +1142,12 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
   width: 100% !important;
   min-width: 0 !important;
   max-width: 100% !important;
-  min-height: 42px !important;
+  min-height: 48px !important;
   padding-inline: 12px 32px !important;
   border: 2px solid color-mix(in srgb, var(--accent, #7df9ff) 62%, var(--text, #fff)) !important;
   color: var(--text, #eef4ff) !important;
   background: color-mix(in srgb, var(--card, #121828) 84%, var(--text, #fff) 16%) !important;
-  font-size: clamp(10.5pt, 1.6vw, 12.75pt) !important;
+  font-size: 14pt !important;
   font-weight: 800 !important;
 }
 
@@ -1182,7 +1182,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 }
 
 .settings-panel .settings-stage > :is(p, .stat):not(.overlay-note):not(.auto-spin-countdown) {
-  font-size: clamp(11.25pt, 1.8vw, 13.5pt) !important;
+  font-size: 14pt !important;
   font-weight: 750 !important;
   line-height: 1.35 !important;
 }
@@ -1200,16 +1200,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 }
 
 @media (max-width: 560px) {
-  .settings-panel :is(label, .select label, .checkbox-setting, .credit-controls > label) {
-    font-size: 9.75pt !important;
-  }
-  .settings-panel :is(small, .overlay-note, .muted, .jackpot-config-setting > small) {
-    font-size: 9pt !important;
-  }
-  .settings-panel select {
-    padding-inline: 10px 26px !important;
-    font-size: clamp(9pt, 4vw, 12pt) !important;
-  }
+  .settings-panel select { padding-inline: 10px 26px !important; }
   .settings-panel .settings-stage > .auto-spin-countdown {
     min-height: 60px;
     padding: 11px 13px !important;
@@ -1735,7 +1726,9 @@ body:not(.cabinet-game-surface) .bet-presets > .bet-preset{overflow:hidden;font-
 body:not(.cabinet-game-surface) .overlay-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
 body:not(.cabinet-game-surface) .overlay-head :is(h2,h3){min-width:0;white-space:normal;overflow-wrap:break-word}
 body:not(.cabinet-game-surface) .overlay-head .overlay-close{flex:0 0 auto;width:auto;min-width:64px;min-height:44px;padding:8px 12px}
-.settings-panel .settings-toolbar :is(button,select){min-width:0;min-height:44px;padding:8px;font-size:10.5pt;white-space:normal}
+.settings-panel .settings-toolbar :is(button,select){min-width:0;min-height:48px;padding:8px;font-size:13pt;white-space:normal}
+.settings-panel .overlay-head :is(h2,h3){font-size:20pt}
+.settings-panel .overlay-head button{font-size:13pt}
 .settings-panel :is(.settings-stage,.settings-pin-row,.settings-toolbar){min-width:0}
 .settings-stage :is(input,select){min-width:0;max-width:100%;box-sizing:border-box}
 .settings-stage :is(.slot-wheel-setting,.jackpot-config-setting){overflow-wrap:break-word}

@@ -848,3 +848,8 @@ a.btn {
     -webkit-overflow-scrolling: touch;
   }
 }
+
+
+.deck-area .hint, .actions .a-btn { font-size: 13.5pt; line-height: 1.4; }
+.deck-area .hint { color: #d2dce9; }
+.actions .a-btn { min-height: 48px; }

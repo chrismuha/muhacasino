@@ -847,7 +847,7 @@ window.addEventListener("popstate", () => {
 });
 
 syncFeaturedLayout();
-showSlide(0);
+showSlide(Math.max(0, slides.findIndex((slide) => slide.dataset.heroGame === "mine-vault")));
 restartSlider();
 const requestedGame = window.location.hash.slice(1);
 if (games[requestedGame]) launchGame(requestedGame, false);

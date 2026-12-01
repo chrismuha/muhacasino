@@ -1196,3 +1196,10 @@ body.is-finished .game-over-controls > :is(button, a) {
   font-size: 12pt;
   font-weight: 750;
 }
+
+
+#appearance-dialog .wizard-heading h2 { font-size: 21pt; }
+#appearance-dialog :is(label, legend, button, input, select, .preset-label) { font-size: 14pt; line-height: 1.35; }
+#appearance-dialog :is(p, small, #hex-help) { font-size: 13pt; line-height: 1.5; }
+#appearance-dialog :is(button, input:not([type=checkbox]), select) { min-height: 48px; }
+#appearance-dialog .preset-label { white-space: normal; overflow-wrap: anywhere; }

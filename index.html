@@ -14,7 +14,7 @@
   <link rel="icon" href="icons/casino-mark-v5.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/casino-touch-v5.png" sizes="180x180">
   <link rel="manifest" href="manifest.webmanifest?v=20261104-deal-controls-v122">
-  <link rel="stylesheet" href="styles.css?build=deal-cover-contrast">
+  <link rel="stylesheet" href="styles.css?build=featured-mine-vault">
   <link rel="stylesheet" href="safe-area.css?build=centered-game-header">
   <link rel="stylesheet" href="featured-layout.css?build=deal-cover-contrast">
 </head>
@@ -42,6 +42,24 @@
 
     <section id="featured" class="hero" aria-label="Featured games">
       <div id="heroTrack" class="hero-track">
+        <article class="hero-slide vault-slide" data-hero-game="mine-vault">
+          <div class="hero-content">
+            <p class="eyebrow">New game</p>
+            <h1><span class="hero-title-line">Mine</span><em class="hero-title-line">Vault</em></h1>
+            <p>Uncover gems to raise your payout. Cash out in play credits before you hit a mine.</p>
+            <div class="hero-actions">
+              <button class="primary-button" type="button" data-game="mine-vault">▶ Play now</button>
+              <a class="secondary-button" href="#games">View all games</a>
+            </div>
+          </div>
+          <div class="hero-art vault-hero-art" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span class="vault-hero-gem"></span><span></span><span></span><span></span>
+              <span></span><span class="vault-hero-gem"></span><span></span><span></span><span></span>
+              <span></span><span></span><span class="vault-hero-gem"></span><span class="vault-hero-gem vault-hero-pick"></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </article>
         <article class="hero-slide deal-slide" data-hero-game="monopoly-deal">
           <div class="hero-content">
             <p class="eyebrow">At the table · 2–4 players</p>
@@ -294,8 +312,8 @@
 
   <script src="interaction-lock.js?build=20260811-horizontal-rails"></script>
   <script src="components/new-game-badge.js?build=20261106-badge-v152"></script>
-  <script src="launcher.js?build=mine-vault"></script>
+  <script src="launcher.js?build=featured-mine-vault"></script>
   <script src="pwa.js?build=20261104-deal-controls-v122"></script>
-<script type="module" src="./shared-help/suite-help.js?build=mine-vault"></script>
+<script type="module" src="./shared-help/suite-help.js?build=mine-vault-settings"></script>
 </body>
 </html>

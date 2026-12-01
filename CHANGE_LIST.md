@@ -8,6 +8,7 @@
 - Advanced all four slots to v1.5. Press Spin to start and Stop to reveal the current result early.
 - Choose a wager and a mine count, then uncover gems and cash out in simulated credits.
 - Low hands refill to at least five cards when drawing at the start of a turn or with Pass Go, drawing the usual two when that already reaches five. Empty hands draw five, and seven remains the end-of-turn limit. Automatic dealing adds the cards immediately; manual dealing requires one deck tap per owed card. This minimum-five refill is a house rule; standard rules draw two unless the hand is empty.
+- Moved gem chances and payout previews into Settings, with saved mine counts and configurable payout rates that lock during a round.
 - Multicolor Wilds now have a 15M cash value in new and saved deals. They can be banked for one play, used for payments, or played in any color, including completing a set together.
 - Resume your saved round and balance after leaving the game.
 - Reveal Winnings is available in every slot. It shows each result immediately and resolves bonuses automatically using existing odds and awards.
@@ -30,10 +31,15 @@
 - Dark Blue is now the default table background. Choose the original, brighter Blue in the Settings controls.
 - Discard stays hidden when no hand card is selected. Selecting cards restores Discard and its selected-card count.
 - Elapsed game time keeps counting when focus moves into the casino game and resumes on touch or keyboard interaction. It pauses while the browser tab or window is inactive, resumes on return, and preserves paused time across reloads.
+- Enlarged labels and controls in Hall settings, Dealer forms, and dauber options.
+- Enlarged move buttons and card hints in Sorry! and the game controls and status text in Yahtzee.
+- Feature Mine Vault on the home-page carousel with a preview of its tile board and a Play now button.
 - Game controls fill the phone game area, with a fixed Done button and a scrollable control list.
 - Game guide uses compact navigation and one scrollable area for rules and release notes. A topic index links to rules, and display details and past releases can expand. Release categories use plain-text headings.
 - Game Settings displays option names in title case, with short connecting words such as “and” kept lowercase.
 - Game summary opens from the victory prompt, and its History button matches the text size of New game and Game Library.
+- Larger Game Settings text and taller controls make preferences and table colors easier to read.
+- Larger Settings text and taller inputs make odds, options, and descriptions easier to read on phones and desktops.
 - Neon Slots uses square-top reel tiles, award chips, and jackpot badges with small rounded bottom corners. Winning symbols have an inset outline.
 - New game setup uses your selected table background color and keeps scrolling instructions clear of the panel edges.
 - Phone Bank, Play, Flip, Discard, and Pass controls retain 48-pixel circles. Normal phone play uses compact labels in two columns at widths of at least 390 pixels; enlarged reading views keep larger labels. Browsing keeps all action slots in place with unavailable actions dimmed and explained, so card options do not shift the center preview or hand.
@@ -45,7 +51,7 @@
 - Property rent rows use evenly spaced round dots with consistent proportions in thumbnails, hand cards, and center previews, matching the enlarged card artwork.
 - Redesigned New game with aligned headers, consistent field sizes, a visible step indicator, and a fixed navigation row across Players, Names, and Review. Only the form content scrolls above the keyboard, without shrinking labels or hiding instructions. Switching opponent modes keeps Players in place and clears generated computer names from human seats.
 - Redesigned the Comfortable table colors panel with a fully contained heading, a responsive swatch grid, and a clear selected-color indicator. Dialogs dim the selected background across the game canvas without adding a blue tint.
-- Redesigned the featured panel and library card for Monopoly Deal with brighter red titles over dark backgrounds.
+- Redesigned the library card for Monopoly Deal with full-bleed cover art and a white title over a dark gradient.
 - Reduced the casino header arrows to compact artwork while preserving their existing navigation controls and touch targets.
 - Reveal Winnings keeps the result panel and text positions steady across losses, wins, and free-spin awards.
 - Settings descriptions are centered and padded, and multiline win messages scroll with the phone reel area.
