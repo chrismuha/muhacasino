@@ -917,7 +917,6 @@ html { scrollbar-gutter: auto; }
   border-radius: var(--cabinet-radius);
   background: linear-gradient(145deg, var(--card-accent), var(--cabinet-metal) 36%, var(--cabinet-panel) 90%);
   box-shadow: inset 0 0 0 3px var(--cabinet-panel), 0 14px 22px #08061188;
-  transform: rotate(-5deg);
 }
 
 .slot-card-marquee {
@@ -955,7 +954,9 @@ html { scrollbar-gutter: auto; }
   line-height: 1;
 }
 
-.slot-card-reels > span:nth-child(n+4):nth-child(-n+6) {
+.slot-card-reels > .featured-reel-cell { display: none; }
+
+.slot-card-reels > .slot-card-highlight {
   box-shadow: inset 0 0 0 2px var(--cabinet-metal);
 }
 
@@ -983,10 +984,10 @@ html { scrollbar-gutter: auto; }
 
 .slot-card-coin {
   position: absolute;
-  top: 53%;
-  right: 6%;
+  top: 47%;
+  right: 4%;
   display: grid;
-  width: 26%;
+  width: 34%;
   aspect-ratio: 1;
   place-items: center;
   border: 3px double #fff2a3;
@@ -994,14 +995,12 @@ html { scrollbar-gutter: auto; }
   background: radial-gradient(circle at 35% 23%, #fff1ad, #dba63a 57%, #935019);
   color: #713f0f;
   box-shadow: 3px 5px #754919, 5px 10px 15px #06170f99;
-  font-size: 28pt;
+  font-size: 36pt;
   font-weight: 900;
   line-height: 1;
-  transform: rotate(16deg);
 }
 
 .card-neon .slot-card-cabinet {
-  transform: rotate(5deg);
   box-shadow: inset 0 0 0 3px #36225d, 0 0 20px #f23bcdaa, 0 12px 28px #110a32;
 }
 
@@ -1009,7 +1008,7 @@ html { scrollbar-gutter: auto; }
   border-radius: 3px;
 }
 
-.slot-card-reels > .neon-card-wild:nth-child(5) {
+.slot-card-reels > .neon-card-wild {
   z-index: 1;
   background: radial-gradient(#fff4a5, #eb765b 50%, #a33180 86%);
   color: #3c1037;
@@ -1018,18 +1017,13 @@ html { scrollbar-gutter: auto; }
   font-weight: 900;
 }
 
-.card-penny .slot-card-cabinet { transform: rotate(-8deg); }
-
 .penny-card-coin {
   position: absolute;
-  top: 51%;
-  right: 0;
-  width: 31%;
-  transform: rotate(15deg);
+  top: 40%;
+  right: 1%;
+  width: 42%;
   filter: drop-shadow(3px 7px 5px #4e231a99);
 }
-
-.card-treasure .slot-card-cabinet { transform: rotate(4deg); }
 
 .slot-card-reels > .treasure-card-gem {
   color: #006f4e;
@@ -1039,15 +1033,14 @@ html { scrollbar-gutter: auto; }
 
 .treasure-card-pot {
   position: absolute;
-  top: 59%;
-  left: 3%;
-  width: 25%;
+  top: 53%;
+  right: 4%;
+  width: 34%;
   aspect-ratio: 1.24;
   border: 2px solid #977043;
   border-radius: 27% 27% 44% 44% / 35% 35% 65% 65%;
   background: radial-gradient(ellipse at 34% 20%, #8b624b, #3c2940 55%, #231e31 88%);
   box-shadow: 4px 7px 10px #0a1916bb;
-  transform: rotate(-8deg);
 }
 
 .treasure-card-pot::before {
@@ -1080,7 +1073,6 @@ html { scrollbar-gutter: auto; }
   border-radius: 10px;
   background: linear-gradient(135deg, #fff4d9, #e8c59b);
   box-shadow: 3px 6px #915952, 9px 15px 20px #351622a8;
-  transform: rotate(-11deg);
 }
 
 .sorry-card-track {
@@ -1169,18 +1161,17 @@ html { scrollbar-gutter: auto; }
   font-size: 25pt;
   font-weight: 950;
   line-height: 1;
-  transform: rotate(14deg);
 }
 
 @media (max-width: 600px) {
   :where(.game-rail) .slot-card-cabinet { top: 9%; height: 52%; border-width: 1px; }
   :where(.game-rail) .slot-card-reels { gap: 1px; padding: 2px; border-radius: 3px; }
   :where(.game-rail) .slot-card-reels > span { font-size: 9pt; }
-  :where(.game-rail) .slot-card-reels > span:nth-child(n+4):nth-child(-n+6) { box-shadow: inset 0 0 0 1px var(--cabinet-metal); }
-  :where(.game-rail) .slot-card-reels > .neon-card-wild:nth-child(5), :where(.game-rail) .slot-card-reels > .treasure-card-gem { font-size: 11pt; }
-  :where(.game-rail) .slot-card-coin { top: 48%; border-width: 2px; font-size: 12pt; }
-  :where(.game-rail) .penny-card-coin { top: 47%; }
-  :where(.game-rail) .treasure-card-pot { top: 50%; }
+  :where(.game-rail) .slot-card-reels > .slot-card-highlight { box-shadow: inset 0 0 0 1px var(--cabinet-metal); }
+  :where(.game-rail) .slot-card-reels > .neon-card-wild, :where(.game-rail) .slot-card-reels > .treasure-card-gem { font-size: 11pt; }
+  :where(.game-rail) .slot-card-coin { top: 37%; border-width: 2px; font-size: 14pt; }
+  :where(.game-rail) .penny-card-coin { top: 34%; }
+  :where(.game-rail) .treasure-card-pot { top: 45%; }
   :where(.game-rail) .sorry-card-board { top: 13%; height: 51%; border-radius: 5px; }
   :where(.game-rail) .sorry-card-home, :where(.game-rail) .sorry-card-draw { font-size: 10pt; }
   :where(.game-rail) .sorry-card-draw { top: 45%; }
@@ -1206,7 +1197,6 @@ html { scrollbar-gutter: auto; }
   border-radius: 9%;
   background: linear-gradient(140deg, #254d3e, #081f19);
   box-shadow: inset 0 0 0 3px #c4ffe21a, 0 18px 28px #00120be0;
-  transform: rotate(-9deg);
 }
 
 .vault-card-board > span {
@@ -1275,7 +1265,6 @@ html { scrollbar-gutter: auto; }
   color: #50212b;
   box-shadow: 0 12px 25px #280810b3, 5px 5px 0 #b99a70;
   font-size: 9pt;
-  transform: rotate(12deg);
 }
 
 .yahtzee-card-sheet > b {
@@ -1313,14 +1302,13 @@ html { scrollbar-gutter: auto; }
     radial-gradient(circle at 72% 72%, #57313a 0 7%, transparent 8%),
     linear-gradient(145deg, #fffaf0, #f2d5a4);
   box-shadow: inset 0 -4px #98694242, 0 8px 13px #25080f99;
-  transform: rotate(var(--die-angle));
 }
 
-.yahtzee-card-dice > :nth-child(1) { --die-top: 0%; --die-left: 4%; --die-angle: -18deg; }
-.yahtzee-card-dice > :nth-child(2) { --die-top: 18%; --die-left: 43%; --die-angle: 11deg; }
-.yahtzee-card-dice > :nth-child(3) { --die-top: 47%; --die-left: 0%; --die-angle: 12deg; }
-.yahtzee-card-dice > :nth-child(4) { --die-top: 53%; --die-left: 34%; --die-angle: -12deg; }
-.yahtzee-card-dice > :nth-child(5) { --die-top: 59%; --die-left: 68%; --die-angle: 16deg; }
+.yahtzee-card-dice > :nth-child(1) { --die-top: 0%; --die-left: 4%; }
+.yahtzee-card-dice > :nth-child(2) { --die-top: 18%; --die-left: 43%; }
+.yahtzee-card-dice > :nth-child(3) { --die-top: 47%; --die-left: 0%; }
+.yahtzee-card-dice > :nth-child(4) { --die-top: 53%; --die-left: 34%; }
+.yahtzee-card-dice > :nth-child(5) { --die-top: 59%; --die-left: 68%; }
 
 .card-bingo .card-visual {
   background:
@@ -1344,7 +1332,6 @@ html { scrollbar-gutter: auto; }
   color: #272052;
   font: 750 11.5pt/1 system-ui, sans-serif;
   box-shadow: 0 12px 24px #08052d99, 5px 6px 0 #b2a1d2;
-  transform: rotate(-11deg);
 }
 
 .bingo-card-ticket > * {
@@ -1400,12 +1387,11 @@ html { scrollbar-gutter: auto; }
 }
 
 .bingo-card-ball b { font-size: 17pt; }
-.bingo-card-ball-one { top: 47%; right: 7%; transform: rotate(14deg); }
+.bingo-card-ball-one { top: 47%; right: 7%; }
 .bingo-card-ball-two {
   top: 59%;
   right: 22%;
   width: 21%;
-  transform: rotate(-15deg);
   background: radial-gradient(circle at 31% 23%, #9cffff, #4193cf 43%, #22457e 82%);
 }
 

@@ -1,6 +1,35 @@
 # Change List
 
-## Current version — TBD
+## Muha Casino Home v1.0.0 — TBD
+
+### Artwork and layout
+
+- Aligned the Big Money Deluxe cabinet and payout board with the other featured slot artwork.
+- Enlarged the penny and pot of gold artwork in the library and category cards.
+- Enlarged the reel symbols on featured slot slides.
+- Featured game cards fill the screen, with artwork, titles, subtitles, and play controls drawn from the library cards.
+- Matched the Big Money Deluxe featured artwork to its five-by-five cash payout board and reduced the corner coin.
+- Matched the five-by-five reel layout of all four slots in the featured slider.
+- Matched the size of all four featured slot corner symbols to Muha Bingo’s B12 ball.
+- Moved the Treasure Pots pot to the lower right on featured, library, and category cards.
+- Standardized title and subtitle sizes across game cards in the library and category lists.
+- Straightened the game artwork on featured, library, and category cards.
+
+### Game selection
+
+- Added Sorry! and Yahtzee to the featured slider so all nine games appear there.
+- Alphabetized game choices in the library, category lists, preview menu, guides, release history, and featured slider. The slider starts with Big Money Deluxe, Mine Vault, and Monopoly Deal.
+- Featured slider buttons show game names, and mouse dragging in the slider and game library stops when the button is released.
+- Muha Bingo uses its full game name in the slider, library, preview, and guide navigation.
+
+### Help and navigation
+
+- Added a compact Bug Report button with a bug icon inside Help that opens the issue-report instructions and email template.
+- Added a Fixed section in Help Known issues with How we fixed it explanations and user-facing notes for completed fixes.
+- Centered game titles and version labels in the casino header and moved Help below the title on narrower screens.
+- Linked the home version in the library footer to the home release notes.
+
+## Current game versions — TBD
 
 ### Gameplay
 
@@ -15,8 +44,6 @@
 
 ### Help and support
 
-- Added a compact Bug Report button with a bug icon inside Help that opens the issue-report instructions and email template.
-- Added a Fixed section in Help Known issues with How we fixed it explanations and user-facing notes for completed fixes.
 - Added a shared user-guide index for all eight casino games, with current-version labels, quick starts, detailed-rule directions, and release-history links. Help and the game-library footer link to the guides; Sorry! and Yahtzee also have direct guide and release-history links.
 - Consolidated closely spaced game updates into release milestones across all eight game histories, retaining the original change notes and recorded milestone dates.
 - Renumbered seven game histories into the 1.0 through 1.4 series. Patch numbers identify small updates, and minor numbers identify larger releases.
@@ -24,10 +51,8 @@
 
 ### Interface and accessibility
 
-- Alphabetized game choices in the library, category lists, preview menu, guides, release history, and featured slider. The slider starts with Big Money Deluxe, Mine Vault, and Monopoly Deal.
 - All card previews use the same artwork and proportions as the hand, including dotted rent rows and both halves of two-color wilds. This applies to enlarged hand cards, drawn cards, Bank, Properties, the discard pile, and the card catalog.
 - Brighten the latest pick, dim earlier picks, and keep every unopened tile colored and blank.
-- Centered game titles and version labels in the casino header and moved Help below the title on narrower screens.
 - Consolidated Monopoly Deal's completed changes under v1.6.0, the next version after v1.5.0, while preserving older release history.
 - Dark Blue is now the default table background. Choose the original, brighter Blue in the Settings controls.
 - Discard stays hidden when no hand card is selected. Selecting cards restores Discard and its selected-card count.
@@ -35,9 +60,8 @@
 - Enlarged labels and controls in Hall settings, Dealer forms, and dauber options.
 - Enlarged move buttons and card hints in Sorry! and the game controls and status text in Yahtzee.
 - Enlarged the available credit, balance, and wager text in the play controls.
+- Enlarged the labels and amounts for credits and session statistics in the Game controls panel.
 - Feature Mine Vault on the home-page carousel with a tile-board preview and a play control.
-- Featured game cards fill the screen and use the same artwork, titles, subtitles, and play controls as the smaller library cards.
-- Featured slider buttons show game names, and mouse dragging in the slider and game library stops when the button is released.
 - Game controls fill the phone game area, with a fixed Done button and a scrollable control list.
 - Game guide uses compact navigation and one scrollable area for rules and release notes. A topic index links to rules, and display details and past releases can expand. Release categories use plain-text headings.
 - Game Settings displays option names in title case, with short connecting words such as “and” kept lowercase.
@@ -45,7 +69,6 @@
 - Kept reel symbols and two-line award labels inside their cells on short screens.
 - Larger Game Settings text and taller controls make preferences and table colors easier to read.
 - Larger Settings text and taller inputs make odds, options, and descriptions easier to read on phones and desktops.
-- Muha Bingo uses its full game name in the slider, library, preview, and guide navigation.
 - Neon Slots uses square-top reel tiles, award chips, and jackpot badges with small rounded bottom corners. Winning symbols have an inset outline.
 - New game setup uses your selected table background color and keeps scrolling instructions clear of the panel edges.
 - Phone Bank, Play, Flip, Discard, and Pass controls retain 48-pixel circles. Normal phone play uses compact labels in two columns at widths of at least 390 pixels; enlarged reading views keep larger labels. Browsing keeps all action slots in place with unavailable actions dimmed and explained, so card options do not shift the center preview or hand.
@@ -78,7 +101,6 @@
 - Stacked the reels above the play controls across browser sizes. On shorter screens, open Controls for wager settings and session actions.
 - Table tools has a centered heading below its Close button.
 - Tools opens Manage, Wilds, Settings, Undo, Clear, and History in a separate dialog. Close or Escape returns to the table, and choosing a tool closes the dialog before continuing. Utility button rows no longer add height to the game.
-- Standardized title and subtitle sizes across game cards in the library and category lists.
 - Updated Bingo settings labels to use title case across the Hall, Dealer Console, and dauber options.
 
 ### Reliability

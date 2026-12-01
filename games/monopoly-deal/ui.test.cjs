@@ -708,9 +708,16 @@ test('launcher carousel fills the viewport, names its games, and releases mouse 
    const libraryCard=document.querySelector(`#allGames > [data-game="${card.dataset.game}"]`);
    return {id:card.dataset.game,identical:card.innerHTML===libraryCard.innerHTML};
   }));
-  assert.deepEqual(matches.map(({id})=>id),['big-money-deluxe','mine-vault','monopoly-deal','bingo','neon-slots','pretty-penny','treasurepots']);
+  assert.deepEqual(matches.map(({id})=>id),['big-money-deluxe','mine-vault','monopoly-deal','bingo','neon-slots','pretty-penny','sorry','treasurepots','yahtzee']);
   assert.ok(matches.every(({identical})=>identical));
-  assert.deepEqual(await p.locator('.hero-game').allTextContents(),['Big Money Deluxe','Mine Vault','Monopoly Deal','Muha Bingo','Neon Slots','Pretty Penny','Treasure Pots']);
+  const reels=await p.locator('#heroTrack :is(.slot-card-reels,.money-card-payouts)').evaluateAll(grids=>grids
+   .filter(grid=>getComputedStyle(grid).display==='grid')
+   .map(grid=>[...grid.children].filter(cell=>getComputedStyle(cell).display!=='none').length));
+  assert.deepEqual(reels,[25,25,25,25]);
+  const libraryReels=await p.locator('#allGames .slot-card-reels').evaluateAll(grids=>grids
+   .map(grid=>[...grid.children].filter(cell=>getComputedStyle(cell).display!=='none').length));
+  assert.deepEqual(libraryReels,[9,9,9,9]);
+  assert.deepEqual(await p.locator('.hero-game').allTextContents(),['Big Money Deluxe','Mine Vault','Monopoly Deal','Muha Bingo','Neon Slots','Pretty Penny','Sorry!','Treasure Pots','Yahtzee']);
   const before=await slide.getAttribute('data-game');assert.equal(before,'big-money-deluxe');
   await horizontalWheel(p.locator('#heroTrack'),8);assert.equal(await slide.getAttribute('data-game'),'mine-vault');
   await horizontalWheel(p.locator('#heroTrack'),8);assert.equal(await slide.getAttribute('data-game'),'mine-vault');

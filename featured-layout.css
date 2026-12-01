@@ -1,6 +1,7 @@
 .hero {
   --featured-header-height: 88px;
   --featured-height: max(300px, calc(100svh - var(--casino-safe-top)));
+  --featured-corner-size: 24%;
   --featured-inline-space: max(18px, var(--casino-safe-left), var(--casino-safe-right));
   position: relative;
   height: var(--featured-height);
@@ -30,6 +31,133 @@
   inset-block: var(--featured-header-height) 96px;
   width: min(100%, calc(var(--featured-height) - var(--featured-header-height) - 96px));
   margin-inline: auto;
+}
+
+.hero-slide .slot-card-cabinet {
+  grid-template-rows: 16% 74% 10%;
+}
+
+.hero-slide .slot-card-reels {
+  grid-template: repeat(5, minmax(0, 1fr)) / repeat(5, minmax(0, 1fr));
+}
+
+#featured .slot-card-reels > .featured-reel-cell { display: grid; }
+#featured .slot-card-reels > span { overflow: hidden; font-size: 17pt; }
+
+.money-card-jackpots, .money-card-payouts,
+.hero-slide.card-money .slot-card-marquee, .hero-slide.card-money .slot-card-reels {
+  display: none;
+}
+
+.hero-slide.card-money .slot-card-cabinet {
+  background: linear-gradient(145deg, #c39a4d, #765324 55%, #46321a);
+  box-shadow: inset 0 0 0 3px #634716, 0 14px 22px #08061188;
+}
+
+.hero-slide.card-money .slot-card-tray::before {
+  border-color: #efca74;
+  background: linear-gradient(#1f3b2b, #0d2117);
+}
+
+.hero-slide .money-card-jackpots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 3px;
+  color: #f4d36b;
+  font: 700 11pt/1 Georgia, serif;
+  text-align: center;
+}
+
+.money-card-jackpots b {
+  padding: .4em 0;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  background: #07150f;
+}
+
+.money-card-jackpots b:nth-child(1) { color: #e0a06a; }
+.money-card-jackpots b:nth-child(2) { color: #dce3e6; }
+.money-card-jackpots b:nth-child(3) { color: #e27986; }
+
+.hero-slide .money-card-payouts {
+  display: grid;
+  grid-template: repeat(5, minmax(0, 1fr)) / repeat(5, minmax(0, 1fr));
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #8b6a2c;
+  border-radius: 8px;
+  background: radial-gradient(circle at 50% 42%, #31684c9e, transparent 66%),
+    linear-gradient(#102d21, #071a12);
+  font: 700 13pt/1 Georgia, serif;
+}
+
+.money-card-payouts > span {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border-radius: 5px;
+  color: #f1d37e40;
+}
+
+.money-card-payouts > span:empty::before { content: "$"; }
+.money-card-payouts > span:has(b) {
+  border: 1px solid #ffdc70d9;
+  background: linear-gradient(135deg, #fff4c229, transparent 48%),
+    linear-gradient(#285d40, #153d2a);
+  box-shadow: inset 0 0 0 1px #fff1b947, 0 0 10px #e5be4a40;
+}
+
+.money-card-payouts b {
+  display: grid;
+  width: 89%;
+  height: max(60%, 1.25em);
+  place-items: center;
+  border: 2px solid #ffe66d;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 28%, #fff9b0, #e4a900 68%, #8b5400);
+  color: #171004;
+  box-shadow: inset 0 0 0 2px #ffffff4d, inset 0 -4px 7px #0005, 0 3px 5px #0006;
+  font: 900 .95em/1 system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.neon-card-corner { display: none; }
+.hero-slide .bingo-card-ball-one { width: var(--featured-corner-size); }
+
+.hero-slide :is(.slot-card-coin, .penny-card-coin, .treasure-card-pot, .neon-card-corner) {
+  top: auto;
+  right: 4%;
+  bottom: 18%;
+  left: auto;
+  width: var(--featured-corner-size);
+}
+
+/* Compensate for the transparent margin around the original penny artwork. */
+.hero-slide .penny-card-coin {
+  right: 1.25%;
+  bottom: 16%;
+  width: calc(var(--featured-corner-size) * 512 / 417);
+}
+
+.hero-slide .slot-card-coin {
+  border-color: #ebd495;
+  background: radial-gradient(circle at 35% 23%, #ffe6a1, #b98226 62%, #935019);
+  font-size: 23pt;
+}
+
+.hero-slide .neon-card-corner {
+  position: absolute;
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 3px solid #e995ff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 46% 35%, #7639a1, #251542 70%);
+  color: #9dffff;
+  box-shadow: inset 0 0 10px #f06eff88, 0 0 18px #f06eff99;
+  font: 900 42pt/1 system-ui, sans-serif;
+  text-shadow: 0 0 8px #39eaff;
 }
 
 .hero-slide .card-details {
@@ -102,11 +230,28 @@
   .hero { --featured-header-height: 72px; }
   .hero-slide .card-details strong { font-size: 23pt; }
   .hero-slide .card-details small { font-size: 11pt; }
+  .hero-slide .money-card-jackpots { font-size: 8pt; }
+  .hero-slide .money-card-payouts { font-size: 9pt; }
+  .money-card-payouts b { border-width: 1px; }
+  .hero-slide .slot-card-coin { font-size: 16pt; }
+  .hero-slide .neon-card-corner { font-size: 29pt; }
   .hero-controls { grid-template-columns: 36px minmax(0, 1fr) 36px; }
+}
+
+@media (max-height: 520px) {
+  #featured .slot-card-reels > span { font-size: 11pt; }
 }
 
 @media (max-height: 420px) {
   .hero-slide .card-details strong { font-size: 19pt; }
   .hero-slide .card-details small { font-size: 10pt; }
-  .hero-slide .slot-card-reels > span { font-size: 11pt; }
+  #featured .slot-card-reels > span { font-size: 9pt; }
+  .hero-slide .money-card-jackpots, .hero-slide .money-card-payouts { font-size: 5.5pt; }
+  .money-card-payouts b { border-width: 1px; }
+  .hero-slide .slot-card-coin { font-size: 11pt; }
+  .hero-slide .neon-card-corner { font-size: 18pt; }
+}
+
+@media (min-width: 901px) and (min-height: 650px) {
+  #featured .slot-card-reels > span { font-size: 27pt; }
 }

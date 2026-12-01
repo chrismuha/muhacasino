@@ -123,6 +123,11 @@ for(const game of games)test(`${game}: phone controls sheet preserves wager, pin
  const spin=await p.locator('#spin').boundingBox();assert.ok(spin.height>=56&&spin.y+spin.height<=712,JSON.stringify(spin));
  assert.ok((await p.locator('[data-phone-balance]').innerText()).length>0);
  await p.locator('.slot-phone-open').click();await panel(p,'.slot-phone-sheet');
+ const statTypography=await p.locator('.slot-phone-sheet .stat:visible').evaluateAll(rows=>rows.map(row=>({
+  label:parseFloat(getComputedStyle(row.querySelector('.muted')).fontSize),
+  value:parseFloat(getComputedStyle(row.querySelector('b')).fontSize),
+ })));
+ assert.ok(statTypography.length>1 && statTypography.every(({label,value})=>label>=20&&value>=23),JSON.stringify(statTypography));
  await p.locator('.bet-preset').nth(1).click();
  assert.equal(await p.locator('[data-phone-bet]').innerText(),await p.locator('#totalBet').innerText());
  await p.locator('#settingsButton').click();assert.equal(await p.locator('.slot-phone-sheet').isVisible(),false);

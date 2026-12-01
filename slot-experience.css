@@ -1915,16 +1915,15 @@ body.slot-phone-play .slot-phone-actions > button{width:100%!important;max-width
 .slot-phone-sheet-heading button{min-height:48px;padding:10px 18px;font-size:12pt}
 body.slot-phone-play .slot-phone-sheet .hud{display:flex!important;flex-direction:column!important;gap:14px!important;margin:0!important;padding:0!important}
 body.slot-phone-play .slot-phone-sheet .hud > :is(.left,.right){display:flex!important;flex-direction:column!important;gap:12px!important;width:100%!important}
-body.slot-phone-play .slot-phone-sheet .hud .stat{font-size:12pt!important;padding:8px!important}
 body.slot-phone-play .slot-phone-sheet .hud :is(button,input,select){min-height:48px!important;font-size:12pt!important;padding:10px!important}
-body.slot-phone-play .slot-phone-sheet .hud label{font-size:11.25pt!important;line-height:1.4}
+body.slot-phone-play .slot-phone-sheet .hud label{font-size:14pt!important;line-height:1.4}
 body.slot-phone-play .slot-phone-sheet .slot-wager-row{display:flex!important;flex-direction:column!important;gap:12px!important}
 body.slot-phone-play .slot-phone-sheet .bet-presets{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
 body.slot-phone-play .slot-phone-sheet .bet-presets > .bet-preset{font-size:13.5pt!important;min-height:54px!important;height:auto!important}
 body.slot-phone-play .slot-phone-sheet .slot-denomination-control{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:center;gap:12px;width:100%}
 body.slot-phone-play .slot-phone-sheet .credit-controls{display:flex!important;flex-direction:column!important;gap:8px!important}
 body.slot-phone-play .slot-phone-sheet .credit-controls .credit-row{grid-template-columns:minmax(0,1fr) 48px 48px!important}
-body.slot-phone-play .slot-phone-sheet .credit-controls > .overlay-note{display:block!important;font-size:10.5pt!important}
+body.slot-phone-play .slot-phone-sheet .credit-controls > .overlay-note{display:block!important;font-size:12.75pt!important}
 /* Hidden preferences and unavailable actions retain their existing visibility. */
 body.slot-phone-play .slot-phone-sheet [hidden]{display:none!important}
 
@@ -2010,7 +2009,43 @@ body.slot-phone-play .reels .money-chip:not(:has(*)){font:800 clamp(12pt,4vw,22p
 .slot-phone-sheet .slot-phone-sheet-content{min-height:0;overflow-y:auto;overscroll-behavior:contain;isolation:isolate;padding-bottom:16px}
 body.slot-phone-play .slot-phone-sheet .hud > .right{order:0;align-items:stretch!important}
 body.slot-phone-play .slot-phone-sheet .hud > .left{order:1;align-items:stretch!important}
-body.slot-phone-play .slot-phone-sheet .hud .stat{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:100%!important;max-width:100%!important;margin:0!important;padding:12px!important;border-radius:12px;white-space:normal;box-sizing:border-box}
+body.slot-phone-play .slot-phone-sheet .hud .stat {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px 12px !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 52px;
+  margin: 0 !important;
+  padding: 12px !important;
+  border-radius: 12px;
+  font-size: 15pt;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+body.slot-phone-play .slot-phone-sheet .hud .stat > .muted {
+  flex: 1 1 8rem;
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+}
+
+/* Generated session totals copy the inline typography of the play balance. */
+body.slot-phone-play .slot-phone-sheet .hud .stat > b {
+  max-width: 100%;
+  margin-inline-start: auto;
+  font-size: 17.25pt !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  text-align: end;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 body.slot-phone-play .slot-phone-sheet .hud > .right > button{width:100%!important;max-width:none!important;min-height:48px!important;height:auto!important;font-size:12pt!important;line-height:1.2!important;padding:12px!important;margin:0!important;letter-spacing:0!important}
 body.slot-phone-play .slot-phone-sheet .hud #buyBonus{font-size:12pt!important;order:100;align-self:stretch!important}
 .hud > .right > #buyBonus{order:100;grid-column:auto!important;font-size:10.5pt!important}
