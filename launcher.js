@@ -1,89 +1,57 @@
 const games = {
   "monopoly-deal": {
-    title: "Monopoly Deal", version: "v1.6.0", subtitle: "2–4 Player Card Game",
+    title: "Monopoly Deal", version: "v1.6.0",
     isNew: false,
-    path: "games/monopoly-deal/index.html", className: "card-deal",
-    reels: "M DEAL M", icon: "▣", categories: ["table"],
+    path: "games/monopoly-deal/index.html",
+    categories: ["table"],
   },
   "big-money-deluxe": {
     title: "Big Money Deluxe",
     version: "v1.5",
-    subtitle: "Classic Cash",
     path: "games/big-money-deluxe/index.html",
-    className: "card-money",
-    reels: "7 $ 7",
-    icon: "💰",
     categories: ["classic", "jackpot"],
   },
   "neon-slots": {
     title: "Neon Slots",
     version: "v1.5",
-    subtitle: "Electric Casino",
     path: "games/neon-slots/index.html",
-    className: "card-neon",
-    reels: "⚡ BAR ⚡",
-    icon: "ϟ",
     categories: ["classic", "jackpot"],
   },
   "pretty-penny": {
     title: "Pretty Penny",
     version: "v1.5",
-    subtitle: "Feature Game",
     path: "games/pretty-penny/index.html",
-    className: "card-penny",
-    reels: "¢ ¢ ¢",
-    icon: "¢",
     categories: ["feature", "jackpot"],
   },
   treasurepots: {
     title: "TreasurePots",
     version: "v1.5",
-    subtitle: "Hold & Link",
     path: "games/treasurepots/index.html",
-    className: "card-treasure",
-    reels: "☘ $ ☘",
-    icon: "🏆",
     categories: ["feature", "jackpot"],
   },
   "mine-vault": {
     title: "Mine Vault",
     version: "v1.0",
-    subtitle: "Gem Wager Game",
     isNew: true,
     path: "games/mine-vault/index.html",
-    className: "card-vault",
-    reels: "◆ ◆ ◆",
-    icon: "◆",
     categories: ["feature"],
   },
   bingo: {
     title: "Muha Bingo",
     version: "v1.2.1",
-    subtitle: "75-Ball Bingo",
     path: "games/bingo/index.html",
-    className: "card-bingo",
-    reels: "B I N G O",
-    icon: "●",
     categories: ["hall", "feature"],
   },
   sorry: {
     title: "Sorry!",
     version: "v1.1",
-    subtitle: "Classic Board Game",
     path: "games/sorry/index.html",
-    className: "card-sorry",
-    reels: "1 2 3 4",
-    icon: "♟",
     categories: ["table"],
   },
   yahtzee: {
     title: "Yahtzee",
     version: "v1.1",
-    subtitle: "Classic Dice Game",
     path: "games/yahtzee/index.html",
-    className: "card-yahtzee",
-    reels: "⚄ ⚅ ⚄",
-    icon: "⚂",
     categories: ["table"],
   },
 };
@@ -614,28 +582,14 @@ function launchGame(gameId, updateHistory = true) {
   if (updateHistory) history.pushState({ gameId }, "", `#${gameId}`);
 }
 
-function gameCard(gameId) {
-  const game = games[gameId];
-  const card = document.createElement("button");
-  card.className = `game-card ${game.className}`;
-  card.type = "button";
-  card.dataset.game = gameId;
-  card.innerHTML = `
-    <span class="card-visual"><span class="mini-reels">${game.reels}</span><i>${game.icon}</i></span>
-    <new-game-badge${game.isNew ? ' is-new' : ''}></new-game-badge>
-    <span class="card-details"><strong>${game.title}</strong><small>${game.subtitle}</small></span>
-    <span class="card-play">▶</span>
-  `;
-  return card;
-}
-
 function showCategory(categoryId) {
   categoryTitle.textContent = categoryNames[categoryId];
   categoryRail.replaceChildren();
-  Object.entries(games)
-    .filter(([, game]) => game.categories.includes(categoryId))
-    .sort(([leftId], [rightId]) => compareGameTitles(leftId, rightId))
-    .forEach(([gameId]) => categoryRail.append(gameCard(gameId)));
+  for (const card of allGamesRail.children) {
+    if (games[card.dataset.game].categories.includes(categoryId)) {
+      categoryRail.append(card.cloneNode(true));
+    }
+  }
   categoryResults.hidden = false;
   categoryResults.scrollIntoView({ behavior: "smooth", block: "start" });
 }

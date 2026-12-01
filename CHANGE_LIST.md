@@ -33,11 +33,13 @@
 - Elapsed game time keeps counting when focus moves into the casino game and resumes on touch or keyboard interaction. It pauses while the browser tab or window is inactive, resumes on return, and preserves paused time across reloads.
 - Enlarged labels and controls in Hall settings, Dealer forms, and dauber options.
 - Enlarged move buttons and card hints in Sorry! and the game controls and status text in Yahtzee.
+- Enlarged the available credit, balance, and wager text in the play controls.
 - Feature Mine Vault on the home-page carousel with a preview of its tile board and a Play now button.
 - Game controls fill the phone game area, with a fixed Done button and a scrollable control list.
 - Game guide uses compact navigation and one scrollable area for rules and release notes. A topic index links to rules, and display details and past releases can expand. Release categories use plain-text headings.
 - Game Settings displays option names in title case, with short connecting words such as “and” kept lowercase.
 - Game summary opens from the victory prompt, and its History button matches the text size of New game and Game Library.
+- Kept reel symbols and two-line award labels inside their cells on short screens.
 - Larger Game Settings text and taller controls make preferences and table colors easier to read.
 - Larger Settings text and taller inputs make odds, options, and descriptions easier to read on phones and desktops.
 - Neon Slots uses square-top reel tiles, award chips, and jackpot badges with small rounded bottom corners. Winning symbols have an inset outline.
@@ -52,11 +54,18 @@
 - Redesigned New game with aligned headers, consistent field sizes, a visible step indicator, and a fixed navigation row across Players, Names, and Review. Only the form content scrolls above the keyboard, without shrinking labels or hiding instructions. Switching opponent modes keeps Players in place and clears generated computer names from human seats.
 - Redesigned the Comfortable table colors panel with a fully contained heading, a responsive swatch grid, and a clear selected-color indicator. Dialogs dim the selected background across the game canvas without adding a blue tint.
 - Redesigned the library card for Monopoly Deal with full-bleed cover art and a white title over a dark gradient.
+- Redesigned the Mine Vault library and category cards with a full tile board, glowing gems, and a revealed mine.
+- Redesigned the Muha Bingo library and category cards with a marked bingo card and two called balls.
+- Redesigned the Yahtzee library and category cards with five dice and a scorecard on red felt.
 - Reduced the casino header arrows to compact artwork while preserving their existing navigation controls and touch targets.
+- Removed the decorative ruled lines from the Pretty Penny and Treasure Pots cabinet backgrounds.
+- Removed the grid outlines and striped reel background in Big Money Deluxe while keeping winning positions highlighted.
 - Reveal Winnings keeps the result panel and text positions steady across losses, wins, and free-spin awards.
+- Reworked Game Settings into a compact layout with the odds, payout preview, and Save Settings together.
 - Settings descriptions are centered and padded, and multiline win messages scroll with the phone reel area.
 - Settings page titles and option labels use consistent title case.
 - Short desktop windows remove excess padding above the hand while preserving selected-card lift and focus clearance. Very short windows also tighten action spacing and use a compact elapsed-time badge. The 800 by 450 and 800 by 500 layouts fit without vertical page scrolling when selecting properties, actions, money, or wilds.
+- Stacked the reels above the play controls across browser sizes. On shorter screens, open Controls for wager settings and session actions.
 - Table tools has a centered heading below its Close button.
 - Tools opens Manage, Wilds, Settings, Undo, Clear, and History in a separate dialog. Close or Escape returns to the table, and choosing a tool closes the dialog before continuing. Utility button rows no longer add height to the game.
 - Updated Bingo settings labels to use title case across the Hall, Dealer Console, and dauber options.

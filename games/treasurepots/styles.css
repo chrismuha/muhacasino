@@ -2048,7 +2048,6 @@ body {
 .card {
   overflow: hidden;
   background:
-    linear-gradient(90deg, rgba(37,112,104,.06) 1px, transparent 1px) 0 0 / 24px 100%,
     #fff9ec;
   border: 0;
   border-top: 12px solid #ef8a70;
@@ -2324,7 +2323,6 @@ body {
   overflow: visible;
   background:
     linear-gradient(rgba(255,255,255,.6), rgba(255,255,255,.6)),
-    repeating-linear-gradient(0deg, transparent 0 27px, rgba(28,91,84,.045) 27px 28px),
     #f7efdd;
 }
 

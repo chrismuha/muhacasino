@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#111b1b">
   <title>Mine Vault | Muha Casino</title>
   <link rel="icon" href="../../icons/casino-mark-v5.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?build=compact-settings">
 </head>
 <body>
   <main class="vault">
@@ -57,21 +57,27 @@
       <div class="rules-content">
         <p id="rules-locked" hidden>The odds and payouts are locked for this round.</p>
         <fieldset id="rule-inputs">
-          <legend>Odds and payouts</legend>
-          <label for="mine-count">Mines and first gem chance</label>
-          <select id="mine-count" aria-describedby="mine-hint"></select>
-          <p id="mine-hint">More mines lower the chance of finding a gem and increase the payout for a safe pick.</p>
-          <label for="payout-rate">Payout rate (%)</label>
-          <input id="payout-rate" type="number" min="1" max="200" step="1" required inputmode="numeric" aria-describedby="payout-hint">
-          <p id="payout-hint">99% is the default. The payout is the wager times this rate divided by the chance of finding that many gems in a row, rounded down to 0.01 credit.</p>
+          <legend class="sr-only">Odds and payouts</legend>
+          <div class="rule-field">
+            <label for="mine-count">Mines and first gem chance</label>
+            <select id="mine-count" aria-describedby="mine-hint"></select>
+            <p id="mine-hint">More mines mean fewer safe picks and higher payouts.</p>
+          </div>
+          <div class="rule-field">
+            <label for="payout-rate">Payout rate (%)</label>
+            <input id="payout-rate" type="number" min="1" max="200" step="1" required inputmode="numeric" aria-describedby="payout-hint">
+            <p id="payout-hint">Default 99%. Payout is the wager × rate ÷ chance of the gem streak, rounded down to 0.01 credit.</p>
+          </div>
         </fieldset>
-        <dl class="round-values">
-          <div><dt id="chance-label">First gem chance</dt><dd id="chance"></dd></div>
-          <div><dt id="cash-label">First gem payout</dt><dd><span id="cash-value"></span><small id="multiplier"></small></dd></div>
-        </dl>
         <p id="rules-error" role="alert" hidden></p>
+        <div class="rules-bottom">
+          <dl class="round-values">
+            <div><dt id="chance-label">First gem chance</dt><dd id="chance"></dd></div>
+            <div><dt id="cash-label">First gem payout</dt><dd><span id="cash-value"></span><small id="multiplier"></small></dd></div>
+          </dl>
+          <button class="primary" id="save-rules" type="submit">Save Settings</button>
+        </div>
       </div>
-      <footer><button class="primary" id="save-rules" type="submit">Save Settings</button></footer>
     </form>
   </dialog>
 
@@ -88,7 +94,10 @@
       </ul>
       <h4><span aria-hidden="true">▦</span> Interface and accessibility</h4>
       <ul>
-        <li>Brighten the latest pick, dim earlier picks, and keep every unopened tile colored and blank.</li><li>Feature Mine Vault on the home-page carousel with a preview of its tile board and a Play now button.</li>
+        <li>Brighten the latest pick, dim earlier picks, and keep every unopened tile colored and blank.</li>
+        <li>Feature Mine Vault on the home-page carousel with a preview of its tile board and a Play now button.</li>
+        <li>Redesigned the Mine Vault library and category cards with a full tile board, glowing gems, and a revealed mine.</li>
+        <li>Reworked Game Settings into a compact layout with the odds, payout preview, and Save Settings together.</li>
       </ul>
       <a href="../../about.html#mine-vault" target="_blank" rel="noopener">Release history</a>
       <form method="dialog"><button type="submit" autofocus>Done</button></form>

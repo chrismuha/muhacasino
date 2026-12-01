@@ -1877,7 +1877,6 @@ body.overlay-open {
 body {
   background:
     linear-gradient(rgba(4, 18, 12, .92), rgba(3, 12, 8, .96)),
-    repeating-linear-gradient(135deg, transparent 0 24px, rgba(231, 189, 84, .08) 25px 26px),
     #06120d;
 }
 
@@ -1901,9 +1900,7 @@ body {
 
 .reels-wrap {
   border: 2px solid #8b6a2c;
-  background:
-    linear-gradient(90deg, rgba(255,255,255,.025) 50%, transparent 50%) 0 0 / 18px 18px,
-    linear-gradient(180deg, #0b1d16, #05100c);
+  background: linear-gradient(180deg, #0b1d16, #05100c);
   box-shadow: inset 0 0 28px rgba(0, 0, 0, .75), 0 8px 25px rgba(0, 0, 0, .38);
 }
 
@@ -2182,14 +2179,10 @@ button:focus-visible,
 .reels .cell {
   padding: clamp(5px, .55vw, 8px);
   overflow: hidden;
-  border: 1px solid rgba(217, 184, 91, .38);
+  border: 1px solid transparent;
   border-radius: 9px;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, .08), transparent 46%),
-    linear-gradient(180deg, rgba(32, 77, 55, .96), rgba(13, 42, 29, .98));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .1),
-    inset 0 -2px 5px rgba(0, 0, 0, .3);
+  background: transparent;
+  box-shadow: none;
 }
 
 .reels .cell:empty::before {

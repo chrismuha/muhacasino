@@ -1721,7 +1721,7 @@
         }, { once: true });
     }
 
-    // Keep the original controls and listeners; only their location changes on phones.
+    // Keep the original controls and listeners when switching to compact play.
     function initializePhoneControls() {
         if (document.body.classList.contains("cabinet-game-surface")) return;
         const hud = document.querySelector(".hud");
@@ -1736,7 +1736,7 @@
         dock.className = "slot-phone-dock";
         dock.hidden = true;
         dock.setAttribute("aria-label", "Play controls");
-        dock.innerHTML = `<div class="slot-phone-summary"><span>Balance<strong data-phone-balance></strong></span><span>Bet<strong data-phone-bet></strong></span></div>
+        dock.innerHTML = `<div class="slot-phone-summary"><span><span data-phone-balance-label>Available Credits</span><strong data-phone-balance></strong></span><span>Bet<strong data-phone-bet></strong></span></div>
             <div class="slot-phone-actions"><button type="button" class="slot-phone-open" aria-haspopup="dialog" aria-controls="slotPhoneControls" aria-expanded="false">Controls</button></div>
             <div class="slot-phone-status" role="status"></div>`;
         card.append(dock);
@@ -1758,7 +1758,11 @@
         const info = document.createElement("button");
         info.type = "button"; info.className = "slot-phone-info"; info.textContent = "Payouts & rules";
         info.addEventListener("click", () => document.getElementById("payInfo")?.click());
+        const balanceLabel = document.querySelector("#balance")?.previousElementSibling;
+        const dockBalanceLabel = dock.querySelector("[data-phone-balance-label]");
         const syncSummary = () => {
+            const label = balanceLabel?.textContent.replace(/:\s*$/, "");
+            if (label && dockBalanceLabel.textContent !== label) dockBalanceLabel.textContent = label;
             for (const [source, target] of [["#balance", "[data-phone-balance]"], ["#totalBet", "[data-phone-bet]"], ["#autoSpinHint", ".slot-phone-status"]]) {
                 const element = document.querySelector(source);
                 const value = element && !element.hidden ? element.textContent : "";
@@ -1767,6 +1771,7 @@
             }
         };
         const observer = new MutationObserver(syncSummary);
+        if (balanceLabel) observer.observe(balanceLabel, {childList:true,subtree:true,characterData:true});
         for (const source of document.querySelectorAll("#balance,#totalBet,#autoSpinHint")) observer.observe(source, {childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["hidden"]});
         const overlayObserver = new MutationObserver(() => {
             if (document.body.matches(".overlay-open,.slot-experience-overlay-open")) close();
@@ -1781,7 +1786,7 @@
                 const saved = chipValues.get(label);
                 const source = saved && label.textContent === saved.output ? saved.source : label.textContent;
                 let output = source;
-                if (document.body.classList.contains("slot-phone-play")) {
+                if (document.body.classList.contains("slot-phone-play") && smallLabels.matches) {
                     if (source === "NOT CONNECTED") output = "NO LINK";
                     const match = source.trim().match(/^(\$?)([\d,]+(?:\.\d+)?)(\s*(?:cr|credits?))?$/i);
                     if (match) {
@@ -1797,7 +1802,9 @@
             if (document.body.classList.contains("slot-phone-play")) chipObserver.observe(card,{childList:true,subtree:true,characterData:true});
         };
         const chipObserver = new MutationObserver(syncChipValues);
-        const media = matchMedia("(max-width:700px), (max-width:950px) and (max-height:600px)");
+        const smallLabels = matchMedia("(max-width:950px)");
+        smallLabels.addEventListener("change", syncChipValues);
+        const media = matchMedia("(max-width:700px), (max-height:740px)");
         const sync = () => {
             const phone = media.matches;
             document.body.classList.toggle("slot-phone-play", phone);

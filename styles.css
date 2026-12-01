@@ -306,20 +306,14 @@ a { color: inherit; text-decoration: none; }
 .card-money .card-visual { background: radial-gradient(circle at 50% 35%, #9d721b, #162815 68%); }
 .card-neon .card-visual { background: radial-gradient(circle at 50% 35%, #d21db3, #28114e 68%); }
 .card-penny .card-visual { background: radial-gradient(circle at 50% 35%, #cf874d, #512714 68%); }
-.card-vault .card-visual { background: radial-gradient(circle at 50% 30%, #387c68, #1b433a 55%, #0c2424 85%); }
 .card-treasure .card-visual { background: radial-gradient(circle at 50% 35%, #3bd47c, #0d5033 55%, #06271a 82%); }
-.card-bingo .card-visual { background: radial-gradient(circle at 50% 35%, #42bf77, #123c27 68%); }
 .card-sorry .card-visual { background: radial-gradient(circle at 50% 35%, #f25555, #51151d 68%); }
-.card-yahtzee .card-visual { background: radial-gradient(circle at 50% 35%, #39a96b, #123c2b 68%); }
 .card-visual i { position: absolute; right: -10px; bottom: -40px; color: rgba(255,255,255,.12); font-size: 144pt; font-style: normal; font-weight: 1000; transform: rotate(-10deg); }
 .mini-reels { z-index: 1; padding: 22px 24px; border: 6px solid rgba(255,255,255,.5); border-radius: 17px; background: #fff8de; color: #171717; box-shadow: 0 20px 50px rgba(0,0,0,.38); font-size: 21.6pt; font-weight: 1000; letter-spacing: .08em; transform: rotate(-3deg); }
 .card-neon .mini-reels { border-color: #fe55e9; background: #171027; color: #63edff; box-shadow: 0 0 28px #e92ad7; }
 .card-penny .mini-reels { border-color: #d9955d; background: #fff1dc; color: #8b451f; }
-.card-vault .mini-reels { border-color: #e6ae7e; background: #cfe8da; color: #225a49; }
 .card-treasure .mini-reels { border-color: #f0c84f; background: #fff8cf; color: #17663c; }
-.card-bingo .mini-reels { border-color: #a9eac4; background: #f1fff6; color: #197844; letter-spacing: .16em; }
 .card-sorry .mini-reels { border-color: #ffd0d0; background: #fff6ef; color: #c9252d; }
-.card-yahtzee .mini-reels { border-color: #c9f4d9; background: #f5fff8; color: #187244; }
 .card-details {
   position: absolute;
   z-index: 2;
@@ -1028,6 +1022,318 @@ html { scrollbar-gutter: auto; }
 }
 
 .card-deal .card-details strong { color: #fff; }
+
+/* The illustrated library cards share the rail's existing button geometry. */
+.card-vault {
+  --card-shadow: #061814;
+  --card-accent: #bafde1;
+  --card-focus: #9ef6cb;
+}
+
+.card-yahtzee {
+  --card-shadow: #270c16;
+  --card-accent: #ffe3aa;
+  --card-focus: #ffd28c;
+}
+
+.card-bingo {
+  --card-shadow: #0b1235;
+  --card-accent: #d9dcff;
+  --card-focus: #9ad8ff;
+}
+
+.game-card:is(.card-vault, .card-yahtzee, .card-bingo):focus-visible {
+  outline: 2px solid var(--card-focus);
+  outline-offset: -4px;
+}
+
+.game-card:is(.card-vault, .card-yahtzee, .card-bingo) .card-details {
+  background: linear-gradient(transparent, var(--card-shadow) 68%);
+}
+
+.game-card:is(.card-vault, .card-yahtzee, .card-bingo) .card-details strong {
+  display: block;
+  min-height: 0;
+  color: #fff;
+  font-size: 23pt;
+  letter-spacing: -.035em;
+}
+
+.game-card:is(.card-vault, .card-yahtzee, .card-bingo) .card-details small {
+  color: var(--card-accent);
+  font-size: 11pt;
+}
+
+.game-card:is(.card-vault, .card-yahtzee, .card-bingo) .card-play {
+  background: var(--card-accent);
+  color: var(--card-shadow);
+}
+
+.card-vault .card-visual {
+  background:
+    radial-gradient(ellipse at 46% 32%, #4d9b7d, transparent 70%),
+    repeating-linear-gradient(132deg, #adf4cc14 0 1px, transparent 1px 19px),
+    linear-gradient(145deg, #113f34, #061814 82%);
+}
+
+.vault-card-board {
+  position: absolute;
+  top: 9%;
+  left: 13%;
+  display: grid;
+  width: 74%;
+  aspect-ratio: 1;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2%;
+  padding: 4%;
+  border: 1px solid #83bc9e;
+  border-radius: 9%;
+  background: linear-gradient(140deg, #254d3e, #081f19);
+  box-shadow: inset 0 0 0 3px #c4ffe21a, 0 18px 28px #00120be0;
+  transform: rotate(-9deg);
+}
+
+.vault-card-board > span {
+  display: grid;
+  min-height: 0;
+  place-items: center;
+  border: 1px solid #5f8e7c;
+  border-radius: 17%;
+  background: linear-gradient(135deg, #46745f, #26483c);
+  box-shadow: inset 0 -2px #0004;
+}
+
+.vault-card-board .vault-card-gem {
+  background: #22453b;
+}
+
+.vault-card-gem::before, .vault-card-mine::before {
+  content: "";
+  width: 58%;
+  aspect-ratio: 1;
+}
+
+.vault-card-gem::before {
+  background: conic-gradient(from 45deg, #a9e8ca 0 25%, #47a580 0 50%, #76d4ae 0 75%, #d6ffeb 0);
+  clip-path: polygon(50% 0, 96% 32%, 80% 76%, 50% 100%, 20% 76%, 4% 32%);
+}
+
+.vault-card-board .vault-card-pick {
+  border-color: #bdffdc;
+  background: #348c6c;
+  box-shadow: inset 0 0 0 1px #bdffdc, 0 0 18px #7bffb899;
+}
+
+.vault-card-pick::before {
+  background: conic-gradient(from 45deg, #b7ffdc 0 25%, #78d7b2 0 50%, #9ef3cc 0 75%, #effff6 0);
+}
+
+.vault-card-board .vault-card-mine {
+  border-color: #f8aa83;
+  background: #91442f;
+}
+
+.vault-card-mine::before {
+  background: #fff0d7;
+  clip-path: polygon(50% 0, 60% 29%, 84% 12%, 77% 40%, 100% 50%, 77% 60%, 84% 88%, 60% 71%, 50% 100%, 40% 71%, 16% 88%, 23% 60%, 0 50%, 23% 40%, 16% 12%, 40% 29%);
+}
+
+.card-yahtzee .card-visual {
+  background:
+    radial-gradient(ellipse at 45% 30%, #a6404e, transparent 74%),
+    repeating-linear-gradient(35deg, #f3b0a41a 0 1px, transparent 1px 4px),
+    #441524;
+}
+
+.yahtzee-card-sheet {
+  position: absolute;
+  top: 10%;
+  right: 9%;
+  display: grid;
+  width: 56%;
+  min-height: 51%;
+  align-content: start;
+  padding: 5% 5% 10%;
+  border-radius: 4px;
+  background: linear-gradient(145deg, #ffedc8, #e1c494);
+  color: #50212b;
+  box-shadow: 0 12px 25px #280810b3, 5px 5px 0 #b99a70;
+  font-size: 9pt;
+  transform: rotate(12deg);
+}
+
+.yahtzee-card-sheet > b {
+  padding-bottom: .3em;
+  border-bottom: 2px solid;
+  font: 700 17pt/1.2 Georgia, serif;
+}
+
+.yahtzee-card-sheet > span {
+  display: flex;
+  justify-content: space-between;
+  gap: .3em;
+  padding-block: .35em;
+  border-bottom: 1px solid #9e7666;
+}
+
+.yahtzee-card-dice {
+  position: absolute;
+  inset: 21% 27% 26% 7%;
+}
+
+.yahtzee-card-dice > span {
+  position: absolute;
+  top: var(--die-top);
+  left: var(--die-left);
+  width: 31%;
+  aspect-ratio: 1;
+  border: 1px solid #fff1da;
+  border-radius: 19%;
+  background:
+    radial-gradient(circle at 28% 28%, #57313a 0 7%, transparent 8%),
+    radial-gradient(circle at 72% 28%, #57313a 0 7%, transparent 8%),
+    radial-gradient(circle at 50% 50%, #57313a 0 7%, transparent 8%),
+    radial-gradient(circle at 28% 72%, #57313a 0 7%, transparent 8%),
+    radial-gradient(circle at 72% 72%, #57313a 0 7%, transparent 8%),
+    linear-gradient(145deg, #fffaf0, #f2d5a4);
+  box-shadow: inset 0 -4px #98694242, 0 8px 13px #25080f99;
+  transform: rotate(var(--die-angle));
+}
+
+.yahtzee-card-dice > :nth-child(1) { --die-top: 0%; --die-left: 4%; --die-angle: -18deg; }
+.yahtzee-card-dice > :nth-child(2) { --die-top: 18%; --die-left: 43%; --die-angle: 11deg; }
+.yahtzee-card-dice > :nth-child(3) { --die-top: 47%; --die-left: 0%; --die-angle: 12deg; }
+.yahtzee-card-dice > :nth-child(4) { --die-top: 53%; --die-left: 34%; --die-angle: -12deg; }
+.yahtzee-card-dice > :nth-child(5) { --die-top: 59%; --die-left: 68%; --die-angle: 16deg; }
+
+.card-bingo .card-visual {
+  background:
+    radial-gradient(ellipse at 42% 29%, #5549b4, transparent 63%),
+    radial-gradient(ellipse at 88% 51%, #24558a, transparent 55%),
+    #10183b;
+}
+
+.bingo-card-ticket {
+  position: absolute;
+  top: 10%;
+  left: 11%;
+  width: 71%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  padding: 3%;
+  border: 1px solid #e4d8ff;
+  border-radius: 6%;
+  background: #fff5e9;
+  color: #272052;
+  font: 750 11.5pt/1 system-ui, sans-serif;
+  box-shadow: 0 12px 24px #08052d99, 5px 6px 0 #b2a1d2;
+  transform: rotate(-11deg);
+}
+
+.bingo-card-ticket > * {
+  display: grid;
+  aspect-ratio: 1.15;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  box-shadow: inset -1px -1px #594d861f;
+}
+
+.bingo-card-ticket > b {
+  aspect-ratio: 1.3;
+  background: #3c2c76;
+  color: #fff;
+  font-size: 14.5pt;
+}
+
+.bingo-card-daub { color: #fff; }
+.bingo-card-daub::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 73%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #a22769;
+}
+
+.bingo-card-ball {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 31% 23%, #ffb6ed, #bc428a 41%, #5f205b 82%);
+  box-shadow: 0 8px 17px #08072d9c;
+  font-size: 10.5pt;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.bingo-card-ball > span {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff7ed;
+  color: #372351;
+}
+
+.bingo-card-ball b { font-size: 17pt; }
+.bingo-card-ball-one { top: 47%; right: 7%; transform: rotate(14deg); }
+.bingo-card-ball-two {
+  top: 59%;
+  right: 22%;
+  width: 21%;
+  transform: rotate(-15deg);
+  background: radial-gradient(circle at 31% 23%, #9cffff, #4193cf 43%, #22457e 82%);
+}
+
+@media (max-width: 600px) {
+  .game-card:is(.card-vault, .card-yahtzee, .card-bingo) .card-details {
+    padding-top: 16px;
+    padding-right: 24px;
+  }
+
+  .game-card:is(.card-vault, .card-yahtzee, .card-bingo) .card-details strong {
+    font-size: 9.5pt;
+  }
+
+  .game-card:is(.card-vault, .card-yahtzee, .card-bingo) .card-details small {
+    display: block;
+    font-size: 7.5pt;
+    line-height: 1.25;
+  }
+
+  .game-card:is(.card-vault, .card-yahtzee, .card-bingo) .card-play {
+    right: 4px;
+    width: 18px;
+    height: 18px;
+    font-size: 6pt;
+  }
+
+  .card-vault .new-game-badge {
+    top: 7px;
+    right: 6px;
+    padding: 2px 5px;
+    font-size: 6pt;
+  }
+
+  .vault-card-board { top: 15%; }
+  .bingo-card-ticket { top: 14%; font-size: 5.25pt; }
+  .bingo-card-ticket > b, .bingo-card-ball b { font-size: 7pt; }
+  .bingo-card-ball { font-size: 4.5pt; }
+  .bingo-card-ball-one { top: 47%; }
+  .bingo-card-ball-two { top: 53%; }
+  .yahtzee-card-sheet { top: 14%; min-height: 42%; font-size: 5pt; }
+  .yahtzee-card-sheet > b { font-size: 7pt; }
+  .yahtzee-card-dice { inset-block: 27% 34%; }
+  .yahtzee-card-dice > span { box-shadow: inset 0 -2px #98694242, 0 4px 6px #25080f99; }
+}
 
 .deal-slide { background: #10241e; }
 .deal-slide .hero-content h1 em { color: #ff8e88; background: none; }

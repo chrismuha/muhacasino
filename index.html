@@ -14,7 +14,7 @@
   <link rel="icon" href="icons/casino-mark-v5.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/casino-touch-v5.png" sizes="180x180">
   <link rel="manifest" href="manifest.webmanifest?v=20261104-deal-controls-v122">
-  <link rel="stylesheet" href="styles.css?build=featured-mine-vault">
+  <link rel="stylesheet" href="styles.css?build=game-card-art">
   <link rel="stylesheet" href="safe-area.css?build=centered-game-header">
   <link rel="stylesheet" href="featured-layout.css?build=deal-cover-contrast">
 </head>
@@ -178,9 +178,17 @@
       </div>
       <div id="allGames" class="game-rail">
         <button class="game-card card-vault" type="button" data-game="mine-vault">
-          <span class="card-visual"><span class="mini-reels">◆ ◆ ◆</span><i>◆</i></span>
+          <span class="card-visual" aria-hidden="true">
+            <span class="vault-card-board">
+              <span></span><span></span><span class="vault-card-gem"></span><span></span><span></span>
+              <span class="vault-card-gem"></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span class="vault-card-gem vault-card-pick"></span><span></span><span class="vault-card-mine"></span>
+              <span></span><span class="vault-card-gem"></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span class="vault-card-gem"></span><span></span>
+            </span>
+          </span>
           <span class="card-details"><strong>Mine Vault</strong><small>Gem Wager Game</small></span>
-          <span class="card-play">▶</span>
+          <span class="card-play" aria-hidden="true">▶</span>
         </button>
         <button class="game-card card-money" type="button" data-game="big-money-deluxe">
           <span class="card-visual"><span class="mini-reels">7 $ 7</span><i>💰</i></span>
@@ -203,9 +211,20 @@
           <span class="card-play">▶</span>
         </button>
         <button class="game-card card-bingo" type="button" data-game="bingo">
-          <span class="card-visual"><span class="mini-reels">B I N G O</span><i>●</i></span>
+          <span class="card-visual" aria-hidden="true">
+            <span class="bingo-card-ticket">
+              <b>B</b><b>I</b><b>N</b><b>G</b><b>O</b>
+              <span>4</span><span class="bingo-card-daub">19</span><span>31</span><span>48</span><span>63</span>
+              <span>7</span><span>23</span><span>36</span><span>53</span><span class="bingo-card-daub">68</span>
+              <span class="bingo-card-daub">12</span><span>25</span><span class="bingo-card-daub">★</span><span>55</span><span>70</span>
+              <span>13</span><span>27</span><span>42</span><span class="bingo-card-daub">58</span><span>72</span>
+              <span>15</span><span>30</span><span>45</span><span>60</span><span>75</span>
+            </span>
+            <span class="bingo-card-ball bingo-card-ball-one"><span>B<b>12</b></span></span>
+            <span class="bingo-card-ball bingo-card-ball-two"><span>O<b>68</b></span></span>
+          </span>
           <span class="card-details"><strong>Muha Bingo</strong><small>75-Ball Bingo</small></span>
-          <span class="card-play">▶</span>
+          <span class="card-play" aria-hidden="true">▶</span>
         </button>
         <button class="game-card card-sorry" type="button" data-game="sorry">
           <span class="card-visual"><span class="mini-reels">1 2 3 4</span><i>♟</i></span>
@@ -218,9 +237,19 @@
           <span class="card-play">▶</span>
         </button>
         <button class="game-card card-yahtzee" type="button" data-game="yahtzee">
-          <span class="card-visual"><span class="mini-reels">⚄ ⚅ ⚄</span><i>⚂</i></span>
+          <span class="card-visual" aria-hidden="true">
+            <span class="yahtzee-card-sheet">
+              <b>Scorecard</b>
+              <span>Yahtzee <b>50</b></span>
+              <span>Large Straight <b>40</b></span>
+              <span>Full House <b>25</b></span>
+            </span>
+            <span class="yahtzee-card-dice">
+              <span></span><span></span><span></span><span></span><span></span>
+            </span>
+          </span>
           <span class="card-details"><strong>Yahtzee</strong><small>Classic Dice Game</small></span>
-          <span class="card-play">▶</span>
+          <span class="card-play" aria-hidden="true">▶</span>
         </button>
       </div>
     </section>
@@ -312,7 +341,7 @@
 
   <script src="interaction-lock.js?build=20260811-horizontal-rails"></script>
   <script src="components/new-game-badge.js?build=20261106-badge-v152"></script>
-  <script src="launcher.js?build=featured-mine-vault"></script>
+  <script src="launcher.js?build=game-card-art"></script>
   <script src="pwa.js?build=20261104-deal-controls-v122"></script>
 <script type="module" src="./shared-help/suite-help.js?build=mine-vault-settings"></script>
 </body>

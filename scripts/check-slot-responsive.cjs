@@ -377,3 +377,45 @@ for (const game of games) test(`${game}: rapid taps stop one spin and reveal res
   await page.close();
  }
 });
+
+test('hosted slots keep enlarged credit readouts beneath the reels at compact desktop size', async () => {
+ const p = await browser.newPage({viewport: {width: 1109, height: 775}});
+ try {
+  for (const game of games) {
+   await p.goto(`${origin}/index.html#${game}`);
+   const frame = p.frameLocator('#gameFrame');
+   const dock = frame.locator(`body.slot-game-${game} .slot-phone-dock`);
+   await dock.waitFor();
+   await p.locator('#gameLoadState').waitFor({state: 'hidden'});
+   const layout = await dock.evaluate(element => {
+    const reels = document.querySelector('.reels');
+    const balance = element.querySelector('[data-phone-balance]');
+    return {
+     reelsBottom: reels.getBoundingClientRect().bottom,
+     dockTop: element.getBoundingClientRect().top,
+     dockBottom: element.getBoundingClientRect().bottom,
+     viewport: innerHeight,
+     scrollHeight: document.documentElement.scrollHeight,
+     balanceFont: parseFloat(getComputedStyle(balance).fontSize),
+     balanceLabel: element.querySelector('[data-phone-balance-label]').textContent,
+     reelBorder: getComputedStyle(reels.querySelector('.cell')).borderTopColor,
+    };
+   });
+   assert.ok(layout.reelsBottom <= layout.dockTop, `${game}: reels sit above controls`);
+   assert.ok(layout.dockBottom <= layout.viewport && layout.scrollHeight <= layout.viewport, `${game}: play fits without scrolling`);
+   assert.ok(layout.balanceFont >= 20, `${game}: balance stays readable`);
+   assert.match(layout.balanceLabel, /^Available (Credits|Balance)$/);
+   if (game === 'big-money-deluxe') {
+    assert.equal(layout.reelBorder, 'rgba(0, 0, 0, 0)');
+    const displayMode = p.locator('#slotModeToolbar');
+    await displayMode.click();
+    await frame.locator('[data-phone-balance-label]', {hasText: 'Available Balance'}).waitFor();
+    assert.match(await frame.locator('[data-phone-balance]').innerText(), /^\$/);
+    await displayMode.click();
+    await frame.locator('[data-phone-balance-label]', {hasText: 'Available Credits'}).waitFor();
+   }
+  }
+ } finally {
+  await p.close();
+ }
+});
