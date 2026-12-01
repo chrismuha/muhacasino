@@ -686,15 +686,67 @@ test('enlarged cards keep identical bounds across designs and trackpad gestures 
   assert.equal(await p.evaluate(()=>window.__dealTest.state.plays),0);await close(p);
  }
 });
-test('launcher carousel arrows fit above phone bottom and precise trackpad swipes move slides',async()=>{
- for(const viewport of [{width:390,height:650},{width:320,height:568},{width:430,height:740}]){
-  const p=await open(viewport);await p.goto(origin+'/index.html');await p.evaluate(()=>document.fonts.ready);await p.evaluate(()=>new Promise(resolve=>setTimeout(resolve,100)));
-  const geometry=await p.evaluate(()=>({arrows:[...document.querySelectorAll('.hero-arrow')].map(e=>e.getBoundingClientRect().toJSON()),actions:document.querySelector('.hero-slide.active .hero-actions').getBoundingClientRect().toJSON(),controls:document.querySelector('.hero-controls').getBoundingClientRect().toJSON(),height:innerHeight}));
-  assert.ok(geometry.arrows.every(r=>r.top>=0&&r.bottom<=geometry.height-16),JSON.stringify(geometry));assert.ok(geometry.controls.top>=geometry.actions.bottom+8,JSON.stringify(geometry));
-  const before=await p.locator('.hero-slide.active').getAttribute('data-hero-game');await horizontalWheel(p.locator('#heroTrack'),8);const after=await p.locator('.hero-slide.active').getAttribute('data-hero-game');assert.notEqual(after,before);
-  await horizontalWheel(p.locator('#heroTrack'),8);assert.equal(await p.locator('.hero-slide.active').getAttribute('data-hero-game'),after);
-  await horizontalWheel(p.locator('#heroTrack'),-8);assert.equal(await p.locator('.hero-slide.active').getAttribute('data-hero-game'),before);
-  if(artifacts)await shot(p,`launcher-controls-${viewport.width}`);await close(p);
+test('launcher carousel fills the viewport, names its games, and releases mouse drags',async()=>{
+ for(const viewport of [{width:390,height:650},{width:320,height:568},{width:430,height:740},{width:1109,height:775},{width:1440,height:900}]){
+  const p=await browser.newPage({viewport,serviceWorkers:'block'});
+  await p.goto(origin+'/index.html');await p.evaluate(()=>document.fonts.ready);
+  const slide=p.locator('.hero-slide.active');
+  await slide.waitFor();
+  const geometry=await p.evaluate(()=>({
+   card:document.querySelector('.hero-slide.active').getBoundingClientRect().toJSON(),
+   arrows:[...document.querySelectorAll('.hero-arrow')].map(button=>button.getBoundingClientRect().toJSON()),
+   play:document.querySelector('.hero-slide.active .card-play').getBoundingClientRect().toJSON(),
+   controls:document.querySelector('.hero-controls').getBoundingClientRect().toJSON(),
+   width:innerWidth,height:innerHeight
+  }));
+  assert.equal(geometry.card.x,0);
+  assert.equal(geometry.card.width,geometry.width);
+  assert.equal(geometry.card.height,geometry.height);
+  assert.ok(geometry.arrows.every(r=>r.top>=0&&r.bottom<=geometry.height),JSON.stringify(geometry));
+  assert.ok(geometry.controls.top>=geometry.play.bottom+8,JSON.stringify(geometry));
+  const matches=await p.locator('.hero-slide').evaluateAll(slides=>slides.map(card=>{
+   const libraryCard=document.querySelector(`#allGames > [data-game="${card.dataset.game}"]`);
+   return {id:card.dataset.game,identical:card.innerHTML===libraryCard.innerHTML};
+  }));
+  assert.deepEqual(matches.map(({id})=>id),['big-money-deluxe','mine-vault','monopoly-deal','bingo','neon-slots','pretty-penny','treasurepots']);
+  assert.ok(matches.every(({identical})=>identical));
+  assert.deepEqual(await p.locator('.hero-game').allTextContents(),['Big Money Deluxe','Mine Vault','Monopoly Deal','Muha Bingo','Neon Slots','Pretty Penny','Treasure Pots']);
+  const before=await slide.getAttribute('data-game');assert.equal(before,'big-money-deluxe');
+  await horizontalWheel(p.locator('#heroTrack'),8);assert.equal(await slide.getAttribute('data-game'),'mine-vault');
+  await horizontalWheel(p.locator('#heroTrack'),8);assert.equal(await slide.getAttribute('data-game'),'mine-vault');
+  await horizontalWheel(p.locator('#heroTrack'),-8);assert.equal(await slide.getAttribute('data-game'),before);
+  await p.getByRole('button',{name:'Muha Bingo',exact:true}).click();
+  assert.equal(await slide.locator('.card-details strong').textContent(),'Muha Bingo');
+  assert.equal(await p.getByRole('button',{name:'Muha Bingo',exact:true}).getAttribute('aria-current'),'true');
+
+  const box=await slide.boundingBox();
+  await p.mouse.move(box.width*.75,box.height*.45);await p.mouse.down();
+  await p.mouse.move(box.width*.25,box.height*.45,{steps:8});await p.mouse.up();
+  assert.equal(await slide.getAttribute('data-game'),'neon-slots');
+  await p.mouse.move(box.width*.75,box.height*.45,{steps:8});
+  assert.equal(await slide.getAttribute('data-game'),'neon-slots');
+  assert.equal(new URL(p.url()).hash,'');
+
+  const rail=p.locator('#allGames');
+  await rail.scrollIntoViewIfNeeded();
+  const railBox=await rail.boundingBox();
+  const railX=railBox.x+railBox.width*.75;
+  const railY=railBox.y+railBox.height*.5;
+  await p.mouse.move(railX,railY);await p.mouse.down();
+  await p.mouse.move(railBox.x+railBox.width*.25,railY,{steps:8});
+  await p.mouse.move(railBox.x+railBox.width*.25,Math.max(0,railBox.y-10));await p.mouse.up();
+  const scrolled=await rail.evaluate(el=>el.scrollLeft);
+  assert.ok(scrolled>0);
+  assert.equal(await rail.evaluate(el=>el.classList.contains('is-direct-scrolling')),false);
+  await p.mouse.move(railX,railY,{steps:8});
+  assert.equal(await rail.evaluate(el=>el.scrollLeft),scrolled);
+  assert.equal(new URL(p.url()).hash,'');
+
+  await p.getByRole('button',{name:'Big Money Deluxe',exact:true}).click();
+  if(artifacts)await shot(p,`launcher-controls-${viewport.width}`);
+  await slide.focus();await p.keyboard.press('Enter');
+  await p.waitForURL(url=>url.hash==='#big-money-deluxe');
+  await p.close();
  }
 });
 

@@ -36,7 +36,6 @@ const games = {
   },
   bingo: {
     title: "Muha Bingo",
-    libraryTitle: "Bingo",
     version: "v1.2.1",
     path: "games/bingo/index.html",
     categories: ["hall", "feature"],
@@ -220,12 +219,8 @@ toolbarCollapseButton.addEventListener("click", () => {
 
 setGameToolbarCollapsed(false);
 
-function gameLibraryTitle(id) {
-  return games[id].libraryTitle ?? games[id].title;
-}
-
 function compareGameTitles(leftId, rightId) {
-  return gameLibraryTitle(leftId).localeCompare(gameLibraryTitle(rightId), undefined, { sensitivity: "base" });
+  return games[leftId].title.localeCompare(games[rightId].title, undefined, { sensitivity: "base" });
 }
 
 const allGamesRail = document.querySelector("#allGames");
@@ -236,68 +231,20 @@ if (allGamesRail) {
 }
 
 const heroTrack = document.querySelector("#heroTrack");
-if (heroTrack) {
-  [...heroTrack.querySelectorAll(":scope > [data-hero-game]")]
-    .sort((left, right) => compareGameTitles(left.dataset.heroGame, right.dataset.heroGame))
-    .forEach((slide) => heroTrack.append(slide));
-}
+const slides = [...allGamesRail.querySelectorAll(":scope > [data-featured]")].map((card) => {
+  const slide = card.cloneNode(true);
+  slide.classList.add("hero-slide");
+  return slide;
+});
+heroTrack.append(...slides);
 
-const slides = [...document.querySelectorAll(".hero-slide")];
-const heroDots = document.querySelector("#heroDots");
+const heroGames = document.querySelector("#heroGames");
 const categoryResults = document.querySelector("#categoryResults");
 const categoryTitle = document.querySelector("#categoryTitle");
 const categoryRail = document.querySelector("#categoryRail");
 let activeSlide = 0;
 let sliderTimer;
 const featuredSection = document.querySelector('#featured');
-let featuredLayoutFrame = 0;
-
-// Measure all slides, not only the active one, so slide changes cannot move the copy.
-function syncFeaturedLayout() {
-  if (!featuredSection || !featuredSection.clientWidth || launcher.hidden) return;
-  const slots = [
-    ['--featured-eyebrow-height', '.hero-content > .eyebrow'],
-    ['--featured-title-height', '.hero-content > h1'],
-    ['--featured-copy-height', '.hero-content > p:not(.eyebrow)'],
-    ['--featured-actions-height', '.hero-actions'],
-  ];
-  const sizes = slots.map(([property, selector]) => {
-    const height = Math.ceil(Math.max(0, ...slides.map(slide => slide.querySelector(selector)?.getBoundingClientRect().height || 0)));
-    const value = `${height}px`;
-    if (featuredSection.style.getPropertyValue(property) !== value) featuredSection.style.setProperty(property, value);
-    return height;
-  });
-  const copyHeight = sizes.reduce((total, height) => total + height, 0);
-  const required = Math.ceil(Math.max(0, ...slides.map(slide => {
-    const padding = getComputedStyle(slide);
-    const content = getComputedStyle(slide.querySelector('.hero-content'));
-    return parseFloat(padding.paddingTop) + parseFloat(padding.paddingBottom) + copyHeight + 3 * (parseFloat(content.rowGap) || 0);
-  })));
-  const minimum = `${required}px`;
-  if (featuredSection.style.getPropertyValue('--featured-content-min-height') !== minimum) {
-    featuredSection.style.setProperty('--featured-content-min-height', minimum);
-  }
-}
-
-function scheduleFeaturedLayout() {
-  cancelAnimationFrame(featuredLayoutFrame);
-  featuredLayoutFrame = requestAnimationFrame(syncFeaturedLayout);
-}
-
-if (featuredSection) {
-  let previousWidth = -1;
-  const observer = new ResizeObserver(entries => {
-    const width = entries[0].contentRect.width;
-    if (Math.abs(width - previousWidth) > .5) {
-      previousWidth = width;
-      scheduleFeaturedLayout();
-    }
-  });
-  observer.observe(featuredSection);
-  window.addEventListener('resize', scheduleFeaturedLayout);
-  document.fonts?.ready.then(scheduleFeaturedLayout);
-  document.fonts?.addEventListener('loadingdone', scheduleFeaturedLayout);
-}
 let heroWheelLast=0,heroWheelTotal=0,heroWheelDirection=0,heroWheelLocked=false;
 
 let gameLoadTimer = 0;
@@ -313,10 +260,17 @@ function showSlide(index) {
     slide.setAttribute('aria-hidden', String(!active));
     slide.inert = !active;
   });
-  [...heroDots.children].forEach((dot, dotIndex) => {
-    dot.classList.toggle("active", dotIndex === activeSlide);
-    dot.setAttribute("aria-current", dotIndex === activeSlide ? "true" : "false");
+  [...heroGames.children].forEach((button, buttonIndex) => {
+    const active = buttonIndex === activeSlide;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-current", String(active));
   });
+  const selection = heroGames.children[activeSlide];
+  if (selection.offsetLeft < heroGames.scrollLeft) {
+    heroGames.scrollLeft = selection.offsetLeft;
+  } else if (selection.offsetLeft + selection.offsetWidth > heroGames.scrollLeft + heroGames.clientWidth) {
+    heroGames.scrollLeft = selection.offsetLeft + selection.offsetWidth - heroGames.clientWidth;
+  }
 }
 
 function restartSlider() {
@@ -328,15 +282,15 @@ function restartSlider() {
 }
 
 slides.forEach((slide, index) => {
-  const dot = document.createElement("button");
-  dot.className = "hero-dot";
-  dot.type = "button";
-  dot.setAttribute("aria-label", `Show ${gameLibraryTitle(slide.dataset.heroGame)}`);
-  dot.addEventListener("click", () => {
+  const button = document.createElement("button");
+  button.className = "hero-game";
+  button.type = "button";
+  button.textContent = slide.querySelector(".card-details strong").textContent;
+  button.addEventListener("click", () => {
     showSlide(index);
     restartSlider();
   });
-  heroDots.append(dot);
+  heroGames.append(button);
 });
 
 document.querySelector("#heroPrevious").addEventListener("click", () => {
@@ -356,25 +310,36 @@ function addHorizontalSwipe(element, onSwipe, { dragScroll = false } = {}) {
   let startScrollLeft = 0;
   let dragged = false;
 
+  function endDrag() {
+    const capturedPointer = pointerId;
+    pointerId = null;
+    if (capturedPointer !== null && element.hasPointerCapture(capturedPointer)) {
+      element.releasePointerCapture(capturedPointer);
+    }
+    element.classList.remove("is-direct-scrolling");
+  }
+
   element.style.touchAction = "pan-y pinch-zoom";
   element.addEventListener("pointerdown", (event) => {
     const interactiveTarget = event.target.closest("button, a, input, select, textarea, label");
-    if (interactiveTarget && (!dragScroll || !interactiveTarget.matches(".game-card"))) return;
+    if (interactiveTarget && !interactiveTarget.matches(".game-card")) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
     pointerId = event.pointerId;
     startX = event.clientX;
     startY = event.clientY;
     startScrollLeft = element.scrollLeft;
     dragged = false;
-    if (!dragScroll) {
-      element.setPointerCapture?.(pointerId);
-    }
   });
   element.addEventListener("pointermove", (event) => {
     if (event.pointerId !== pointerId) return;
+    if (event.pointerType === "mouse" && !(event.buttons & 1)) {
+      endDrag();
+      return;
+    }
     const deltaX = event.clientX - startX;
     const deltaY = event.clientY - startY;
     if (Math.abs(deltaX) < 5 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.1) return;
+    if (!dragged) element.setPointerCapture(pointerId);
     dragged = true;
     if (dragScroll) {
       element.classList.add("is-direct-scrolling");
@@ -385,31 +350,32 @@ function addHorizontalSwipe(element, onSwipe, { dragScroll = false } = {}) {
     if (event.pointerId !== pointerId) return;
     const deltaX = event.clientX - startX;
     const deltaY = event.clientY - startY;
-    element.releasePointerCapture?.(pointerId);
-    pointerId = null;
-    element.classList.remove("is-direct-scrolling");
-    if (!dragScroll && Math.abs(deltaX) >= 30 && Math.abs(deltaX) > Math.abs(deltaY)) {
+    endDrag();
+    if (dragged && !dragScroll && Math.abs(deltaX) >= 30 && Math.abs(deltaX) > Math.abs(deltaY)) {
       onSwipe(deltaX < 0 ? 1 : -1);
     }
   });
-  element.addEventListener("pointercancel", () => {
-    pointerId = null;
-    element.classList.remove("is-direct-scrolling");
+  element.addEventListener("pointercancel", (event) => {
+    if (event.pointerId === pointerId) endDrag();
   });
+  element.addEventListener("lostpointercapture", (event) => {
+    if (event.target === element && event.pointerId === pointerId) endDrag();
+  });
+  window.addEventListener("blur", endDrag);
   element.addEventListener("click", (event) => {
-    if (!dragged) return;
+    if (!dragged || event.detail === 0) return;
     event.preventDefault();
     event.stopPropagation();
     dragged = false;
   }, true);
 }
 
-addHorizontalSwipe(document.querySelector("#heroTrack"), (direction) => {
+addHorizontalSwipe(heroTrack, (direction) => {
   showSlide(activeSlide + direction);
   restartSlider();
 });
 
-document.querySelector('#featured').addEventListener('wheel',event=>{
+heroTrack.addEventListener('wheel',event=>{
  if(event.ctrlKey||event.metaKey||Math.abs(event.deltaX)<=Math.abs(event.deltaY)*1.2)return;
  const dx=event.deltaX*(event.deltaMode===1?16:event.deltaMode===2?innerWidth:1);
  if(Math.abs(dx)<.5)return;
@@ -481,7 +447,6 @@ function showLauncher(updateHistory = true) {
   gameLoadState.hidden = true;
   gameView.hidden = true;
   launcher.hidden = false;
-  scheduleFeaturedLayout();
   document.body.classList.remove("game-open");
   window.scrollTo({top:libraryScrollY,left:0,behavior:"instant"});
   bingoToolbarControls.hidden = true;
@@ -804,7 +769,6 @@ window.addEventListener("popstate", () => {
   else showLauncher(false);
 });
 
-syncFeaturedLayout();
 showSlide(0);
 restartSlider();
 const requestedGame = window.location.hash.slice(1);

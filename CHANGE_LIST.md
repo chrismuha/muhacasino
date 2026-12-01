@@ -24,7 +24,7 @@
 
 ### Interface and accessibility
 
-- Alphabetized game choices in the library, category lists, preview menu, guides, release history, and featured slider. The slider starts with Big Money Deluxe, Bingo, and Mine Vault.
+- Alphabetized game choices in the library, category lists, preview menu, guides, release history, and featured slider. The slider starts with Big Money Deluxe, Mine Vault, and Monopoly Deal.
 - All card previews use the same artwork and proportions as the hand, including dotted rent rows and both halves of two-color wilds. This applies to enlarged hand cards, drawn cards, Bank, Properties, the discard pile, and the card catalog.
 - Brighten the latest pick, dim earlier picks, and keep every unopened tile colored and blank.
 - Centered game titles and version labels in the casino header and moved Help below the title on narrower screens.
@@ -35,7 +35,9 @@
 - Enlarged labels and controls in Hall settings, Dealer forms, and dauber options.
 - Enlarged move buttons and card hints in Sorry! and the game controls and status text in Yahtzee.
 - Enlarged the available credit, balance, and wager text in the play controls.
-- Feature Mine Vault on the home-page carousel with a preview of its tile board and a Play now button.
+- Feature Mine Vault on the home-page carousel with a tile-board preview and a play control.
+- Featured game cards fill the screen and use the same artwork, titles, subtitles, and play controls as the smaller library cards.
+- Featured slider buttons show game names, and mouse dragging in the slider and game library stops when the button is released.
 - Game controls fill the phone game area, with a fixed Done button and a scrollable control list.
 - Game guide uses compact navigation and one scrollable area for rules and release notes. A topic index links to rules, and display details and past releases can expand. Release categories use plain-text headings.
 - Game Settings displays option names in title case, with short connecting words such as “and” kept lowercase.
@@ -43,6 +45,7 @@
 - Kept reel symbols and two-line award labels inside their cells on short screens.
 - Larger Game Settings text and taller controls make preferences and table colors easier to read.
 - Larger Settings text and taller inputs make odds, options, and descriptions easier to read on phones and desktops.
+- Muha Bingo uses its full game name in the slider, library, preview, and guide navigation.
 - Neon Slots uses square-top reel tiles, award chips, and jackpot badges with small rounded bottom corners. Winning symbols have an inset outline.
 - New game setup uses your selected table background color and keeps scrolling instructions clear of the panel edges.
 - Phone Bank, Play, Flip, Discard, and Pass controls retain 48-pixel circles. Normal phone play uses compact labels in two columns at widths of at least 390 pixels; enlarged reading views keep larger labels. Browsing keeps all action slots in place with unavailable actions dimmed and explained, so card options do not shift the center preview or hand.

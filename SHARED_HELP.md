@@ -45,7 +45,7 @@ Automatically lower bet is on by default and saved separately for each slot. Whe
 
 Big Money Deluxe v1.4.0, Neon Slots v1.4.0, Pretty Penny v1.4.0, and Treasurepots v1.4.0 include this setting.
 
-Monopoly Deal v1.6.0 (TBD) library artwork: Monopoly Deal uses a red title accent in the game library. Its smaller library card shows the full cover illustration without cropping.
+Monopoly Deal v1.6.0 (TBD) library artwork: Monopoly Deal uses the same cover artwork and white title in the featured slider and the game library.
 
 Monopoly Deal v1.6.0 (TBD) short phone controls: Phone table controls stay visible in two rows, including short iPhone screens. The larger center card preview is restored. Game settings follows the selected table color, including live color changes. In v1.6.0 the utilities move to a separate Tools dialog, replacing these earlier inline rows.
 

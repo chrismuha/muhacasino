@@ -47,7 +47,6 @@ body.game-open #gameView.toolbar-collapsed { --casino-toolbar-height:28px; }
 @media (max-height: 500px) {
   #launcher .topbar { height: 64px; }
   #launcher .brand { font-size: 12pt; }
-  #launcher .hero-content { padding-top: 20px; }
   body.game-open #gameView .game-toolbar { max-height: var(--casino-toolbar-height); overflow-y: auto; }
   body.game-open #gameView #currentGame { font-size: clamp(10.5pt, 3vw, 15pt); line-height: 1.1; }
 }
