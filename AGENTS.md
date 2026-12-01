@@ -4,6 +4,14 @@
 
 - Always specify font sizes in points (`pt`) in user interfaces, stylesheets, templates, documents, generated assets, and documentation. Convert point values only at the boundary of an API that requires a different unit.
 
+## Game ordering
+
+- Keep game selectors, library and category lists, and featured game sliders in alphabetical order by display title. When adding or renaming a game, place it in order in every list where it appears. Start featured sliders at the first alphabetical game.
+
+## New badges
+
+- Show a New badge or promotional New label only when the user explicitly requests it for that game or item. Leave it off by default, including for newly added items.
+
 ## Push and release-note scope
 
 - When the user asks to push, default to all pending work in each repository covered by the request. Include all local commits awaiting push, staged and unstaged changes, and untracked project files that belong in Git. Review the full set, commit as needed, and verify the remote branch after pushing. For a suite-wide or organization-wide push, inspect every repository in that scope. Honor any narrower scope the user specifies.
@@ -36,8 +44,8 @@ These project-specific rules take precedence over conflicting inherited build an
 
 ## Release version numbering
 
-- Use a separate release sequence for each versioned project. A new sequence starts at `1.0.0`. Show zero-patch versions as `v1.0`, `v1.1`, and so on in public app and documentation labels. Show all three parts for maintenance patches, such as `v1.0.4`. Keep all three parts in machine-readable metadata and GitHub release titles and tags.
-- Use patch increments `.1` through `.4` within a minor series for small user-facing fixes and refinements. Advance the minor number and reset the patch for a substantial feature or coherent set of larger user-facing improvements. Continue the same pattern through `v1.4`. An explicitly authorized major-series rollover starts at `v2.0`. At patch `.4`, use the next planned release or follow an explicitly requested maintenance version.
+- Use a separate release sequence for each versioned project. A new sequence starts at `1.0.0`. Use all three version numbers, including a zero patch, in public labels, documentation, metadata, and GitHub release titles and tags. Display labels and tags use the existing `v` prefix, such as `v1.0.0` and `v1.0.4`.
+- Use patch increments `.1` through `.4` within a minor series for small user-facing fixes and refinements. Advance the minor number and reset the patch for a substantial feature or coherent set of larger user-facing improvements. Continue the same pattern through `v1.4.0`. An explicitly authorized major-series rollover starts at `v2.0.0`. At patch `.4`, use the next planned release or follow an explicitly requested maintenance version.
 - Choose the increment from the completed user-facing changes going into the release, including work in the commits being prepared. Treat related commits as one release. Keep routine internal changes, documentation, tests, dependency maintenance, and packaging in the current or pending version. Review existing drafts and reuse a matching pending version when appropriate. Bump the version only when the user explicitly requests it for the current work.
 - Keep public labels consistent across the app, guides, and release notes. Preserve historical version identifiers and dates. Apply project-specific version exceptions where they are explicitly documented.
 - Monopoly Deal follows its own version and label policy in `games/monopoly-deal/AGENTS.md`.

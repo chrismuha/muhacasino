@@ -14,9 +14,9 @@
   <link rel="icon" href="icons/casino-mark-v5.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/casino-touch-v5.png" sizes="180x180">
   <link rel="manifest" href="manifest.webmanifest?v=20261104-deal-controls-v122">
-  <link rel="stylesheet" href="styles.css?build=game-card-art">
+  <link rel="stylesheet" href="styles.css?build=slot-and-tabletop-card-art">
   <link rel="stylesheet" href="safe-area.css?build=centered-game-header">
-  <link rel="stylesheet" href="featured-layout.css?build=deal-cover-contrast">
+  <link rel="stylesheet" href="featured-layout.css?build=shared-card-typography">
 </head>
 <body>
   <main id="launcher">
@@ -42,36 +42,6 @@
 
     <section id="featured" class="hero" aria-label="Featured games">
       <div id="heroTrack" class="hero-track">
-        <article class="hero-slide vault-slide" data-hero-game="mine-vault">
-          <div class="hero-content">
-            <p class="eyebrow">New game</p>
-            <h1><span class="hero-title-line">Mine</span><em class="hero-title-line">Vault</em></h1>
-            <p>Uncover gems to raise your payout. Cash out in play credits before you hit a mine.</p>
-            <div class="hero-actions">
-              <button class="primary-button" type="button" data-game="mine-vault">▶ Play now</button>
-              <a class="secondary-button" href="#games">View all games</a>
-            </div>
-          </div>
-          <div class="hero-art vault-hero-art" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span>
-              <span></span><span class="vault-hero-gem"></span><span></span><span></span><span></span>
-              <span></span><span class="vault-hero-gem"></span><span></span><span></span><span></span>
-              <span></span><span></span><span class="vault-hero-gem"></span><span class="vault-hero-gem vault-hero-pick"></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span>
-          </div>
-        </article>
-        <article class="hero-slide deal-slide" data-hero-game="monopoly-deal">
-          <div class="hero-content">
-            <p class="eyebrow">At the table · 2–4 players</p>
-            <h1><span class="hero-title-line">Monopoly</span><em class="hero-title-line">Deal</em></h1>
-            <p>Collect your colors. Steal the perfect set. Bring your best poker face to this fast-playing card game.</p>
-            <div class="hero-actions">
-              <button class="primary-button" type="button" data-game="monopoly-deal">▶ Play now</button>
-              <a class="secondary-button" href="#games">View all games</a>
-            </div>
-          </div>
-          <div class="hero-art deal-art" aria-hidden="true"></div>
-        </article>
         <article class="hero-slide money-slide" data-hero-game="big-money-deluxe">
           <div class="hero-glow"></div>
           <div class="hero-content">
@@ -87,6 +57,55 @@
             <span class="coin coin-one">$</span><span class="coin coin-two">$</span>
             <div class="cabinet"><span>777</span><b>JACKPOT</b></div>
           </div>
+        </article>
+
+        <article class="hero-slide bingo-slide" data-hero-game="bingo">
+          <div class="hero-glow"></div>
+          <div class="hero-content">
+            <p class="eyebrow">Classic hall favorite</p>
+            <h1><em class="hero-title-line">Bingo</em></h1>
+            <p>Play 75-ball Bingo with automatic card ranking, dozens of winning patterns, and live calling controls.</p>
+            <div class="hero-actions">
+              <button class="primary-button" type="button" data-game="bingo">▶ Play now</button>
+              <a class="secondary-button" href="#games">View all games</a>
+            </div>
+          </div>
+          <div class="hero-art bingo-art" aria-hidden="true">
+            <span class="bingo-ball-art">B<br><b>12</b></span>
+            <div class="cabinet"><span>BINGO</span><b>MUHA BINGO</b></div>
+          </div>
+        </article>
+
+        <article class="hero-slide vault-slide" data-hero-game="mine-vault">
+          <div class="hero-content">
+            <p class="eyebrow">Gem wager game</p>
+            <h1><span class="hero-title-line">Mine</span><em class="hero-title-line">Vault</em></h1>
+            <p>Uncover gems to raise your payout. Cash out in play credits before you hit a mine.</p>
+            <div class="hero-actions">
+              <button class="primary-button" type="button" data-game="mine-vault">▶ Play now</button>
+              <a class="secondary-button" href="#games">View all games</a>
+            </div>
+          </div>
+          <div class="hero-art vault-hero-art" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span class="vault-hero-gem"></span><span></span><span></span><span></span>
+              <span></span><span class="vault-hero-gem"></span><span></span><span></span><span></span>
+              <span></span><span></span><span class="vault-hero-gem"></span><span class="vault-hero-gem vault-hero-pick"></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </article>
+
+        <article class="hero-slide deal-slide" data-hero-game="monopoly-deal">
+          <div class="hero-content">
+            <p class="eyebrow">At the table · 2–4 players</p>
+            <h1><span class="hero-title-line">Monopoly</span><em class="hero-title-line">Deal</em></h1>
+            <p>Collect your colors. Steal the perfect set. Bring your best poker face to this fast-playing card game.</p>
+            <div class="hero-actions">
+              <button class="primary-button" type="button" data-game="monopoly-deal">▶ Play now</button>
+              <a class="secondary-button" href="#games">View all games</a>
+            </div>
+          </div>
+          <div class="hero-art deal-art" aria-hidden="true"></div>
         </article>
 
         <article class="hero-slide neon-slide" data-hero-game="neon-slots">
@@ -139,23 +158,6 @@
             <div class="cabinet"><span>☘ $ ☘</span><b>TREASURE WIN</b></div>
           </div>
         </article>
-
-        <article class="hero-slide bingo-slide" data-hero-game="bingo">
-          <div class="hero-glow"></div>
-          <div class="hero-content">
-            <p class="eyebrow">Classic hall favorite</p>
-            <h1><span class="hero-title-line">Muha</span><em class="hero-title-line">Bingo</em></h1>
-            <p>Play 75-ball Bingo with automatic card ranking, dozens of winning patterns, and live calling controls.</p>
-            <div class="hero-actions">
-              <button class="primary-button" type="button" data-game="bingo">▶ Play now</button>
-              <a class="secondary-button" href="#games">View all games</a>
-            </div>
-          </div>
-          <div class="hero-art bingo-art" aria-hidden="true">
-            <span class="bingo-ball-art">B<br><b>12</b></span>
-            <div class="cabinet"><span>BINGO</span><b>MUHA BINGO</b></div>
-          </div>
-        </article>
       </div>
 
       <div class="hero-controls" role="group" aria-label="Featured game controls">
@@ -177,38 +179,21 @@
         </div>
       </div>
       <div id="allGames" class="game-rail">
-        <button class="game-card card-vault" type="button" data-game="mine-vault">
+        <button class="game-card illustrated-card card-money" type="button" data-game="big-money-deluxe">
           <span class="card-visual" aria-hidden="true">
-            <span class="vault-card-board">
-              <span></span><span></span><span class="vault-card-gem"></span><span></span><span></span>
-              <span class="vault-card-gem"></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span class="vault-card-gem vault-card-pick"></span><span></span><span class="vault-card-mine"></span>
-              <span></span><span class="vault-card-gem"></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span class="vault-card-gem"></span><span></span>
+            <span class="slot-card-cabinet">
+              <span class="slot-card-marquee"></span>
+              <span class="slot-card-reels">
+                <span>🍒</span><span>🔔</span><span>🍋</span>
+                <span>💎</span><span>💎</span><span>💎</span>
+                <span>⭐</span><span>🍋</span><span>🍀</span>
+              </span>
+              <span class="slot-card-tray"></span>
             </span>
+            <span class="slot-card-coin">$</span>
           </span>
-          <span class="card-details"><strong>Mine Vault</strong><small>Gem Wager Game</small></span>
-          <span class="card-play" aria-hidden="true">▶</span>
-        </button>
-        <button class="game-card card-money" type="button" data-game="big-money-deluxe">
-          <span class="card-visual"><span class="mini-reels">7 $ 7</span><i>💰</i></span>
           <span class="card-details"><strong>Big Money Deluxe</strong><small>Classic Cash</small></span>
-          <span class="card-play">▶</span>
-        </button>
-        <button class="game-card card-neon" type="button" data-game="neon-slots">
-          <span class="card-visual"><span class="mini-reels">⚡ BAR ⚡</span><i>ϟ</i></span>
-          <span class="card-details"><strong>Neon Slots</strong><small>Electric Casino</small></span>
-          <span class="card-play">▶</span>
-        </button>
-        <button class="game-card card-penny" type="button" data-game="pretty-penny">
-          <span class="card-visual"><span class="mini-reels">¢ ¢ ¢</span><i>¢</i></span>
-          <span class="card-details"><strong>Pretty Penny</strong><small>Feature Game</small></span>
-          <span class="card-play">▶</span>
-        </button>
-        <button class="game-card card-treasure" type="button" data-game="treasurepots">
-          <span class="card-visual"><span class="mini-reels">☘ $ ☘</span><i>🏆</i></span>
-          <span class="card-details"><strong>Treasure Pots</strong><small>Hold &amp; Link</small></span>
-          <span class="card-play">▶</span>
+          <span class="card-play" aria-hidden="true">▶</span>
         </button>
         <button class="game-card card-bingo" type="button" data-game="bingo">
           <span class="card-visual" aria-hidden="true">
@@ -223,18 +208,95 @@
             <span class="bingo-card-ball bingo-card-ball-one"><span>B<b>12</b></span></span>
             <span class="bingo-card-ball bingo-card-ball-two"><span>O<b>68</b></span></span>
           </span>
-          <span class="card-details"><strong>Muha Bingo</strong><small>75-Ball Bingo</small></span>
+          <span class="card-details"><strong>Bingo</strong><small>75-Ball Bingo</small></span>
           <span class="card-play" aria-hidden="true">▶</span>
         </button>
-        <button class="game-card card-sorry" type="button" data-game="sorry">
-          <span class="card-visual"><span class="mini-reels">1 2 3 4</span><i>♟</i></span>
-          <span class="card-details"><strong>Sorry!</strong><small>Classic Board Game</small></span>
-          <span class="card-play">▶</span>
+        <button class="game-card card-vault" type="button" data-game="mine-vault">
+          <span class="card-visual" aria-hidden="true">
+            <span class="vault-card-board">
+              <span></span><span></span><span class="vault-card-gem"></span><span></span><span></span>
+              <span class="vault-card-gem"></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span class="vault-card-gem vault-card-pick"></span><span></span><span class="vault-card-mine"></span>
+              <span></span><span class="vault-card-gem"></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span class="vault-card-gem"></span><span></span>
+            </span>
+          </span>
+          <span class="card-details"><strong>Mine Vault</strong><small>Gem Wager Game</small></span>
+          <span class="card-play" aria-hidden="true">▶</span>
         </button>
         <button class="game-card card-deal" type="button" data-game="monopoly-deal">
-          <span class="card-visual"><span class="mini-reels">M DEAL M</span><i>▣</i></span>
+          <span class="card-visual" aria-hidden="true"></span>
           <span class="card-details"><strong>Monopoly Deal</strong><small>2–4 Player Card Game</small></span>
           <span class="card-play">▶</span>
+        </button>
+        <button class="game-card illustrated-card card-neon" type="button" data-game="neon-slots">
+          <span class="card-visual" aria-hidden="true">
+            <span class="slot-card-cabinet">
+              <span class="slot-card-marquee"></span>
+              <span class="slot-card-reels">
+                <span>🍋</span><span>🔔</span><span>🍀</span>
+                <span>💎</span><span class="neon-card-wild">ϟ</span><span>💎</span>
+                <span>🍒</span><span>⭐</span><span>🔔</span>
+              </span>
+              <span class="slot-card-tray"></span>
+            </span>
+          </span>
+          <span class="card-details"><strong>Neon Slots</strong><small>Electric Casino</small></span>
+          <span class="card-play" aria-hidden="true">▶</span>
+        </button>
+        <button class="game-card illustrated-card card-penny" type="button" data-game="pretty-penny">
+          <span class="card-visual" aria-hidden="true">
+            <span class="slot-card-cabinet">
+              <span class="slot-card-marquee"></span>
+              <span class="slot-card-reels">
+                <span><img src="games/pretty-penny/assets/symbols/bow.png" alt=""></span>
+                <span><img src="games/pretty-penny/assets/symbols/daisy.png" alt=""></span>
+                <span><img src="games/pretty-penny/assets/symbols/cupcake.png" alt=""></span>
+                <span><img src="games/pretty-penny/assets/symbols/piggy.png" alt=""></span>
+                <span><img src="games/pretty-penny/assets/symbols/penny.png" alt=""></span>
+                <span><img src="games/pretty-penny/assets/symbols/piggy.png" alt=""></span>
+                <span><img src="games/pretty-penny/assets/symbols/strawberry.png" alt=""></span>
+                <span><img src="games/pretty-penny/assets/symbols/bow.png" alt=""></span>
+                <span><img src="games/pretty-penny/assets/symbols/purse.png" alt=""></span>
+              </span>
+              <span class="slot-card-tray"></span>
+            </span>
+            <img class="penny-card-coin" src="games/pretty-penny/assets/symbols/penny.png" alt="">
+          </span>
+          <span class="card-details"><strong>Pretty Penny</strong><small>Feature Game</small></span>
+          <span class="card-play" aria-hidden="true">▶</span>
+        </button>
+        <button class="game-card illustrated-card card-sorry" type="button" data-game="sorry">
+          <span class="card-visual" aria-hidden="true">
+            <span class="sorry-card-board">
+              <span class="sorry-card-track sorry-card-track-top"></span>
+              <span class="sorry-card-track sorry-card-track-right"></span>
+              <span class="sorry-card-track sorry-card-track-bottom"></span>
+              <span class="sorry-card-track sorry-card-track-left"></span>
+              <span class="sorry-card-home">★</span>
+              <span class="sorry-card-pawn sorry-card-pawn-red"></span>
+              <span class="sorry-card-pawn sorry-card-pawn-blue"></span>
+            </span>
+            <span class="sorry-card-draw">4</span>
+          </span>
+          <span class="card-details"><strong>Sorry!</strong><small>Classic Board Game</small></span>
+          <span class="card-play" aria-hidden="true">▶</span>
+        </button>
+        <button class="game-card illustrated-card card-treasure" type="button" data-game="treasurepots">
+          <span class="card-visual" aria-hidden="true">
+            <span class="slot-card-cabinet">
+              <span class="slot-card-marquee"></span>
+              <span class="slot-card-reels">
+                <span>🌈</span><span>👑</span><span>🍀</span>
+                <span>🍀</span><span class="treasure-card-gem">♦</span><span>🍀</span>
+                <span>👑</span><span>🍀</span><span>🌈</span>
+              </span>
+              <span class="slot-card-tray"></span>
+            </span>
+            <span class="treasure-card-pot"></span>
+          </span>
+          <span class="card-details"><strong>Treasure Pots</strong><small>Hold &amp; Link</small></span>
+          <span class="card-play" aria-hidden="true">▶</span>
         </button>
         <button class="game-card card-yahtzee" type="button" data-game="yahtzee">
           <span class="card-visual" aria-hidden="true">
@@ -341,7 +403,7 @@
 
   <script src="interaction-lock.js?build=20260811-horizontal-rails"></script>
   <script src="components/new-game-badge.js?build=20261106-badge-v152"></script>
-  <script src="launcher.js?build=game-card-art"></script>
+  <script src="launcher.js?build=game-order-and-version-labels"></script>
   <script src="pwa.js?build=20261104-deal-controls-v122"></script>
 <script type="module" src="./shared-help/suite-help.js?build=mine-vault-settings"></script>
 </body>

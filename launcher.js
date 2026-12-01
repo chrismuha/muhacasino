@@ -1,65 +1,65 @@
 const games = {
   "monopoly-deal": {
     title: "Monopoly Deal", version: "v1.6.0",
-    isNew: false,
     path: "games/monopoly-deal/index.html",
     categories: ["table"],
   },
   "big-money-deluxe": {
     title: "Big Money Deluxe",
-    version: "v1.5",
+    version: "v1.5.0",
     path: "games/big-money-deluxe/index.html",
     categories: ["classic", "jackpot"],
   },
   "neon-slots": {
     title: "Neon Slots",
-    version: "v1.5",
+    version: "v1.5.0",
     path: "games/neon-slots/index.html",
     categories: ["classic", "jackpot"],
   },
   "pretty-penny": {
     title: "Pretty Penny",
-    version: "v1.5",
+    version: "v1.5.0",
     path: "games/pretty-penny/index.html",
     categories: ["feature", "jackpot"],
   },
   treasurepots: {
     title: "TreasurePots",
-    version: "v1.5",
+    version: "v1.5.0",
     path: "games/treasurepots/index.html",
     categories: ["feature", "jackpot"],
   },
   "mine-vault": {
     title: "Mine Vault",
-    version: "v1.0",
-    isNew: true,
+    version: "v1.0.0",
     path: "games/mine-vault/index.html",
     categories: ["feature"],
   },
   bingo: {
     title: "Muha Bingo",
+    libraryTitle: "Bingo",
     version: "v1.2.1",
     path: "games/bingo/index.html",
     categories: ["hall", "feature"],
   },
   sorry: {
     title: "Sorry!",
-    version: "v1.1",
+    version: "v1.1.0",
     path: "games/sorry/index.html",
     categories: ["table"],
   },
   yahtzee: {
     title: "Yahtzee",
-    version: "v1.1",
+    version: "v1.1.0",
     path: "games/yahtzee/index.html",
     categories: ["table"],
   },
 };
 
-// Set isNew: true on any game to show its reusable badge in every library list.
+// New badges are opt-in and require an explicit request.
 document.querySelectorAll('.game-card[data-game]').forEach(card => {
+  if (games[card.dataset.game]?.isNew !== true) return;
   const badge = document.createElement('new-game-badge');
-  badge.isNew = games[card.dataset.game]?.isNew === true;
+  badge.isNew = true;
   card.prepend(badge);
 });
 
@@ -220,8 +220,12 @@ toolbarCollapseButton.addEventListener("click", () => {
 
 setGameToolbarCollapsed(false);
 
+function gameLibraryTitle(id) {
+  return games[id].libraryTitle ?? games[id].title;
+}
+
 function compareGameTitles(leftId, rightId) {
-  return games[leftId].title.localeCompare(games[rightId].title, undefined, { sensitivity: "base" });
+  return gameLibraryTitle(leftId).localeCompare(gameLibraryTitle(rightId), undefined, { sensitivity: "base" });
 }
 
 const allGamesRail = document.querySelector("#allGames");
@@ -327,7 +331,7 @@ slides.forEach((slide, index) => {
   const dot = document.createElement("button");
   dot.className = "hero-dot";
   dot.type = "button";
-  dot.setAttribute("aria-label", `Show ${games[slide.dataset.heroGame].title}`);
+  dot.setAttribute("aria-label", `Show ${gameLibraryTitle(slide.dataset.heroGame)}`);
   dot.addEventListener("click", () => {
     showSlide(index);
     restartSlider();
@@ -801,7 +805,7 @@ window.addEventListener("popstate", () => {
 });
 
 syncFeaturedLayout();
-showSlide(Math.max(0, slides.findIndex((slide) => slide.dataset.heroGame === "mine-vault")));
+showSlide(0);
 restartSlider();
 const requestedGame = window.location.hash.slice(1);
 if (games[requestedGame]) launchGame(requestedGame, false);

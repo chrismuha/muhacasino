@@ -88,4 +88,3 @@
 
 /* Readable game descriptions throughout the casino dashboard. */
 #featured .hero-content>p:not(.eyebrow){color:#fff;font-size:clamp(13.5pt,1.6vw,16.5pt);line-height:1.45}
-.game-card .card-details small{color:#fff;font-size:clamp(12pt,1.3vw,13.5pt);line-height:1.4}

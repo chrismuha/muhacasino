@@ -20,10 +20,11 @@
 - Added a shared user-guide index for all eight casino games, with current-version labels, quick starts, detailed-rule directions, and release-history links. Help and the game-library footer link to the guides; Sorry! and Yahtzee also have direct guide and release-history links.
 - Consolidated closely spaced game updates into release milestones across all eight game histories, retaining the original change notes and recorded milestone dates.
 - Renumbered seven game histories into the 1.0 through 1.4 series. Patch numbers identify small updates, and minor numbers identify larger releases.
-- Shortened public game labels with a zero patch number, so versions such as 1.4.0 display as 1.4.
+- Use all three version numbers in game labels, guides, and release histories, including a zero patch.
 
 ### Interface and accessibility
 
+- Alphabetized game choices in the library, category lists, preview menu, guides, release history, and featured slider. The slider starts with Big Money Deluxe, Bingo, and Mine Vault.
 - All card previews use the same artwork and proportions as the hand, including dotted rent rows and both halves of two-color wilds. This applies to enlarged hand cards, drawn cards, Bank, Properties, the discard pile, and the card catalog.
 - Brighten the latest pick, dim earlier picks, and keep every unopened tile colored and blank.
 - Centered game titles and version labels in the casino header and moved Help below the title on narrower screens.
@@ -53,11 +54,17 @@
 - Property rent rows use evenly spaced round dots with consistent proportions in thumbnails, hand cards, and center previews, matching the enlarged card artwork.
 - Redesigned New game with aligned headers, consistent field sizes, a visible step indicator, and a fixed navigation row across Players, Names, and Review. Only the form content scrolls above the keyboard, without shrinking labels or hiding instructions. Switching opponent modes keeps Players in place and clears generated computer names from human seats.
 - Redesigned the Comfortable table colors panel with a fully contained heading, a responsive swatch grid, and a clear selected-color indicator. Dialogs dim the selected background across the game canvas without adding a blue tint.
+- Redesigned the Big Money Deluxe library and category cards with a gold-trimmed cabinet, diamond reels, and a coin.
 - Redesigned the library card for Monopoly Deal with full-bleed cover art and a white title over a dark gradient.
 - Redesigned the Mine Vault library and category cards with a full tile board, glowing gems, and a revealed mine.
 - Redesigned the Muha Bingo library and category cards with a marked bingo card and two called balls.
+- Redesigned the Neon Slots library and category cards with a glowing cabinet and a highlighted Hot Reels symbol.
+- Redesigned the Pretty Penny library and category cards with a copper cabinet, coin art, and the game’s reel symbols.
+- Redesigned the Sorry! library and category cards with an illustrated board, pawns, and a draw card.
+- Redesigned the Treasure Pots library and category cards with a green-and-gold cabinet, jewel reels, and a pot of gold.
 - Redesigned the Yahtzee library and category cards with five dice and a scorecard on red felt.
 - Reduced the casino header arrows to compact artwork while preserving their existing navigation controls and touch targets.
+- Removed Mine Vault’s New label and the diagonal background lines from its library and category cards.
 - Removed the decorative ruled lines from the Pretty Penny and Treasure Pots cabinet backgrounds.
 - Removed the grid outlines and striped reel background in Big Money Deluxe while keeping winning positions highlighted.
 - Reveal Winnings keeps the result panel and text positions steady across losses, wins, and free-spin awards.
@@ -68,6 +75,7 @@
 - Stacked the reels above the play controls across browser sizes. On shorter screens, open Controls for wager settings and session actions.
 - Table tools has a centered heading below its Close button.
 - Tools opens Manage, Wilds, Settings, Undo, Clear, and History in a separate dialog. Close or Escape returns to the table, and choosing a tool closes the dialog before continuing. Utility button rows no longer add height to the game.
+- Standardized title and subtitle sizes across game cards in the library and category lists.
 - Updated Bingo settings labels to use title case across the Hall, Dealer Console, and dauber options.
 
 ### Reliability
