@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111b1b">
+  <title>Mine Vault | Muha Casino</title>
+  <link rel="icon" href="../../icons/casino-mark-v5.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="vault">
+    <header class="masthead">
+      <div>
+        <a class="library-link" href="../../index.html">← Game Library</a>
+        <h1>Mine Vault <span>v1.0</span></h1>
+      </div>
+      <div class="balance"><span>Play credits</span><strong id="balance">100.00</strong></div>
+    </header>
+
+    <section class="field" aria-labelledby="field-title">
+      <div class="field-heading">
+        <h2 id="field-title">The Vault</h2>
+        <span id="gem-count">0 / 22 gems</span>
+      </div>
+      <div class="board" id="board" role="group" aria-label="25 vault tiles"></div>
+      <p id="status" role="status">Set your wager and start a round.</p>
+    </section>
+
+    <section class="controls" aria-labelledby="round-title">
+      <h2 id="round-title">Your Round</h2>
+      <fieldset id="settings">
+        <legend class="sr-only">Round settings</legend>
+        <label for="wager">Wager (credits)</label>
+        <div class="wager-row">
+          <input id="wager" type="number" required min="0.01" max="100" step="0.01" inputmode="decimal" value="1.00">
+          <button type="button" data-wager="half" aria-label="Halve wager">½</button>
+          <button type="button" data-wager="double" aria-label="Double wager">2×</button>
+          <button type="button" data-wager="max">Max</button>
+        </div>
+        <label for="mine-count">Mines</label>
+        <select id="mine-count"></select>
+      </fieldset>
+      <dl class="round-values">
+        <div><dt>Cash-out value</dt><dd><span id="cash-value">—</span><small id="multiplier"></small></dd></div>
+        <div><dt id="chance-label">First gem chance</dt><dd id="chance">88%</dd></div>
+      </dl>
+      <button id="play" class="primary" type="button">Start Round</button>
+      <button id="cash-out" class="primary" type="button" hidden>Cash Out</button>
+      <button id="refill" type="button" hidden>Refill Play Credits</button>
+      <p id="error" role="alert" hidden></p>
+      <footer>
+        <span>Simulated credits</span>
+        <a href="../../game-guides.html#mine-vault" target="_blank" rel="noopener">Game guide</a>
+        <button id="show-notes" type="button">What’s New</button>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="notes" aria-labelledby="notes-title">
+    <div class="notes-content">
+      <h2 id="notes-title">What’s New in Mine Vault</h2>
+      <p>v1.0 brings a pick-and-cash-out game to the casino.</p>
+      <h3>Latest Version · v1.0 · TBD</h3>
+      <h4><span aria-hidden="true">◆</span> Gameplay</h4>
+      <ul>
+        <li>Choose a wager and a mine count, then uncover gems and cash out in simulated credits.</li>
+        <li>Resume your saved round and balance after leaving the game.</li>
+      </ul>
+      <h4><span aria-hidden="true">▦</span> Interface and accessibility</h4>
+      <ul>
+        <li>Brighten the latest pick, dim earlier picks, and keep every unopened tile colored and blank.</li>
+      </ul>
+      <a href="../../about.html#mine-vault" target="_blank" rel="noopener">Release history</a>
+      <form method="dialog"><button type="submit" autofocus>Done</button></form>
+    </div>
+  </dialog>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

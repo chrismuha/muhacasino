@@ -277,11 +277,11 @@ html[data-bingo-theme="planet"] body > .universal-controls-dock > .universal-vie
   color: #fff !important;
   background: linear-gradient(#357fda, #174f9f) !important;
   box-shadow: inset 0 0 0 3px rgba(255,255,255,.18), 0 4px 12px rgba(0,0,0,.5) !important;
-  font-size: 18px !important;
+  font-size: 13.5pt !important;
 }
 
 html[data-bingo-theme="planet"] body > .universal-controls-dock > .universal-view-button span {
-  font: 900 9px/1 system-ui, sans-serif !important;
+  font: 900 6.75pt/1 system-ui, sans-serif !important;
   letter-spacing: .04em !important;
 }
 
@@ -302,11 +302,11 @@ html[data-bingo-theme="planet"] body > .universal-controls-dock > .universal-vie
     padding: 3px 9px !important;
     border: 2px solid #65ddff !important;
     border-radius: 9px !important;
-    font-size: 15px !important;
+    font-size: 11.25pt !important;
   }
 
   html[data-bingo-theme="planet"] body > .universal-controls-dock > .universal-view-button span {
-    font-size: 9px !important;
+    font-size: 6.75pt !important;
   }
 }
 
@@ -355,7 +355,7 @@ html[data-bingo-theme="planet"] body > .planet-hall-shell > .planet-status-bar >
   align-items: center !important;
   justify-content: center !important;
   margin: 0 !important;
-  font-size: clamp(22px, 7vw, 34px) !important;
+  font-size: clamp(16.5pt, 7vw, 25.5pt) !important;
   line-height: 1 !important;
 }
 
@@ -403,7 +403,7 @@ html[data-bingo-theme="planet"] body > .planet-hall-shell .planet-footer-collaps
   color: #fff !important;
   background: #14213a !important;
   box-shadow: 0 -3px 10px rgba(0,0,0,.45) !important;
-  font: 1000 16px/1 system-ui, sans-serif !important;
+  font: 1000 12pt/1 system-ui, sans-serif !important;
 }
 
 html[data-bingo-theme="planet"] body > .planet-hall-shell.planet-footer-collapsed > .planet-status-bar {
@@ -527,7 +527,7 @@ html[data-bingo-theme="classic"] body .daub-options-overlay > section {
     width: 100% !important;
     min-height: 42px !important;
     padding: 7px 34px 7px 10px !important;
-    font-size: 16px !important;
+    font-size: 12pt !important;
   }
 
   html[data-bingo-theme] body #app .app-shell .topbar .header-actions {
@@ -843,7 +843,7 @@ html[data-bingo-theme="planet"] body > .planet-hall-shell .planet-pattern-copy :
 .daub-options-x {
   position: absolute; z-index: 3; top: 14px; right: 14px; display: grid; place-items: center;
   width: 44px; height: 44px; padding: 0; border: 2px solid #fff; border-radius: 50%;
-  color: #fff; background: #8f1616; font-size: 25px; font-weight: 900;
+  color: #fff; background: #8f1616; font-size: 18.75pt; font-weight: 900;
 }
 .daub-discard-prompt[hidden] { display: none !important; }
 .daub-discard-prompt { position: absolute; z-index: 10; inset: 0; display: grid; place-items: center; padding: 16px; background: rgba(0,0,0,.82); }
@@ -860,7 +860,7 @@ html[data-bingo-theme="planet"] body > .planet-hall-shell .planet-pattern-copy :
   }
 
   html[data-bingo-theme] body #app .app-shell .play-time-panel select {
-    font-size: 16px !important;
+    font-size: 12pt !important;
   }
 
   html[data-bingo-theme] body #app .app-shell .header-actions {
@@ -2107,7 +2107,7 @@ html[data-bingo-theme] body #app .dealer-layout .verification-dialog {
   }
 
   html[data-bingo-theme] body #app .dealer-layout :is(input, select, textarea, button) {
-    font-size: max(16px, 10.5pt) !important;
+    font-size: max(12pt, 10.5pt) !important;
   }
 }
 
@@ -2134,7 +2134,7 @@ html[data-bingo-theme] body #app .dealer-layout .verification-dialog {
   html[data-bingo-theme="current"] body #app .app-shell .topbar .header-actions > .play-time-panel { grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr) minmax(0, 1.35fr) !important; column-gap: 6px !important; padding-inline: 8px !important; }
   html[data-bingo-theme] body #app .app-shell .play-time-panel > :is(div, label) { min-width: 0 !important; max-width: 100% !important; overflow: hidden !important; }
   html[data-bingo-theme] body #app .app-shell .play-time-panel :is(span, strong) { max-width: 100% !important; font-size: clamp(7.5pt, 2.75vw, 10pt) !important; letter-spacing: 0 !important; white-space: nowrap !important; }
-  html[data-bingo-theme] body #app .app-shell .play-time-panel select { box-sizing: border-box !important; width: 100% !important; min-width: 0 !important; max-width: 100% !important; padding: 7px 25px 7px 8px !important; font-size: max(16px, 8.5pt) !important; text-overflow: ellipsis !important; }
+  html[data-bingo-theme] body #app .app-shell .play-time-panel select { box-sizing: border-box !important; width: 100% !important; min-width: 0 !important; max-width: 100% !important; padding: 7px 25px 7px 8px !important; font-size: max(12pt, 8.5pt) !important; text-overflow: ellipsis !important; }
   html[data-bingo-theme] body #app .app-shell .screen-switcher { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 4px !important; padding-inline: 8px !important; }
   html[data-bingo-theme] body #app .app-shell .screen-switcher button { min-width: 0 !important; padding-inline: 5px !important; font-size: clamp(7.5pt, 2.8vw, 10pt) !important; white-space: normal !important; }
   html[data-bingo-theme] body #app .app-shell .audience-screen { padding: 12px !important; overflow-x: hidden !important; overflow-y: auto !important; }
@@ -2155,7 +2155,7 @@ html[data-bingo-theme] body #app .dealer-layout .verification-dialog {
   html[data-bingo-theme] body #app .fixed-dealer-status small { grid-column: 1 / -1 !important; display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 5px 8px !important; min-width: 0 !important; font-size: 8.5pt !important; white-space: normal !important; }
   html[data-bingo-theme] body #app .game-progress { box-sizing: border-box !important; width: 100% !important; max-width: 100% !important; overflow: hidden !important; }
   html[data-bingo-theme] body #app .dealer-primary-actions .dealer-undo { font-size: 0 !important; font-weight: 950 !important; }
-  html[data-bingo-theme] body #app .dealer-primary-actions .dealer-undo::before { content: "↩  Undo last call"; font-size: max(16px, 12pt) !important; font-weight: 950 !important; }
+  html[data-bingo-theme] body #app .dealer-primary-actions .dealer-undo::before { content: "↩  Undo last call"; font-size: max(12pt, 12pt) !important; font-weight: 950 !important; }
   html[data-bingo-theme] body #app .app-shell .app-footer { position: static !important; inset: auto !important; flex: 0 0 auto !important; width: 100% !important; max-height: none !important; padding-bottom: max(16px, env(safe-area-inset-bottom)) !important; transform: none !important; }
   html[data-bingo-theme] body #app .app-shell .app-footer > .footer-pattern,
   html[data-bingo-theme] body #app .app-shell .audience-side > .audience-pattern { display: grid !important; visibility: visible !important; opacity: 1 !important; min-width: 0 !important; min-height: 120px !important; overflow: visible !important; }
@@ -2354,7 +2354,7 @@ html[data-bingo-theme="classic"] body #app .app-shell.theme-light .dealer-layout
     max-width: 100% !important;
     padding-inline: 3px !important;
     overflow: hidden !important;
-    font-size: clamp(8px, 2.65vw, 12px) !important;
+    font-size: clamp(6pt, 2.65vw, 9pt) !important;
     line-height: 1.05 !important;
     white-space: normal !important;
   }
@@ -2468,7 +2468,7 @@ html[data-bingo-theme] body #app .dealer-layout .fixed-dealer-status > .dealer-s
   background: rgba(12, 22, 38, .88) !important;
   color: #f7faff !important;
   -webkit-text-fill-color: #f7faff !important;
-  font-size: clamp(11px, .9vw, 14px) !important;
+  font-size: clamp(8.25pt, .9vw, 10.5pt) !important;
   font-weight: 800 !important;
   line-height: 1.15 !important;
   text-align: left !important;
@@ -2489,7 +2489,7 @@ html[data-bingo-theme] body #app .dealer-layout .fixed-dealer-status > .dealer-s
   -webkit-text-fill-color: #10213a !important;
   background: #f7fbff !important;
   box-shadow: 0 2px 0 #52729d !important;
-  font: 900 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font: 900 9pt/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
   white-space: nowrap !important;
 }
 
@@ -2871,7 +2871,7 @@ html[data-bingo-theme] body #app .dealer-layout .special-ball-card > legend {
     max-width: 100% !important;
     min-height: 44px !important;
     padding: 7px 38px 7px 10px !important;
-    font-size: 16px !important;
+    font-size: 12pt !important;
     text-overflow: ellipsis !important;
   }
 
@@ -3837,7 +3837,7 @@ html[data-bingo-theme] body :is(#app, .planet-card-wall) :is(
 html[data-bingo-theme] body #app .dealer-layout .dealer-section-title > span {
   flex: 0 1 420px !important;
   max-width: 100% !important;
-  font-size: clamp(16px, 1.7vw, 22px) !important;
+  font-size: clamp(12pt, 1.7vw, 16.5pt) !important;
   font-weight: 800 !important;
   line-height: 1.3 !important;
   text-align: right !important;
@@ -3852,14 +3852,14 @@ html[data-bingo-theme] body #app .dealer-layout :is(
   .dealer-empty-state p,
   .card-hint
 ) {
-  font-size: clamp(12px, 1.05vw, 15px) !important;
+  font-size: clamp(9pt, 1.05vw, 11.25pt) !important;
   line-height: 1.4 !important;
   white-space: normal !important;
   overflow-wrap: anywhere !important;
 }
 
 html[data-bingo-theme] body #app .dealer-layout .fixed-dealer-status small {
-  font-size: clamp(12px, 1vw, 15px) !important;
+  font-size: clamp(9pt, 1vw, 11.25pt) !important;
   line-height: 1.35 !important;
   white-space: normal !important;
 }
@@ -3933,7 +3933,7 @@ html[data-bingo-theme] body #app .dealer-layout .ball-board-panel > .dealer-sect
 
 html[data-bingo-theme] body #app .dealer-layout .ball-board-panel > .dealer-section-title > div > .eyebrow {
   margin: 0 0 5px !important;
-  font-size: clamp(13px, 1.15vw, 17px) !important;
+  font-size: clamp(9.75pt, 1.15vw, 12.75pt) !important;
   font-weight: 900 !important;
   line-height: 1.15 !important;
   letter-spacing: .12em !important;
@@ -3941,7 +3941,7 @@ html[data-bingo-theme] body #app .dealer-layout .ball-board-panel > .dealer-sect
 
 html[data-bingo-theme] body #app .dealer-layout .ball-board-panel > .dealer-section-title > div > h3 {
   margin: 0 !important;
-  font-size: clamp(34px, 4vw, 58px) !important;
+  font-size: clamp(25.5pt, 4vw, 43.5pt) !important;
   line-height: 1 !important;
 }
 
@@ -3949,7 +3949,7 @@ html[data-bingo-theme] body #app .dealer-layout .ball-board-panel > .dealer-sect
   align-self: end !important;
   justify-self: end !important;
   max-width: 520px !important;
-  font-size: clamp(22px, 2vw, 30px) !important;
+  font-size: clamp(16.5pt, 2vw, 22.5pt) !important;
   font-weight: 850 !important;
   line-height: 1.2 !important;
   text-align: right !important;
@@ -3967,13 +3967,13 @@ html[data-bingo-theme] body #app .dealer-layout .ball-board-panel > .dealer-sect
   }
 
   html[data-bingo-theme] body #app .dealer-layout .ball-board-panel > .dealer-section-title > div > h3 {
-    font-size: clamp(31px, 9vw, 46px) !important;
+    font-size: clamp(23.25pt, 9vw, 34.5pt) !important;
   }
 
   html[data-bingo-theme] body #app .dealer-layout .ball-board-panel > .dealer-section-title > span {
     justify-self: stretch !important;
     max-width: 100% !important;
-    font-size: clamp(19px, 5vw, 24px) !important;
+    font-size: clamp(14.25pt, 5vw, 18pt) !important;
     text-align: left !important;
   }
 }
@@ -4018,7 +4018,7 @@ html:is([data-bingo-theme="planet"], [data-bingo-theme="classic"]) body #app .de
   min-height: clamp(52px, 5vw, 70px) !important;
   margin: 0 0 3px !important;
   padding: 8px !important;
-  font-size: clamp(26px, 3vw, 42px) !important;
+  font-size: clamp(19.5pt, 3vw, 31.5pt) !important;
   line-height: 1 !important;
   text-align: center !important;
 }
@@ -4032,7 +4032,7 @@ html:is([data-bingo-theme="planet"], [data-bingo-theme="classic"]) body #app .de
   margin: 0 !important;
   padding: 7px 4px !important;
   border-radius: 999px !important;
-  font-size: clamp(18px, 2vw, 28px) !important;
+  font-size: clamp(13.5pt, 2vw, 21pt) !important;
   font-weight: 900 !important;
   line-height: 1 !important;
 }
@@ -4050,12 +4050,12 @@ html:is([data-bingo-theme="planet"], [data-bingo-theme="classic"]) body #app .de
 
   html:is([data-bingo-theme="planet"], [data-bingo-theme="classic"]) body #app .dealer-layout .ball-board-panel .dealer-ball-column > strong {
     min-height: 48px !important;
-    font-size: clamp(24px, 8vw, 34px) !important;
+    font-size: clamp(18pt, 8vw, 25.5pt) !important;
   }
 
   html:is([data-bingo-theme="planet"], [data-bingo-theme="classic"]) body #app .dealer-layout .ball-board-panel .dealer-ball-column > button {
     min-height: 44px !important;
-    font-size: clamp(16px, 5vw, 22px) !important;
+    font-size: clamp(12pt, 5vw, 16.5pt) !important;
   }
 }
 
@@ -4398,7 +4398,7 @@ html[data-bingo-theme="planet"] body > .planet-hall-shell .planet-pattern-legend
   min-width: 0 !important;
   gap: clamp(3px, .65vw, 8px) !important;
   padding: 0 !important;
-  font-size: clamp(8px, 1.35vw, 17px) !important;
+  font-size: clamp(6pt, 1.35vw, 12.75pt) !important;
   line-height: 1 !important;
   white-space: nowrap !important;
 }
@@ -4419,7 +4419,7 @@ html[data-bingo-theme="planet"] body > .planet-hall-shell .planet-pattern-legend
   }
 
   html[data-bingo-theme="planet"] body > .planet-hall-shell .planet-pattern-legend > .planet-legend-item {
-    font-size: clamp(8px, 2.55vw, 13px) !important;
+    font-size: clamp(6pt, 2.55vw, 9.75pt) !important;
   }
 
   html[data-bingo-theme="planet"] body > .planet-hall-shell .planet-pattern-legend .planet-legend-swatch {
@@ -4459,7 +4459,7 @@ html[data-bingo-theme="planet"] body > .planet-hall-shell .planet-idle-feature >
   border-radius: 50% !important;
   overflow: hidden !important;
   background-clip: padding-box !important;
-  font-size: clamp(18px, 3cqh, 30px) !important;
+  font-size: clamp(13.5pt, 3cqh, 22.5pt) !important;
   line-height: 1 !important;
 }
 
@@ -4491,7 +4491,7 @@ html[data-bingo-theme="planet"] body > .planet-hall-shell .planet-idle-feature >
     align-self: stretch !important;
     width: 100% !important;
     gap: clamp(7px, .8vw, 10px) !important;
-    font-size: clamp(9px, 1.15vw, 15px) !important;
+    font-size: clamp(6.75pt, 1.15vw, 11.25pt) !important;
   }
 }
 
@@ -4662,7 +4662,7 @@ html.bingo-popout-window .bingo-popout-toolbar .bingo-theme-trigger::after {
 
   html.bingo-popout-window:is([data-bingo-theme="current"], [data-bingo-theme="classic"], [data-bingo-theme="planet"]) body #app .topbar .play-time-panel select {
     padding-right: 24px !important;
-    font-size: 9px !important;
+    font-size: 6.75pt !important;
     letter-spacing: -.01em !important;
     line-height: 1.1 !important;
     white-space: nowrap !important;
@@ -4688,7 +4688,7 @@ html[data-bingo-theme="current"] body #app .app-shell.theme-dark .topbar .screen
 
 html.bingo-popout-window[data-bingo-theme="current"] body #app .app-shell .topbar .play-time-panel label > select {
   padding: 7px 30px 7px 10px !important;
-  font: 800 13px/1.1 Inter, ui-sans-serif, system-ui, sans-serif !important;
+  font: 800 9.75pt/1.1 Inter, ui-sans-serif, system-ui, sans-serif !important;
   letter-spacing: 0 !important;
   text-overflow: clip !important;
   white-space: nowrap !important;
@@ -4720,7 +4720,7 @@ html.bingo-popout-window body #app > .app-shell:has(> .audience-screen) > .audie
 @media (max-width: 1400px) {
   html.bingo-popout-window[data-bingo-theme="current"] body #app .topbar .play-time-panel select {
     padding: 7px 32px 7px 12px !important;
-    font-size: 9px !important;
+    font-size: 6.75pt !important;
     letter-spacing: -.01em !important;
     line-height: 1.1 !important;
     text-overflow: clip !important;
@@ -4809,7 +4809,7 @@ html.bingo-popout-window body #app > .app-shell:has(> .audience-screen) > .audie
 @media (max-width: 600px) {
   html.bingo-popout-window[data-bingo-theme="current"] body #app .topbar .play-time-panel select {
     padding-right: 24px !important;
-    font-size: 9px !important;
+    font-size: 6.75pt !important;
   }
 
   html.bingo-popout-window body > #app,
@@ -4824,7 +4824,7 @@ html[data-bingo-theme="planet"] body > .planet-hall-shell .planet-idle-feature >
   content: "-\A#" !important;
   display: block !important;
   color: #233653 !important;
-  font-size: clamp(12px, 2.2cqh, 21px) !important;
+  font-size: clamp(9pt, 2.2cqh, 15.75pt) !important;
   font-weight: 950 !important;
   line-height: .82 !important;
   white-space: pre !important;
@@ -4900,7 +4900,7 @@ html[data-bingo-theme="classic"] body #app .app-shell .recent-panel .recent-ball
 
 html[data-bingo-theme="classic"] body #app .app-shell .recent-panel .recent-ball > span {
   color: #b72c32 !important;
-  font-size: 15px !important;
+  font-size: 11.25pt !important;
   font-weight: 950 !important;
   line-height: .9 !important;
 }
@@ -4908,7 +4908,7 @@ html[data-bingo-theme="classic"] body #app .app-shell .recent-panel .recent-ball
 html[data-bingo-theme="classic"] body #app .app-shell .recent-panel .recent-ball > strong {
   color: #17243a !important;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
-  font-size: 24px !important;
+  font-size: 18pt !important;
   font-weight: 950 !important;
 }
 
@@ -4935,11 +4935,11 @@ html[data-bingo-theme="classic"] body #app .app-shell .recent-panel .recent-ball
   }
 
   html[data-bingo-theme="classic"] body #app .app-shell .recent-panel .recent-ball > strong {
-    font-size: 21px !important;
+    font-size: 15.75pt !important;
   }
 
   html[data-bingo-theme="classic"] body #app .app-shell .recent-panel .recent-ball > span {
-    font-size: 14px !important;
+    font-size: 10.5pt !important;
   }
 }
 
@@ -5057,7 +5057,7 @@ html[data-bingo-theme] body .muha-bingo-logo {
 
 html[data-bingo-theme] body #app .called-history-frame :is(span, strong, p),
 html[data-bingo-theme="planet"] body > .planet-hall-shell .called-history-frame :is(span, strong, p) {
-  font-size: clamp(14px, 3.5vw, 18px) !important;
+  font-size: clamp(10.5pt, 3.5vw, 13.5pt) !important;
   font-weight: 800 !important;
   line-height: 1.3 !important;
 }
@@ -5066,7 +5066,7 @@ html[data-bingo-theme] body #app .history-balls span,
 html[data-bingo-theme="planet"] body > .planet-hall-shell .history-balls span {
   min-width: 48px !important;
   padding: 9px 8px !important;
-  font-size: clamp(14px, 3.5vw, 18px) !important;
+  font-size: clamp(10.5pt, 3.5vw, 13.5pt) !important;
   font-weight: 900 !important;
 }
 
@@ -5084,7 +5084,7 @@ html[data-bingo-theme="planet"] body > .planet-hall-shell .planet-card-wall .bin
   -webkit-text-fill-color: #17243a !important;
   background: #f7fbff !important;
   border: 1px solid #9ab0cb !important;
-  font-size: clamp(14px, 3.6vw, 18px) !important;
+  font-size: clamp(10.5pt, 3.6vw, 13.5pt) !important;
   font-weight: 850 !important;
   line-height: 1.35 !important;
   text-align: left !important;
@@ -5100,14 +5100,14 @@ html[data-bingo-theme="planet"] body > .planet-hall-shell .planet-card-wall .bin
 @media (max-width: 600px) {
   html[data-bingo-theme] body #app .app-shell .recent-panel .section-heading h2,
   html[data-bingo-theme="planet"] body > .planet-hall-shell .recent-panel .section-heading h2 {
-    font-size: 21px !important;
+    font-size: 15.75pt !important;
     font-weight: 950 !important;
     line-height: 1.15 !important;
   }
 
   html[data-bingo-theme] body #app .app-shell .recent-panel .section-heading > span,
   html[data-bingo-theme="planet"] body > .planet-hall-shell .recent-panel .section-heading > span {
-    font-size: 17px !important;
+    font-size: 12.75pt !important;
     font-weight: 900 !important;
     line-height: 1.2 !important;
   }
@@ -5115,40 +5115,40 @@ html[data-bingo-theme="planet"] body > .planet-hall-shell .planet-card-wall .bin
   html[data-bingo-theme] body #app .app-shell .recent-panel :is(.recent-list, .recent-calls) > :is(p, small),
   html[data-bingo-theme] body #app .app-shell .recent-panel > :is(p, small),
   html[data-bingo-theme="planet"] body > .planet-hall-shell .recent-panel :is(p, small) {
-    font-size: 18px !important;
+    font-size: 13.5pt !important;
     font-weight: 800 !important;
     line-height: 1.4 !important;
   }
 
   html[data-bingo-theme] body #app .app-shell .called-history-frame > div:first-child > span,
   html[data-bingo-theme="planet"] body > .planet-hall-shell .called-history-frame > div:first-child > span {
-    font-size: 18px !important;
+    font-size: 13.5pt !important;
     font-weight: 950 !important;
     line-height: 1.2 !important;
   }
 
   html[data-bingo-theme] body #app .app-shell .called-history-frame > div:first-child > strong,
   html[data-bingo-theme="planet"] body > .planet-hall-shell .called-history-frame > div:first-child > strong {
-    font-size: 20px !important;
+    font-size: 15pt !important;
     font-weight: 950 !important;
     line-height: 1.2 !important;
   }
 
   html[data-bingo-theme] body #app .app-shell .called-history-frame > p,
   html[data-bingo-theme="planet"] body > .planet-hall-shell .called-history-frame > p {
-    font-size: 18px !important;
+    font-size: 13.5pt !important;
     font-weight: 800 !important;
     line-height: 1.4 !important;
   }
 
   html[data-bingo-theme] body #app .app-shell .recent-panel .recent-ball > span,
   html[data-bingo-theme="planet"] body > .planet-hall-shell .recent-panel .recent-ball > span {
-    font-size: 16px !important;
+    font-size: 12pt !important;
   }
 
   html[data-bingo-theme] body #app .app-shell .recent-panel .recent-ball > strong,
   html[data-bingo-theme="planet"] body > .planet-hall-shell .recent-panel .recent-ball > strong {
-    font-size: 24px !important;
+    font-size: 18pt !important;
   }
 }
 
@@ -5369,7 +5369,7 @@ html[data-bingo-theme] body #app .dealer-primary-actions .dealer-undo::before {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
   font-family: Arial, system-ui, sans-serif !important;
-  font-size: max(18px, 12pt) !important;
+  font-size: max(13.5pt, 12pt) !important;
   font-weight: 1000 !important;
   line-height: 1 !important;
   text-shadow: none !important;
@@ -5403,7 +5403,7 @@ html[data-bingo-theme] body :is(#app .bingo-card, .planet-card-wall .bingo-card)
 
   html[data-bingo-theme="planet"] body > .planet-hall-shell .planet-idle-feature > strong {
     max-width: 100% !important;
-    font-size: clamp(7px, 2.25vw, 11px) !important;
+    font-size: clamp(5.25pt, 2.25vw, 8.25pt) !important;
     letter-spacing: 0 !important;
     overflow-wrap: anywhere !important;
     white-space: normal !important;
@@ -5411,7 +5411,7 @@ html[data-bingo-theme] body :is(#app .bingo-card, .planet-card-wall .bingo-card)
 
   html[data-bingo-theme="planet"] body > .planet-hall-shell .planet-idle-feature > small {
     max-width: 100% !important;
-    font-size: clamp(6px, 1.9vw, 9px) !important;
+    font-size: clamp(4.5pt, 1.9vw, 6.75pt) !important;
     overflow-wrap: anywhere !important;
     white-space: normal !important;
   }
@@ -5451,7 +5451,7 @@ html[data-bingo-theme] body #app .dealer-layout .dealer-command-bar .round-snaps
   color: var(--dealer-text) !important;
   -webkit-text-fill-color: var(--dealer-text) !important;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
-  font-size: clamp(13px, 1vw, 16px) !important;
+  font-size: clamp(9.75pt, 1vw, 12pt) !important;
   line-height: 1.2 !important;
   text-shadow: none !important;
 }
@@ -5477,7 +5477,7 @@ html[data-bingo-theme] body #app .dealer-layout .dealer-command-bar .primary-dea
   background: #176b38 !important;
   box-shadow: inset 0 0 0 2px rgba(255,255,255,.18), 0 4px 0 #0b3d20 !important;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
-  font-size: clamp(14px, 1.15vw, 18px) !important;
+  font-size: clamp(10.5pt, 1.15vw, 13.5pt) !important;
   font-weight: 900 !important;
   line-height: 1.15 !important;
   text-align: center !important;
@@ -5707,7 +5707,7 @@ html[data-bingo-theme] body #app .dealer-layout .dealer-primary-actions .dealer-
   color: #111111 !important;
   -webkit-text-fill-color: #111111 !important;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
-  font-size: 24px !important;
+  font-size: 18pt !important;
   font-weight: 900 !important;
   line-height: 1.1 !important;
   letter-spacing: 0 !important;
@@ -5720,7 +5720,7 @@ html[data-bingo-theme] body #app .dealer-layout .dealer-primary-actions .dealer-
   color: #111111 !important;
   -webkit-text-fill-color: #111111 !important;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
-  font-size: 14px !important;
+  font-size: 10.5pt !important;
   font-weight: 900 !important;
   line-height: 1.1 !important;
   text-shadow: none !important;
@@ -5749,7 +5749,7 @@ html[data-bingo-theme] body #app .dealer-layout .edit-setup-btn {
   background: #173a66 !important;
   box-shadow: inset 0 0 0 2px rgba(255,255,255,.12), 0 3px 0 #0a213d !important;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
-  font-size: 16px !important;
+  font-size: 12pt !important;
   font-weight: 900 !important;
   line-height: 1.15 !important;
   text-align: center !important;
@@ -5766,7 +5766,7 @@ html[data-bingo-theme] body #app .dealer-layout .view-target-btn {
   border: 2px solid #6f8fb8 !important;
   border-radius: 10px !important;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
-  font-size: 16px !important;
+  font-size: 12pt !important;
   font-style: normal !important;
   font-weight: 800 !important;
   line-height: 1.25 !important;
@@ -5910,7 +5910,7 @@ html[data-bingo-theme] body #app .dealer-layout .dealer-setup-guide > li > stron
   height: 42px !important;
   margin: 0 !important;
   border-radius: 50% !important;
-  font-size: 18px !important;
+  font-size: 13.5pt !important;
   line-height: 1 !important;
 }
 
@@ -5924,13 +5924,13 @@ html[data-bingo-theme] body #app .dealer-layout .dealer-setup-guide > li small {
 html[data-bingo-theme] body #app .dealer-layout .dealer-setup-guide > li b {
   margin: 0 0 5px !important;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
-  font-size: 16px !important;
+  font-size: 12pt !important;
   line-height: 1.2 !important;
 }
 
 html[data-bingo-theme] body #app .dealer-layout .dealer-setup-guide > li small {
   font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
-  font-size: 14px !important;
+  font-size: 10.5pt !important;
   line-height: 1.4 !important;
 }
 
@@ -5996,7 +5996,7 @@ html[data-bingo-theme="planet"] body #app .dealer-layout .fixed-dealer-status > 
   background: #f1f5fa !important;
   box-shadow: none !important;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
-  font-size: 13px !important;
+  font-size: 9.75pt !important;
   font-weight: 800 !important;
   text-shadow: none !important;
   opacity: 1 !important;
@@ -6011,7 +6011,7 @@ html[data-bingo-theme="planet"] body #app .dealer-layout .fixed-dealer-status > 
   -webkit-text-fill-color: #ffffff !important;
   background: #1769e0 !important;
   box-shadow: 0 2px 0 #0d438f !important;
-  font-size: 14px !important;
+  font-size: 10.5pt !important;
   opacity: 1 !important;
 }
 
@@ -6091,7 +6091,7 @@ html[data-bingo-theme="planet"] :is(
   align-items: center !important;
   justify-content: center !important;
   margin: 0 !important;
-  font-size: clamp(22px, 3vw, 34px) !important;
+  font-size: clamp(16.5pt, 3vw, 25.5pt) !important;
   line-height: 1 !important;
 }
 
@@ -6930,7 +6930,7 @@ html.bingo-embedded-window[data-bingo-theme] body #app .app-shell:has(> .game-la
   padding: 8px 12px !important;
   border-width: 2px !important;
   border-radius: 12px !important;
-  font-size: clamp(15px, 1.25vw, 20px) !important;
+  font-size: clamp(11.25pt, 1.25vw, 15pt) !important;
   font-weight: 800 !important;
   line-height: 1.1 !important;
   text-align: center !important;
@@ -6954,7 +6954,7 @@ html.bingo-embedded-window[data-bingo-theme] body #app .app-shell .topbar .appea
     padding: 8px 10px !important;
     border-width: 2px !important;
     border-radius: 12px !important;
-    font-size: clamp(14px, 4vw, 18px) !important;
+    font-size: clamp(10.5pt, 4vw, 13.5pt) !important;
     line-height: 1.1 !important;
     white-space: nowrap !important;
   }
@@ -7008,14 +7008,14 @@ html[data-bingo-theme] body #app .app-shell .cards-stage .view-control > span {
 }
 
 html[data-bingo-theme] body #app .app-shell .cards-stage .view-control button {
-  font-size: 15px !important;
+  font-size: 11.25pt !important;
   font-weight: 750 !important;
   line-height: 1 !important;
 }
 
 html[data-bingo-theme] body #app .app-shell .recent-panel .section-heading h2,
 html[data-bingo-theme="planet"] body > .planet-hall-shell .recent-panel .section-heading h2 {
-  font-size: clamp(20px, 2.1vw, 24px) !important;
+  font-size: clamp(15pt, 2.1vw, 18pt) !important;
   font-weight: 900 !important;
   line-height: 1.15 !important;
 }
@@ -7024,34 +7024,34 @@ html[data-bingo-theme] body #app .app-shell .recent-panel .section-heading > spa
 html[data-bingo-theme="planet"] body > .planet-hall-shell .recent-panel .section-heading > span,
 html[data-bingo-theme] body #app .app-shell .called-history-frame > div:first-child > span,
 html[data-bingo-theme="planet"] body > .planet-hall-shell .called-history-frame > div:first-child > span {
-  font-size: clamp(16px, 1.65vw, 19px) !important;
+  font-size: clamp(12pt, 1.65vw, 14.25pt) !important;
   font-weight: 900 !important;
   line-height: 1.2 !important;
 }
 
 html[data-bingo-theme] body #app .app-shell .called-history-frame > div:first-child > strong,
 html[data-bingo-theme="planet"] body > .planet-hall-shell .called-history-frame > div:first-child > strong {
-  font-size: clamp(18px, 1.9vw, 22px) !important;
+  font-size: clamp(13.5pt, 1.9vw, 16.5pt) !important;
   font-weight: 900 !important;
 }
 
 html[data-bingo-theme] body #app .app-shell .recent-panel :is(p, small),
 html[data-bingo-theme] body #app .app-shell .called-history-frame > p,
 html[data-bingo-theme="planet"] body > .planet-hall-shell :is(.recent-panel, .called-history-frame) :is(p, small) {
-  font-size: clamp(16px, 1.55vw, 18px) !important;
+  font-size: clamp(12pt, 1.55vw, 13.5pt) !important;
   font-weight: 750 !important;
   line-height: 1.35 !important;
 }
 
 html[data-bingo-theme] body #app .app-shell .recent-panel .recent-ball > span,
 html[data-bingo-theme="planet"] body > .planet-hall-shell .recent-panel .recent-ball > span {
-  font-size: clamp(15px, 1.45vw, 17px) !important;
+  font-size: clamp(11.25pt, 1.45vw, 12.75pt) !important;
   font-weight: 900 !important;
 }
 
 html[data-bingo-theme] body #app .app-shell .recent-panel .recent-ball > strong,
 html[data-bingo-theme="planet"] body > .planet-hall-shell .recent-panel .recent-ball > strong {
-  font-size: clamp(22px, 2.25vw, 27px) !important;
+  font-size: clamp(16.5pt, 2.25vw, 20.25pt) !important;
   font-weight: 950 !important;
 }
 
@@ -7059,7 +7059,7 @@ html[data-bingo-theme] body #app .app-shell .history-balls span,
 html[data-bingo-theme="planet"] body > .planet-hall-shell .history-balls span {
   min-width: 54px !important;
   padding: 10px 9px !important;
-  font-size: clamp(16px, 1.75vw, 20px) !important;
+  font-size: clamp(12pt, 1.75vw, 15pt) !important;
   font-weight: 900 !important;
   line-height: 1.1 !important;
 }
@@ -7128,7 +7128,7 @@ html[data-bingo-theme="planet"] body > .planet-hall-shell .planet-current-ball.h
   html[data-bingo-theme="classic"] body #app .app-shell .cards-stage .stage-toolbar > div:first-child h2 {
     max-width: none !important;
     margin-bottom: 0 !important;
-    font-size: clamp(22px, 1.4vw, 26px) !important;
+    font-size: clamp(16.5pt, 1.4vw, 19.5pt) !important;
     line-height: 1.05 !important;
     white-space: nowrap !important;
     overflow-wrap: normal !important;
@@ -7165,7 +7165,7 @@ html[data-bingo-theme="planet"] body > .planet-hall-shell .planet-current-ball.h
     max-width: 100% !important;
     padding-right: 36px !important;
     overflow: visible !important;
-    font-size: clamp(15px, 1.15vw, 18px) !important;
+    font-size: clamp(11.25pt, 1.15vw, 13.5pt) !important;
     text-overflow: clip !important;
   }
 
@@ -7308,7 +7308,7 @@ html[data-bingo-theme] body :is(
   #app .cards-grid > .bingo-card,
   .planet-hall-shell .planet-card-wall .bingo-card
 ) .card-distance :is(span, strong) {
-  font-size: clamp(11px, .85vw, 14px) !important;
+  font-size: clamp(8.25pt, .85vw, 10.5pt) !important;
   line-height: 1.1 !important;
   white-space: nowrap !important;
 }
@@ -7318,7 +7318,7 @@ html[data-bingo-theme] body :is(
   .planet-hall-shell .planet-card-wall .bingo-card
 ) .card-hint {
   padding: 6px 8px !important;
-  font-size: clamp(9px, .72vw, 12px) !important;
+  font-size: clamp(6.75pt, .72vw, 9pt) !important;
   line-height: 1.15 !important;
   white-space: nowrap !important;
   overflow: hidden !important;
@@ -7372,13 +7372,13 @@ html[data-bingo-theme] body > .universal-controls-dock > .universal-view-button 
   color: #fff !important;
   background: #17345f !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, .3) !important;
-  font: 900 14px/1 system-ui, sans-serif !important;
+  font: 900 10.5pt/1 system-ui, sans-serif !important;
   letter-spacing: .03em !important;
   transform: none !important;
 }
 
 html[data-bingo-theme] body > .universal-controls-dock > .universal-view-button i {
-  font-size: 17px !important;
+  font-size: 12.75pt !important;
   line-height: 1 !important;
 }
 
@@ -7397,7 +7397,7 @@ html[data-bingo-theme] body > .universal-controls-dock > .universal-view-button 
     max-height: 38px !important;
     padding: 5px 8px !important;
     gap: 5px !important;
-    font-size: 12px !important;
+    font-size: 9pt !important;
   }
 }
 
@@ -7413,7 +7413,7 @@ html[data-bingo-theme] body > .universal-controls-dock > .universal-view-button 
   html[data-bingo-theme] body #app .app-shell .recent-panel .section-heading h2 {
     min-width: max-content !important;
     margin: 0 !important;
-    font-size: clamp(20px, 1.45vw, 28px) !important;
+    font-size: clamp(15pt, 1.45vw, 21pt) !important;
     line-height: 1 !important;
     white-space: nowrap !important;
   }
@@ -7670,7 +7670,7 @@ html.bingo-embedded-window[data-bingo-theme="classic"] body #app .app-shell.them
     overflow: visible !important;
     white-space: nowrap !important;
     text-overflow: clip !important;
-    font-size: clamp(22px, 1.6vw, 30px) !important;
+    font-size: clamp(16.5pt, 1.6vw, 22.5pt) !important;
   }
 
   html[data-bingo-theme] body #app .app-shell .topbar .play-time-panel > label::before {

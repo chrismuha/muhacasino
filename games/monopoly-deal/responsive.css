@@ -6,8 +6,8 @@ button:not(.modern-hand-card):not(.current-properties):not(.current-bank):not(.o
 .game-top-actions{flex-shrink:0;margin-left:auto}
 [data-fit-label],.table-view-heading h2,#question,.wizard-heading h2,#setup-wizard h3{white-space:nowrap;overflow-wrap:normal;word-break:normal;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
 [data-fit-label]:focus-visible{outline:2px solid #ffe297;outline-offset:2px}
-#choice #options button{white-space:nowrap;overflow-x:auto;overflow-y:hidden;max-width:100%;min-width:0;font-size:clamp(16px,2.5vw,26px);padding:14px 16px;min-height:56px;scrollbar-width:thin}
-#choice #question{font-size:clamp(20px,4vw,36px)}
+#choice #options button{white-space:nowrap;overflow-x:auto;overflow-y:hidden;max-width:100%;min-width:0;font-size:clamp(12pt,2.5vw,19.5pt);padding:14px 16px;min-height:56px;scrollbar-width:thin}
+#choice #question{font-size:clamp(15pt,4vw,27pt)}
 #choice,#setup-wizard{width:min(820px,calc(100% - 16px));max-width:calc(100% - 16px);max-height:calc(100dvh - 16px);padding:clamp(12px,3vw,24px)}
 #setup-wizard{width:min(760px,calc(100% - 16px))}
 .wizard-heading,.wizard-actions{gap:10px;min-width:0;flex-wrap:nowrap}
@@ -15,41 +15,41 @@ button:not(.modern-hand-card):not(.current-properties):not(.current-bank):not(.o
 .wizard-heading button{flex-shrink:0}
 #setup-wizard .setup{min-width:0}
 #setup-wizard .setup input,#setup-wizard .setup select{max-width:100%;min-width:0;width:100%}
-#setup-wizard .setup label{font-size:clamp(16px,3.7vw,22px);white-space:nowrap;overflow-x:auto;scrollbar-width:thin}
+#setup-wizard .setup label{font-size:clamp(12pt,3.7vw,16.5pt);white-space:nowrap;overflow-x:auto;scrollbar-width:thin}
 #setup-wizard label[for=count]{display:flex;align-items:center;gap:12px}
 #setup-wizard #count{width:auto;flex:1;min-width:64px}
 #setup-wizard .required-label{font-size:.8em}
 #setup-wizard #wizard-review li{flex-wrap:nowrap;min-width:0;gap:10px}
 #wizard-review strong{white-space:nowrap;min-width:0;overflow:auto;scrollbar-width:thin}
 #wizard-review span{flex-shrink:0}
-#wizard-progress{white-space:nowrap;font-size:clamp(16px,3.7vw,20px)}
+#wizard-progress{white-space:nowrap;font-size:clamp(12pt,3.7vw,15pt)}
 .table-settings{min-width:0}
 .table-settings input{max-width:100%}
 .table-view-heading{min-width:0;gap:10px}
 .table-view-heading h2{flex:1}
 .table-view-heading button{flex-shrink:0}
 .table-view-selector{grid-template-columns:auto minmax(0,600px);gap:8px}
-#table-view-category{min-width:0;white-space:nowrap;text-overflow:clip;font-size:clamp(14px,2.8vw,22px)}
+#table-view-category{min-width:0;white-space:nowrap;text-overflow:clip;font-size:clamp(10.5pt,2.8vw,16.5pt)}
 .table-view-footer{grid-template-columns:auto minmax(0,1fr) auto;gap:6px;padding-inline:8px}
-.table-view-footer button{font-size:clamp(13px,2.5vw,18px);padding-inline:8px}
-#table-view-position{font-size:clamp(11px,2.6vw,16px)}
+.table-view-footer button{font-size:clamp(9.75pt,2.5vw,13.5pt);padding-inline:8px}
+#table-view-position{font-size:clamp(8.25pt,2.6vw,12pt)}
 .catalog-browser-tools{display:flex;flex-wrap:nowrap;gap:8px;min-width:0;max-width:100%;overflow-x:auto;padding:2px 3px;scrollbar-width:thin}
 .catalog-browser-tools label{flex-shrink:0;white-space:nowrap}
-#catalog-type{flex:1 0 112px;min-width:112px;width:auto;max-width:none;font-size:16px}
-.catalog-browser-tools .catalog-position,.catalog-copy-count{flex-shrink:0;font-size:14px;white-space:nowrap}
+#catalog-type{flex:1 0 112px;min-width:112px;width:auto;max-width:none;font-size:12pt}
+.catalog-browser-tools .catalog-position,.catalog-copy-count{flex-shrink:0;font-size:10.5pt;white-space:nowrap}
 /* Keep the entire selected card inside the stage, including its focus/outline space. */
 [data-theme=modern] .deal-table{grid-template-rows:clamp(170px,56cqw,420px) clamp(270px,66cqw,480px) auto auto}
 [data-theme=modern] .deal-stage{container-type:size;min-width:0;padding-block:12px;grid-template-columns:18% minmax(0,1fr) 28%;gap:2%}
 [data-theme=modern] .card-stage{container-type:size;min-width:0;min-height:0;height:100%}
 [data-theme=modern] .selected-table-card{position:static;top:auto;width:min(100%,69cqh);height:auto;aspect-ratio:.69;max-width:100%;max-height:none;flex-shrink:0}
 [data-theme=modern] .deal-actions{min-width:0;min-height:0;gap:8px;padding:6px 0}
-[data-theme=modern] .round-action,[data-theme=modern] #end.round-action{gap:6px;font-size:clamp(12px,2.9cqw,24px);min-height:44px;max-width:100%;white-space:nowrap}
+[data-theme=modern] .round-action,[data-theme=modern] #end.round-action{gap:6px;font-size:clamp(9pt,2.9cqw,18pt);min-height:44px;max-width:100%;white-space:nowrap}
 [data-theme=modern] .action-disc{width:clamp(44px,min(10.5cqw,18cqh),72px)}
 [data-theme=modern] .opponent h3{min-width:0;white-space:nowrap;overflow-wrap:normal;line-height:1.3}
 [data-theme=modern] .opponent-heading{min-width:0}
 [data-theme=modern] .opponent-bank{max-width:100%;padding-inline:6px;gap:5px}
-[data-theme=modern] .opponent-count{min-width:0;white-space:nowrap;font-size:clamp(12px,2.7cqw,22px);gap:3px;padding-inline:4px}
-[data-theme=modern] .opponent-sets{font-size:clamp(8px,1.6cqw,13px)}
+[data-theme=modern] .opponent-count{min-width:0;white-space:nowrap;font-size:clamp(9pt,2.7cqw,16.5pt);gap:3px;padding-inline:4px}
+[data-theme=modern] .opponent-sets{font-size:clamp(6pt,1.6cqw,9.75pt)}
 [data-theme=modern] .opponent-groups{flex-wrap:nowrap;overflow:auto;align-items:flex-start;gap:10px;padding:3px}
 [data-theme=modern] .deal-property-group{flex:0 0 auto;min-width:max-content}
 [data-theme=modern] .group-caption{white-space:nowrap;overflow-wrap:normal}
@@ -58,14 +58,14 @@ button:not(.modern-hand-card):not(.current-properties):not(.current-bank):not(.o
 [data-theme=modern] .current-seat-heading>span{flex-shrink:0}
 [data-theme=modern] .current-stats{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:6px 8px;min-width:0;white-space:nowrap}
 [data-theme=modern] .table-tools{grid-column:1/-1;display:flex;flex-wrap:nowrap;gap:6px;min-width:0;max-width:100%;width:100%;margin:0;overflow-x:auto;justify-content:safe end;padding:4px;scrollbar-width:thin}
-[data-theme=modern] .table-tools button{flex:0 0 auto;min-height:44px;font-size:12px;padding:7px 10px;white-space:nowrap}
+[data-theme=modern] .table-tools button{flex:0 0 auto;min-height:44px;font-size:9pt;padding:7px 10px;white-space:nowrap}
 [data-theme=modern] .bank-miniatures{flex:0 0 auto;width:max-content;min-width:100%;overflow:visible}
 [data-theme=modern] .current-bank{align-items:stretch;overflow:auto}
 [data-theme=modern] .own-groups{padding:3px}
 [data-theme=modern] .deal-hand .cards{padding-block:10px 18px;scroll-padding-inline:8px}
 [data-theme=modern] .table-privacy{max-width:100%;width:100%;min-width:0}
 [data-theme=modern] .table-privacy h2{white-space:nowrap;overflow:auto}
-[data-theme=modern] .table-privacy button{white-space:nowrap;font-size:clamp(12px,2.8cqw,20px);max-width:100%}
+[data-theme=modern] .table-privacy button{white-space:nowrap;font-size:clamp(9pt,2.8cqw,15pt);max-width:100%}
 [data-theme=modern] .deal-table:not(.hand-visible) .draw-deck{display:none}
 [data-theme=modern] .deal-table:not(.hand-visible) .card-stage{grid-column:1/3}
 /* Short viewports scroll their card pane rather than crop a card or shrink its text away. */
@@ -80,40 +80,40 @@ button:not(.modern-hand-card):not(.current-properties):not(.current-bank):not(.o
 @media(max-width:600px){
  .game-topbar,[data-theme=modern] .game-topbar{padding:8px;gap:6px}
  .game-top-actions{gap:5px}
- .game-topbar>a,[data-theme=modern] .game-topbar>a{font-size:13px;padding:8px;min-height:44px;display:flex;align-items:center}
+ .game-topbar>a,[data-theme=modern] .game-topbar>a{font-size:9.75pt;padding:8px;min-height:44px;display:flex;align-items:center}
  .game-topbar>a .casino-name{display:none}
- .game-top-actions #new,.game-top-actions #rules,[data-theme=modern] .game-top-actions #new,[data-theme=modern] .game-top-actions #rules{font-size:13px;min-height:44px;padding:7px 9px}
+ .game-top-actions #new,.game-top-actions #rules,[data-theme=modern] .game-top-actions #new,[data-theme=modern] .game-top-actions #rules{font-size:9.75pt;min-height:44px;padding:7px 9px}
  .game-topbar #rules span{display:none}
  .table-view-heading{padding:8px}
- .table-view-heading h2{font-size:22px}
- .table-view-heading button{padding-inline:10px;font-size:16px;min-height:44px}
+ .table-view-heading h2{font-size:16.5pt}
+ .table-view-heading button{padding-inline:10px;font-size:12pt;min-height:44px}
  .table-view-navigation{padding:8px}
- .table-view-selector label{font-size:16px;white-space:nowrap}
- #table-view-category{font-size:16px;min-height:44px;padding:8px}
+ .table-view-selector label{font-size:12pt;white-space:nowrap}
+ #table-view-category{font-size:12pt;min-height:44px;padding:8px}
  .table-view-body{margin:8px}
  .table-settings{padding:12px}
- .table-settings label{font-size:18px;white-space:nowrap}
- #setup-wizard #start,#setup-wizard #wizard-back{font-size:clamp(14px,4vw,20px);padding-inline:10px;min-height:48px}
- .wizard-heading button{font-size:16px;padding-inline:10px}
- #setup-wizard h3{font-size:24px}
+ .table-settings label{font-size:13.5pt;white-space:nowrap}
+ #setup-wizard #start,#setup-wizard #wizard-back{font-size:clamp(10.5pt,4vw,15pt);padding-inline:10px;min-height:48px}
+ .wizard-heading button{font-size:12pt;padding-inline:10px}
+ #setup-wizard h3{font-size:18pt}
  .required-label{white-space:nowrap}
 }
 @media(min-width:601px){[data-theme=modern] .current-stats{grid-template-columns:auto auto auto minmax(0,1fr)}[data-theme=modern] .table-tools{grid-column:auto;justify-content:safe end}}
 @media(max-width:280px){
  .game-topbar,[data-theme=modern] .game-topbar{padding-inline:4px;gap:4px}
- .game-topbar>a,[data-theme=modern] .game-topbar>a{font-size:11px;padding:6px}
- .game-top-actions #new,.game-top-actions #rules,[data-theme=modern] .game-top-actions #new,[data-theme=modern] .game-top-actions #rules{font-size:11px;padding-inline:6px}
+ .game-topbar>a,[data-theme=modern] .game-topbar>a{font-size:8.25pt;padding:6px}
+ .game-top-actions #new,.game-top-actions #rules,[data-theme=modern] .game-top-actions #new,[data-theme=modern] .game-top-actions #rules{font-size:8.25pt;padding-inline:6px}
  .game-top-actions{gap:4px}
  [data-theme=modern] .deal-stage{grid-template-columns:15% minmax(0,1fr) 34%}
- [data-theme=modern] .round-action,[data-theme=modern] #end.round-action{font-size:11px;gap:4px}
- [data-theme=modern] .opponent-count{font-size:11px;gap:1px;padding-inline:2px}
- [data-theme=modern] .opponent-sets{font-size:7px}
- .table-view-footer button{font-size:12px;padding-inline:5px}
- #table-view-position{font-size:10px}
- .table-view-selector label{font-size:14px}
- #table-view-category{font-size:14px}
+ [data-theme=modern] .round-action,[data-theme=modern] #end.round-action{font-size:8.25pt;gap:4px}
+ [data-theme=modern] .opponent-count{font-size:8.25pt;gap:1px;padding-inline:2px}
+ [data-theme=modern] .opponent-sets{font-size:5.25pt}
+ .table-view-footer button{font-size:9pt;padding-inline:5px}
+ #table-view-position{font-size:7.5pt}
+ .table-view-selector label{font-size:10.5pt}
+ #table-view-category{font-size:10.5pt}
 }
-.masthead h1{white-space:nowrap;font-size:clamp(16px,4.8vw,49px)}
+.masthead h1{white-space:nowrap;font-size:clamp(12pt,4.8vw,36.75pt)}
 .masthead .eyebrow{max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
 /* Landscape puts your assets beside the play area, keeping the hand close by. */
 @media(orientation:landscape) and (max-height:600px) and (min-width:480px){
@@ -124,7 +124,7 @@ button:not(.modern-hand-card):not(.current-properties):not(.current-bank):not(.o
  [data-theme=modern] .current-seat-heading{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
  [data-theme=modern] .current-seat-heading>span{justify-self:start}
  [data-theme=modern] .current-assets{flex:1;min-height:70px;height:auto;grid-template-columns:20% minmax(0,1fr)}
- [data-theme=modern] .current-stats{grid-template-columns:auto auto minmax(0,1fr);gap:5px;font-size:18px}
+ [data-theme=modern] .current-stats{grid-template-columns:auto auto minmax(0,1fr);gap:5px;font-size:13.5pt}
  [data-theme=modern] .table-tools{grid-column:1/-1;justify-content:flex-start}
  [data-theme=modern] .table-tools button{min-height:40px}
  [data-theme=modern] .deal-hand{grid-column:1/-1;grid-row:3;min-height:0}
@@ -135,7 +135,7 @@ button:not(.modern-hand-card):not(.current-properties):not(.current-bank):not(.o
 [data-theme=modern] .opponent-heading,[data-theme=modern] .opponent-count{flex-shrink:0}
 [data-theme=modern] .opponent-count{line-height:1.15;padding-block:4px}
 [data-theme=modern] .opponent-properties{min-height:30px}
-[data-theme=modern] .opponent-properties .inspect-label{flex-shrink:0;font-size:11px;line-height:1.2;padding:2px 0}
+[data-theme=modern] .opponent-properties .inspect-label{flex-shrink:0;font-size:8.25pt;line-height:1.2;padding:2px 0}
 .tool-label-short{display:none}
 @media(max-width:700px){.tool-label-long{display:none}.tool-label-short{display:inline}}
 [data-theme=modern] .modern-catalog-face{container-type:size}
@@ -158,7 +158,7 @@ button:not(.modern-hand-card):not(.current-properties):not(.current-bank):not(.o
 button[aria-disabled=true]{opacity:.4;cursor:help}
 .round-action[aria-disabled=true]{opacity:.45}
 .round-action[aria-disabled=true] .action-disc{background:#004a70;border-color:#216b8b}
-.game-toast{position:fixed;inset:auto auto max(16px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);z-index:20000;box-sizing:border-box;width:max-content;max-width:min(540px,calc(100vw - 24px));padding:14px 18px;border:1px solid #a4c8ee;border-radius:12px;background:#092543;color:#fff;font:600 16px/1.45 system-ui,sans-serif;white-space:normal;overflow-wrap:break-word;text-align:center;box-shadow:0 6px 24px #00102166;pointer-events:none}
+.game-toast{position:fixed;inset:auto auto max(16px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);z-index:20000;box-sizing:border-box;width:max-content;max-width:min(540px,calc(100vw - 24px));padding:14px 18px;border:1px solid #a4c8ee;border-radius:12px;background:#092543;color:#fff;font:600 12pt/1.45 system-ui,sans-serif;white-space:normal;overflow-wrap:break-word;text-align:center;box-shadow:0 6px 24px #00102166;pointer-events:none}
 .game-toast[hidden]{display:none}
 
 /* No browser tap flash or rectangular hover fill around cards and round buttons. */

@@ -200,10 +200,10 @@
   function fitTextToWidth(element, availableWidth, maximumSize, minimumSize) {
     if (!element || availableWidth <= 0) return;
     let size = maximumSize;
-    element.style.fontSize = `${size}px`;
+    element.style.fontSize = `${size * 0.75}pt`;
     while (size > minimumSize && element.scrollWidth > availableWidth) {
       size -= 0.5;
-      element.style.fontSize = `${size}px`;
+      element.style.fontSize = `${size * 0.75}pt`;
     }
   }
 

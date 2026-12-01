@@ -9,8 +9,8 @@
 .wheel-percentage-grid label input { grid-column: 1; width: 100%; min-width: 0; box-sizing: border-box; }
 .wheel-percentage-grid label span { grid-column: 2; grid-row: 2; }
 .wheel-prize-card { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; min-width: 0; padding: 6px; border: 1px solid currentColor; border-radius: 9px; }
-.wheel-prize-card > strong { grid-column: 1 / -1; font-size: .78rem; }
-.wheel-prize-card label { display: grid; gap: 3px; min-width: 0; font-size: .7rem; font-weight: 800; }
+.wheel-prize-card > strong { grid-column: 1 / -1; font-size: 9.36pt; }
+.wheel-prize-card label { display: grid; gap: 3px; min-width: 0; font-size: 8.4pt; font-weight: 800; }
 .wheel-prize-grid input { box-sizing: border-box; width: 100%; min-width: 0; }
 .wheel-prize-card > label:first-of-type { grid-column: 1 / -1; }
 .wheel-prize-card[data-prize-type="jackpot"] .wheel-prize-number,
@@ -23,23 +23,23 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 .slot-experience-panel { max-width: 560px; max-height: 90dvh; overflow: auto; }
 .withdrawal-totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: .65rem; margin: 1rem 0; }
 .withdrawal-totals div { display: grid; gap: .35rem; padding: .8rem; border: 1px solid currentColor; border-radius: 12px; background: #ffffff10; }
-.withdrawal-totals span { font-size: .78rem; opacity: .75; }
-.withdrawal-totals strong { font-size: 1.15rem; }
+.withdrawal-totals span { font-size: 9.36pt; opacity: .75; }
+.withdrawal-totals strong { font-size: 13.8pt; }
 .lucky-wheel-panel { text-align: center; }
 .lucky-wheel-panel > .overlay-note { max-width: 34rem; margin-inline: auto; font-weight: 750; }
 .lucky-wheel { position: relative; width: min(280px, 70vw); aspect-ratio: 1; margin: .8rem auto; }
-.lucky-wheel-pointer { position: absolute; z-index: 3; top: -10px; left: 50%; translate: -50%; font-size: 1.75rem; line-height: 1; color: #d7a72a; filter: none; }
+.lucky-wheel-pointer { position: absolute; z-index: 3; top: -10px; left: 50%; translate: -50%; font-size: 21pt; line-height: 1; color: #d7a72a; filter: none; }
 .lucky-wheel-disc { box-sizing: border-box; width: 100%; height: 100%; border: 7px solid #d7a72a; border-radius: 50%; position: relative; overflow: hidden; color: #103f34; background: conic-gradient(#f8e8bb 0 30deg,#167a5d 30deg 60deg,#f2cc63 60deg 90deg,#167a5d 90deg 120deg,#dcebdc 120deg 150deg,#167a5d 150deg 180deg,#f3c58f 180deg 210deg,#167a5d 210deg 240deg,#f8e8bb 240deg 270deg,#167a5d 270deg 300deg,#f2cc63 300deg 330deg,#167a5d 330deg); box-shadow: none; }
-.lucky-wheel-disc::after { content: "★"; position: absolute; z-index: 2; inset: 50% auto auto 50%; display: grid; width: 40px; height: 40px; place-items: center; translate: -50% -50%; border: 3px solid #fff6d9; border-radius: 50%; color: #fff6d9; background: #0c493b; font-size: 1rem; }
+.lucky-wheel-disc::after { content: "★"; position: absolute; z-index: 2; inset: 50% auto auto 50%; display: grid; width: 40px; height: 40px; place-items: center; translate: -50% -50%; border: 3px solid #fff6d9; border-radius: 50%; color: #fff6d9; background: #0c493b; font-size: 12pt; }
 .lucky-wheel-disc { will-change: transform; }
-.lucky-wheel-disc span { position: absolute; z-index: 1; display: grid; width: 19%; min-height: 18px; padding: 1px; place-items: center; translate: -50% -50%; text-align: center; color: #123e34; font-weight: 950; font-size: clamp(.54rem, 2.1vw, .72rem); line-height: 1; text-shadow: none; overflow-wrap: anywhere; }
+.lucky-wheel-disc span { position: absolute; z-index: 1; display: grid; width: 19%; min-height: 18px; padding: 1px; place-items: center; translate: -50% -50%; text-align: center; color: #123e34; font-weight: 950; font-size: clamp(6.48pt, 2.1vw, 8.64pt); line-height: 1; text-shadow: none; overflow-wrap: anywhere; }
 .lucky-wheel-disc span[data-wheel-result="loss"] { color: #fff8df; }
 .lucky-wheel-disc span[hidden] { display: none; }
-.lucky-wheel-panel .last-chance-summary { min-height: 2.6em; margin: .5rem 0 .75rem; font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 850; }
+.lucky-wheel-panel .last-chance-summary { min-height: 2.6em; margin: .5rem 0 .75rem; font-size: clamp(12pt, 2vw, 14.4pt); font-weight: 850; }
 .lucky-wheel-panel #luckyWheelSpin { min-height: 48px; }
 .penny-door-host { position: relative; overflow: hidden; }
 .penny-reveal-doors { position: absolute; inset: 0; z-index: 25; display: flex; pointer-events: none; perspective: 1000px; }
-.penny-door { width: 50%; display: grid; place-items: center; color: #fff7d1; font-size: clamp(1.4rem, 5vw, 3.8rem); font-weight: 900; letter-spacing: .08em; text-shadow: 0 3px 8px #6b173e; background: linear-gradient(135deg,#f6a8c9,#bf477d 55%,#79254e); border: 5px solid #f7d780; box-shadow: inset 0 0 30px #fff5; transition: transform .8s cubic-bezier(.5,0,.2,1); }
+.penny-door { width: 50%; display: grid; place-items: center; color: #fff7d1; font-size: clamp(16.8pt, 5vw, 45.6pt); font-weight: 900; letter-spacing: .08em; text-shadow: 0 3px 8px #6b173e; background: linear-gradient(135deg,#f6a8c9,#bf477d 55%,#79254e); border: 5px solid #f7d780; box-shadow: inset 0 0 30px #fff5; transition: transform .8s cubic-bezier(.5,0,.2,1); }
 .penny-door.left { transform-origin: left center; border-right-width: 2px; } .penny-door.right { transform-origin: right center; border-left-width: 2px; }
 .penny-reveal-doors.open .left { transform: rotateY(-105deg); } .penny-reveal-doors.open .right { transform: rotateY(105deg); }
 .penny-row-doors { display: grid; width: 100%; height: 100%; grid-template-rows: repeat(5, 1fr); gap: 2px; }
@@ -48,7 +48,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 .penny-symbol-doors { display: grid; width: 100%; height: 100%; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr); gap: 2px; }
 .penny-symbol-doors i { display: grid; min-width: 0; min-height: 0; place-items: center; overflow: hidden; border: 2px solid #f7d780; border-radius: 7px; color: #fff7d1; background: linear-gradient(135deg,#f6a8c9,#bf477d 55%,#79254e); box-shadow: inset 0 0 14px #fff5; transform-origin: center; transition: transform .55s cubic-bezier(.5,0,.2,1), opacity .45s ease; }
 .penny-symbol-doors i.uncovered { visibility: hidden; }
-.penny-symbol-doors span { overflow: hidden; font-size: clamp(.35rem, 1.3vw, .8rem); font-style: normal; font-weight: 900; letter-spacing: .02em; }
+.penny-symbol-doors span { overflow: hidden; font-size: clamp(4.2pt, 1.3vw, 9.6pt); font-style: normal; font-weight: 900; letter-spacing: .02em; }
 .penny-reveal-doors.open .penny-symbol-doors i { opacity: 0; transform: rotateY(100deg) scale(.82); }
 .penny-reveal-doors.open .penny-symbol-doors i:nth-child(3n + 2) { transition-delay: .06s; }
 .penny-reveal-doors.open .penny-symbol-doors i:nth-child(3n) { transition-delay: .12s; }
@@ -70,7 +70,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
   min-height: 42px !important;
   padding: 6px 8px !important;
   justify-self: center;
-  font-size: clamp(11px, 1.3vw, 14px) !important;
+  font-size: clamp(8.25pt, 1.3vw, 10.5pt) !important;
   line-height: 1.05 !important;
 }
 .buy-bonus-panel { width: min(520px, 92vw); max-height: calc(100dvh - 24px); overflow: hidden; }
@@ -80,16 +80,16 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 .buy-bonus-types button.is-selected, .buy-bonus-option.is-selected { border-color: var(--cyan, #4dcdff); background: rgba(77, 205, 255, .2); box-shadow: inset 0 0 0 1px var(--cyan, #4dcdff); }
 .buy-bonus-confirm { width: 100%; min-height: 40px; margin-top: .55rem; }
 .buy-bonus-option { display: grid; text-align: center; }
-.buy-bonus-option strong { font-size: 1.15rem; }
-.buy-bonus-option span { font-size: .78rem; opacity: .8; }
+.buy-bonus-option strong { font-size: 13.8pt; }
+.buy-bonus-option span { font-size: 9.36pt; opacity: .8; }
 .wheel-pointer-pick-overlay { box-sizing:border-box; padding:8px; overflow:hidden; }
 .wheel-pointer-pick-panel { box-sizing:border-box; display:flex; width:min(960px,calc(100vw - 16px)); max-width:none; max-height:calc(100dvh - 16px); padding:clamp(12px,2.5vw,24px); flex-direction:column; gap:0; overflow:hidden !important; text-align:center; }
 .wheel-pointer-pick-panel > h2 { position:relative; z-index:2; margin:0 0 12px; }
 .wheel-pointer-pick-panel > p { position:relative; z-index:2; margin:0; line-height:1.35; }
 .wheel-pointer-pick-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(10px,2vw,20px); width:min(100%,560px); min-height:0; margin:clamp(12px,2vh,22px) auto; }
-.wheel-pointer-pick-grid button { position:relative; justify-self:center; width:min(100%,150px); aspect-ratio:2.5/3.5; min-width:0; min-height:0; padding:clamp(4px,1vw,10px); border:5px double currentColor; border-radius:16px; background:linear-gradient(145deg,#fff8df,#e8c86f); color:#40260b; box-shadow:0 6px 0 #5c3518,0 9px 18px #0007; font-size:clamp(.78rem,1.8vw,1.1rem); font-weight:950; line-height:1.1; opacity:0; transform:translateY(-22px) scale(.92); }
+.wheel-pointer-pick-grid button { position:relative; justify-self:center; width:min(100%,150px); aspect-ratio:2.5/3.5; min-width:0; min-height:0; padding:clamp(4px,1vw,10px); border:5px double currentColor; border-radius:16px; background:linear-gradient(145deg,#fff8df,#e8c86f); color:#40260b; box-shadow:0 6px 0 #5c3518,0 9px 18px #0007; font-size:clamp(9.36pt,1.8vw,13.2pt); font-weight:950; line-height:1.1; opacity:0; transform:translateY(-22px) scale(.92); }
 .wheel-pointer-pick-grid button.is-dealt { opacity:1; transform:none; transition:opacity .28s ease,transform .34s ease,filter .25s ease; }
-.wheel-pointer-pick-grid button:not(.is-revealed)::after { content:"♠ ♥ ♦ ♣"; position:absolute; inset:12px; display:grid; place-items:center; border:2px solid currentColor; border-radius:10px; font-size:clamp(16px,2vw,25px); letter-spacing:.1em; }
+.wheel-pointer-pick-grid button:not(.is-revealed)::after { content:"♠ ♥ ♦ ♣"; position:absolute; inset:12px; display:grid; place-items:center; border:2px solid currentColor; border-radius:10px; font-size:clamp(12pt,2vw,18.75pt); letter-spacing:.1em; }
 .wheel-pointer-pick-grid button:not(.is-revealed) { font-size:0; }
 .wheel-pointer-pick-grid button.is-revealed { background:linear-gradient(145deg,#fffdf4,#d8a73d); transform:translateY(-3px); }
 .wheel-pointer-pick-grid button.is-flipping { transform:translateY(-3px) rotateY(180deg); }
@@ -97,12 +97,12 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 .wheel-pointer-pick-grid button:disabled:not(.is-loser) { opacity:1; filter:none; }
 .wheel-pointer-pick-grid button.is-winner { filter:none; outline:6px solid #71f39a; box-shadow:0 0 34px #71f39a,0 8px 0 #24653a; }
 .wheel-pointer-pick-grid button.is-loser { filter:blur(3px) grayscale(.75); opacity:.42; transform:scale(.94); }
-.wheel-pointer-pick-result { display:block; min-height:1.5em; font-size:1.35rem; }
+.wheel-pointer-pick-result { display:block; min-height:1.5em; font-size:16.2pt; }
 @media (max-width:600px) {
   .wheel-pointer-pick-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:10px auto; }
   .wheel-pointer-pick-grid button { border-width:3px; border-radius:10px; box-shadow:0 4px 0 #5c3518; }
-  .wheel-pointer-pick-grid button:not(.is-revealed)::after { inset:6px; font-size:clamp(10px,3.5vw,16px); }
-  .wheel-pointer-pick-result { font-size:1rem; }
+  .wheel-pointer-pick-grid button:not(.is-revealed)::after { inset:6px; font-size:clamp(7.5pt,3.5vw,12pt); }
+  .wheel-pointer-pick-result { font-size:12pt; }
 }
 .wheel-pointer-odds-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:10px 0; }
 .wheel-pointer-odds-grid label { display:grid; grid-template-columns:1fr auto; gap:5px; align-items:center; }
@@ -165,7 +165,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
   grid-column: 1 / -1;
   margin: 0 0 2px;
   color: var(--text, #eef4ff) !important;
-  font-size: clamp(15px, 1.8vw, 18px) !important;
+  font-size: clamp(11.25pt, 1.8vw, 13.5pt) !important;
   font-weight: 950 !important;
   line-height: 1.1;
 }
@@ -182,7 +182,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
   border-radius: 9px;
   color: var(--text, #eef4ff) !important;
   background: color-mix(in srgb, var(--card, #121828) 82%, var(--text, #fff) 18%);
-  font-size: 14px !important;
+  font-size: 10.5pt !important;
   font-weight: 850 !important;
   line-height: 1 !important;
   white-space: nowrap;
@@ -255,11 +255,11 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 }
 
 .penny-door-rows { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 8px 0 5px; padding: 7px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 8px; }
-.penny-door-rows legend { padding: 0 4px; color: var(--game-muted, #8d98b3); font-size: .78rem; }
-.penny-door-rows label { display: flex; align-items: center; justify-content: center; gap: 3px; margin: 0; font-size: .72rem; white-space: nowrap; }
+.penny-door-rows legend { padding: 0 4px; color: var(--game-muted, #8d98b3); font-size: 9.36pt; }
+.penny-door-rows label { display: flex; align-items: center; justify-content: center; gap: 3px; margin: 0; font-size: 8.64pt; white-space: nowrap; }
 .penny-door-rows input { margin: 0; }
 .jackpot-config-setting { display: grid; gap: .65rem; padding: .75rem; border: 1px solid #ffffff24; border-radius: 10px; background: #ffffff0a; }
-.jackpot-config-setting > strong { font-size: 1rem; }
+.jackpot-config-setting > strong { font-size: 12pt; }
 .jackpot-base-grid, .jackpot-scale-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
 .jackpot-config-setting label { display: grid; gap: .25rem; min-width: 0; }
 .jackpot-config-setting input, .jackpot-config-setting select { box-sizing: border-box; width: 100%; min-width: 0; }
@@ -365,7 +365,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
   padding: 0;
   place-items: center;
   border-radius: 10px;
-  font-size: 12px;
+  font-size: 9pt;
   line-height: 1;
 }
 .bet-presets {
@@ -397,7 +397,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 }
 .slot-denomination-control > label {
   margin: 0;
-  font-size: .68rem;
+  font-size: 8.16pt;
   font-weight: 900;
   line-height: 1;
   text-align: center;
@@ -409,7 +409,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
   min-width: 0;
   min-height: 44px;
   padding: 4px 20px 4px 7px;
-  font-size: clamp(11px, 1.7vw, 14px);
+  font-size: clamp(8.25pt, 1.7vw, 10.5pt);
 }
 .slot-wager-row > .credit-controls {
   display: grid !important;
@@ -426,7 +426,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 }
 .slot-wager-row > .credit-controls > label {
   margin: 0;
-  font-size: .68rem;
+  font-size: 8.16pt;
   line-height: 1;
   text-align: center;
   white-space: nowrap;
@@ -440,7 +440,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 .bet-presets-label {
   display: block;
   margin-top: 6px;
-  font-size: .72rem;
+  font-size: 8.64pt;
   font-weight: 800;
   opacity: .72;
   text-transform: uppercase;
@@ -454,7 +454,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
   padding: 5px 2px;
   place-items: center;
   border-radius: 9px;
-  font-size: clamp(9px, 1.5vw, 12px);
+  font-size: clamp(6.75pt, 1.5vw, 9pt);
   line-height: 1;
 }
 .bet-presets > .bet-preset.is-selected {
@@ -567,7 +567,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
   border-radius: 999px;
   color: #3b2608;
   background: #fff1bd;
-  font-size: clamp(11px, 1.5vw, 14px);
+  font-size: clamp(8.25pt, 1.5vw, 10.5pt);
   font-weight: 900;
   line-height: 1.15;
   align-items: center;
@@ -583,7 +583,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 }
 .win-result-primary {
   flex: 0 0 auto;
-  font-size: clamp(22px, 2.8vw, 34px) !important;
+  font-size: clamp(16.5pt, 2.8vw, 25.5pt) !important;
   font-weight: 950;
   letter-spacing: -.025em;
   line-height: 1;
@@ -591,7 +591,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 }
 .feature-status-primary {
   flex: 0 0 auto;
-  font-size: clamp(18px, 2.25vw, 28px) !important;
+  font-size: clamp(13.5pt, 2.25vw, 21pt) !important;
   font-weight: 950;
   letter-spacing: -.025em;
   line-height: 1;
@@ -599,7 +599,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 }
 .win-result-details {
   min-width: 0;
-  font-size: clamp(9px, 1.05vw, 13px);
+  font-size: clamp(6.75pt, 1.05vw, 9.75pt);
   font-weight: 750;
   line-height: 1.12;
   text-align: left;
@@ -607,7 +607,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 .win-result-feature {
   display: inline-block;
   color: #8e4e12;
-  font-size: clamp(15px, 1.65vw, 21px);
+  font-size: clamp(11.25pt, 1.65vw, 15.75pt);
   font-weight: 950;
   line-height: 1;
 }
@@ -619,16 +619,16 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 }
 .feature-status-detail {
   min-width: 0;
-  font-size: clamp(8px, 1vw, 11px);
+  font-size: clamp(6pt, 1vw, 8.25pt);
   font-weight: 800;
   line-height: 1;
 }
 @media (max-width: 560px) {
-  .win-result-primary { font-size: clamp(18px, 5vw, 24px) !important; }
-  .feature-status-primary { font-size: clamp(16px, 4.5vw, 22px) !important; }
-  .win-result-feature { font-size: clamp(13px, 3.8vw, 18px); }
+  .win-result-primary { font-size: clamp(13.5pt, 5vw, 18pt) !important; }
+  .feature-status-primary { font-size: clamp(12pt, 4.5vw, 16.5pt) !important; }
+  .win-result-feature { font-size: clamp(9.75pt, 3.8vw, 13.5pt); }
   .win-result-details,
-  .feature-status-detail { font-size: clamp(7px, 2.2vw, 10px); }
+  .feature-status-detail { font-size: clamp(5.25pt, 2.2vw, 7.5pt); }
 }
 
 /* Jackpot scaling is a single compact settings page. Keep all controls visible
@@ -726,11 +726,11 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
   line-height: 1.05 !important;
 }
 .jackpot-pills > .jackpot-pill > span {
-  font-size: clamp(13px, 1.8vw, 17px) !important;
+  font-size: clamp(9.75pt, 1.8vw, 12.75pt) !important;
   font-weight: 900 !important;
 }
 .jackpot-pills > .jackpot-pill > :is(b, strong) {
-  font-size: clamp(16px, 2.2vw, 22px) !important;
+  font-size: clamp(12pt, 2.2vw, 16.5pt) !important;
   font-variant-numeric: tabular-nums;
 }
 .pot-feature {
@@ -763,8 +763,8 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
     min-height: 46px !important;
     padding: 5px 6px !important;
   }
-  .jackpot-pills > .jackpot-pill > span { font-size: 12px !important; }
-  .jackpot-pills > .jackpot-pill > :is(b, strong) { font-size: clamp(15px, 4.4vw, 19px) !important; }
+  .jackpot-pills > .jackpot-pill > span { font-size: 9pt !important; }
+  .jackpot-pills > .jackpot-pill > :is(b, strong) { font-size: clamp(11.25pt, 4.4vw, 14.25pt) !important; }
 }
 
 /* Every slot reserves the same compact, stable result rows. This lives after
@@ -774,7 +774,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
   min-height: 40px;
   max-height: 40px;
   padding: 4px 8px !important;
-  font-size: clamp(10px, 1.35vw, 13px) !important;
+  font-size: clamp(7.5pt, 1.35vw, 9.75pt) !important;
 }
 .reels-wrap > .slot-feature-indicator {
   height: 24px;
@@ -783,7 +783,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
   padding: 2px 7px;
   align-items: center;
   justify-content: center;
-  font-size: clamp(9px, 1.2vw, 12px);
+  font-size: clamp(6.75pt, 1.2vw, 9pt);
   line-height: 1;
 }
 @media (max-width: 700px) {
@@ -808,7 +808,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
   max-width: 140px;
   min-height: 42px;
   padding: 6px 8px;
-  font-size: clamp(11px, 1.3vw, 14px);
+  font-size: clamp(8.25pt, 1.3vw, 10.5pt);
   line-height: 1.05;
   justify-self: center;
 }
@@ -881,13 +881,13 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
   inset-inline-start: 5px !important;
   width: 28px !important;
   height: 28px !important;
-  font-size: 18px !important;
+  font-size: 13.5pt !important;
 }
 .jackpot-pills > .jackpot-pill > span {
-  font-size: clamp(10px, 1.2vw, 13px) !important;
+  font-size: clamp(7.5pt, 1.2vw, 9.75pt) !important;
 }
 .jackpot-pills > .jackpot-pill > :is(b, strong) {
-  font-size: clamp(12px, 1.55vw, 17px) !important;
+  font-size: clamp(9pt, 1.55vw, 12.75pt) !important;
 }
 .slot-game-pretty-penny .jackpot-pills > .jackpot-pill {
   padding-inline: 38px 5px !important;
@@ -916,11 +916,11 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
   height: 30px !important;
 }
 .pot-feature > .pots > .pot > b {
-  font-size: clamp(9px, 1.15vw, 12px) !important;
+  font-size: clamp(6.75pt, 1.15vw, 9pt) !important;
   line-height: 1 !important;
 }
 .pot-feature > .pots > .pot > small {
-  font-size: clamp(8px, 1vw, 11px) !important;
+  font-size: clamp(6pt, 1vw, 8.25pt) !important;
   line-height: 1 !important;
 }
 .slot-game-pretty-penny .card {
@@ -958,7 +958,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 }
 .slot-game-pretty-penny .pot-feature > .pots > .pot > small {
   color: #8b3828 !important;
-  font-size: clamp(13px, 1.65vw, 18px) !important;
+  font-size: clamp(9.75pt, 1.65vw, 13.5pt) !important;
   font-weight: 950 !important;
   line-height: 1.05 !important;
   font-variant-numeric: tabular-nums;
@@ -966,7 +966,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 .slot-game-pretty-penny .pot-feature > .pots > .pot > b {
   color: #843d32 !important;
   font-family: Georgia, "Times New Roman", serif !important;
-  font-size: clamp(14px, 1.9vw, 21px) !important;
+  font-size: clamp(10.5pt, 1.9vw, 15.75pt) !important;
   font-style: italic;
   font-weight: 800 !important;
   letter-spacing: -.025em;
@@ -1001,7 +1001,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
     padding: 8px !important;
   }
   .reels .cell {
-    font-size: clamp(34px, 3.2vw, 54px) !important;
+    font-size: clamp(25.5pt, 3.2vw, 40.5pt) !important;
   }
   .reels :is(.link-chip, .jackpot-chip, .hold-gem, .hold-coin, .scatter-chip) {
     transform: scale(1.12);
@@ -1013,7 +1013,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
   .jackpot-pills > .jackpot-pill::before {
     width: 38px !important;
     height: 38px !important;
-    font-size: 24px !important;
+    font-size: 18pt !important;
   }
   .pot-feature > .pots > .pot {
     grid-template-columns: 44px minmax(0, 1fr) !important;
@@ -1028,19 +1028,19 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
     height: 64px;
     min-height: 64px;
     max-height: 64px;
-    font-size: 18px !important;
+    font-size: 13.5pt !important;
   }
   .reels-wrap > .slot-feature-indicator {
     height: 36px;
     min-height: 36px;
     max-height: 36px;
-    font-size: 16px;
+    font-size: 12pt;
   }
   .bet-presets > .bet-preset,
   .slot-denomination-control > #denom,
   .hud > .right > :is(#spin, #max, #resetSession, #settingsButton) {
     min-height: 56px !important;
-    font-size: 18px !important;
+    font-size: 13.5pt !important;
   }
   .hud > .right > :is(#spin, #buyBonus, #max, #resetSession, #settingsButton) {
     width: min(100%, 190px);
@@ -1072,26 +1072,26 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 
 .settings-panel .settings-page-title {
   margin-block: 7px 2px !important;
-  font-size: clamp(17px, 2.5vw, 23px) !important;
+  font-size: clamp(12.75pt, 2.5vw, 17.25pt) !important;
   font-weight: 950 !important;
   line-height: 1.08;
 }
 
 .settings-panel .settings-page-count {
   color: color-mix(in srgb, var(--text, #eef4ff) 82%, var(--accent, #7df9ff)) !important;
-  font-size: clamp(12px, 1.5vw, 14px) !important;
+  font-size: clamp(9pt, 1.5vw, 10.5pt) !important;
   font-weight: 850 !important;
 }
 
 .settings-panel :is(label, .select label, .checkbox-setting, .credit-controls > label) {
-  font-size: clamp(13px, 1.6vw, 16px) !important;
+  font-size: clamp(9.75pt, 1.6vw, 12pt) !important;
   font-weight: 800 !important;
   line-height: 1.22 !important;
 }
 
 .settings-panel :is(small, .overlay-note, .muted, .jackpot-config-setting > small, .slot-wheel-setting small, .slot-withdrawal-setting small) {
   color: color-mix(in srgb, var(--text, #eef4ff) 82%, var(--muted, #8d98b3)) !important;
-  font-size: clamp(12px, 1.35vw, 14px) !important;
+  font-size: clamp(9pt, 1.35vw, 10.5pt) !important;
   font-weight: 650 !important;
   line-height: 1.35 !important;
   opacity: 1 !important;
@@ -1147,7 +1147,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
   border: 2px solid color-mix(in srgb, var(--accent, #7df9ff) 62%, var(--text, #fff)) !important;
   color: var(--text, #eef4ff) !important;
   background: color-mix(in srgb, var(--card, #121828) 84%, var(--text, #fff) 16%) !important;
-  font-size: clamp(14px, 1.6vw, 17px) !important;
+  font-size: clamp(10.5pt, 1.6vw, 12.75pt) !important;
   font-weight: 800 !important;
 }
 
@@ -1174,7 +1174,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
   color: var(--text, #eef4ff) !important;
   background: color-mix(in srgb, var(--card, #121828) 84%, var(--text, #fff) 16%) !important;
   box-shadow: none !important;
-  font-size: clamp(18px, 2.6vw, 25px) !important;
+  font-size: clamp(13.5pt, 2.6vw, 18.75pt) !important;
   font-weight: 850 !important;
   letter-spacing: -.015em;
   line-height: 1.15 !important;
@@ -1182,7 +1182,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 }
 
 .settings-panel .settings-stage > :is(p, .stat):not(.overlay-note):not(.auto-spin-countdown) {
-  font-size: clamp(15px, 1.8vw, 18px) !important;
+  font-size: clamp(11.25pt, 1.8vw, 13.5pt) !important;
   font-weight: 750 !important;
   line-height: 1.35 !important;
 }
@@ -1201,19 +1201,19 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 
 @media (max-width: 560px) {
   .settings-panel :is(label, .select label, .checkbox-setting, .credit-controls > label) {
-    font-size: 13px !important;
+    font-size: 9.75pt !important;
   }
   .settings-panel :is(small, .overlay-note, .muted, .jackpot-config-setting > small) {
-    font-size: 12px !important;
+    font-size: 9pt !important;
   }
   .settings-panel select {
     padding-inline: 10px 26px !important;
-    font-size: clamp(12px, 4vw, 16px) !important;
+    font-size: clamp(9pt, 4vw, 12pt) !important;
   }
   .settings-panel .settings-stage > .auto-spin-countdown {
     min-height: 60px;
     padding: 11px 13px !important;
-    font-size: 18px !important;
+    font-size: 13.5pt !important;
   }
 }
 
@@ -1222,7 +1222,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
    longest denomination-scaled amount approaches its available width. */
 .bet-presets > .bet-preset {
   padding-inline: 2px !important;
-  font-size: clamp(14px, 3.7vw, 17px) !important;
+  font-size: clamp(10.5pt, 3.7vw, 12.75pt) !important;
   font-weight: 900 !important;
   letter-spacing: .01em;
   white-space: nowrap;
@@ -1263,12 +1263,12 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
 
 :is(.slot-game-pretty-penny, .slot-game-treasurepots)
   .pot-feature > .pots > .pot > b {
-  font-size: clamp(13px, 3.8vw, 19px) !important;
+  font-size: clamp(9.75pt, 3.8vw, 14.25pt) !important;
 }
 
 :is(.slot-game-pretty-penny, .slot-game-treasurepots)
   .pot-feature > .pots > .pot > small {
-  font-size: clamp(13px, 3.5vw, 17px) !important;
+  font-size: clamp(9.75pt, 3.5vw, 12.75pt) !important;
 }
 
 /* Optional compact mode keeps wager controls close to idle reels.
@@ -1297,7 +1297,7 @@ html.slot-experience-overlay-open, body.slot-experience-overlay-open { overflow:
   height: 100%;
   min-height: clamp(56px, 7vw, 72px) !important;
   border-radius: clamp(12px, 2vw, 20px) !important;
-  font-size: clamp(17px, 4vw, 23px) !important;
+  font-size: clamp(12.75pt, 4vw, 17.25pt) !important;
 }
 
 /* A slot hosted by the four-screen cabinet contributes only its playable
@@ -1349,10 +1349,10 @@ body.cabinet-game-surface .reels .cell > .icon-container {
   height: calc(100% - 16px) !important;
   max-width: calc(100% - 16px) !important;
   max-height: calc(100% - 16px) !important;
-  font-size: clamp(72px, 10vw, 150px) !important;
+  font-size: clamp(54pt, 10vw, 112.5pt) !important;
 }
 body.cabinet-game-surface .reels .symbol-art::before {
-  font-size: clamp(72px, 10vw, 150px) !important;
+  font-size: clamp(54pt, 10vw, 112.5pt) !important;
 }
 body.cabinet-game-surface .reels-wrap > :is(.reel-result, .slot-feature-indicator) {
   display: none !important;
@@ -1371,16 +1371,16 @@ body.cabinet-game-surface :is(.overlay-panel, .overlay-panel-compact, .feature-d
   max-height: calc(100dvh - 96px) !important;
   padding: clamp(38px, 4vw, 64px) !important;
   border-radius: 30px !important;
-  font-size: clamp(21px, 2.25vw, 30px) !important;
+  font-size: clamp(15.75pt, 2.25vw, 22.5pt) !important;
   overflow: auto !important;
 }
 body.cabinet-game-surface :is(.overlay-panel, .feature-dialog) h2,
 body.cabinet-game-surface :is(.overlay-panel, .feature-dialog) h3 {
-  font-size: clamp(38px, 4.8vw, 62px) !important;
+  font-size: clamp(28.5pt, 4.8vw, 46.5pt) !important;
 }
 body.cabinet-game-surface :is(.overlay-panel, .feature-dialog) :is(button, select, input) {
   min-height: 62px !important;
-  font-size: clamp(20px, 2.2vw, 28px) !important;
+  font-size: clamp(15pt, 2.2vw, 21pt) !important;
 }
 body.cabinet-game-surface :is(.bonus-wheel-wrap, .slot-bonus-wheel-wrap, .lucky-wheel) {
   width: min(590px, 64vw, 52dvh) !important;
@@ -1404,7 +1404,7 @@ body.cabinet-game-surface .wheel-pointer-pick-panel {
 }
 body.cabinet-game-surface .wheel-pointer-pick-panel h2 {
   margin-bottom: 6px !important;
-  font-size: clamp(28px, 3.4vw, 42px) !important;
+  font-size: clamp(21pt, 3.4vw, 31.5pt) !important;
 }
 body.cabinet-game-surface .wheel-pointer-pick-grid button {
   min-height: 0 !important;
@@ -1428,12 +1428,12 @@ body.cabinet-game-surface .wheel-pointer-pick-grid button {
 /* Reel award chips previously filled their cells but retained tiny labels.
    Scale both their award name and value across every slot theme. */
 .reels :is(.money-chip, .jackpot-chip, .link-chip, .hold-coin) > strong {
-  font-size: clamp(17px, 2.45vw, 27px) !important;
+  font-size: clamp(12.75pt, 2.45vw, 20.25pt) !important;
   line-height: 1 !important;
 }
 
 .reels :is(.money-chip, .jackpot-chip, .link-chip, .hold-coin) > span {
-  font-size: clamp(15px, 2.05vw, 23px) !important;
+  font-size: clamp(11.25pt, 2.05vw, 17.25pt) !important;
   line-height: 1 !important;
 }
 
@@ -1499,14 +1499,14 @@ body.cabinet-game-surface .reels :is(.link-chain-icon, .link-meter-icon, .hold-c
   .pot-feature > .pots > .pot > b {
   grid-row: 2 !important;
   align-self: end;
-  font-size: clamp(10px, 2.8vw, 14px) !important;
+  font-size: clamp(7.5pt, 2.8vw, 10.5pt) !important;
 }
 
 :is(.slot-game-pretty-penny, .slot-game-treasurepots)
   .pot-feature > .pots > .pot > small {
   grid-row: 3 !important;
   align-self: start;
-  font-size: clamp(10px, 2.7vw, 14px) !important;
+  font-size: clamp(7.5pt, 2.7vw, 10.5pt) !important;
 }
 
 .buy-bonus-types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1515,9 +1515,9 @@ body.cabinet-game-surface .reels :is(.link-chain-icon, .link-meter-icon, .hold-c
 .diamond-collector-panel > p { line-height: 1.5; }
 .diamond-collector-status { margin: .75rem 0; min-height: 2.5em; color: #a5edff; }
 .diamond-collector-board { display: grid; grid-template-columns: repeat(var(--diamond-size), minmax(0, 1fr)); gap: .4rem; width: min(100%, 360px); margin: auto; }
-.diamond-collector-cell { display: grid; place-items: center; aspect-ratio: 1; border: 1px solid #496475; border-radius: .6rem; background: #102736; color: #829baa; font-size: clamp(.75rem, 3vw, 1.3rem); }
+.diamond-collector-cell { display: grid; place-items: center; aspect-ratio: 1; border: 1px solid #496475; border-radius: .6rem; background: #102736; color: #829baa; font-size: clamp(9pt, 3vw, 15.6pt); }
 .diamond-collector-cell.is-held { color: #d6faff; border-color: #60d9fa; background: linear-gradient(145deg, #155e79, #132b51); box-shadow: inset 0 0 12px #53d9ff44; font-weight: 800; }
-.diamond-collector-total { font-size: 1.2rem; font-weight: 800; }
+.diamond-collector-total { font-size: 14.4pt; font-weight: 800; }
 .diamond-collector-spin { min-width: 180px; min-height: 48px; }
 
 /* Shared dialogs must remain reachable in phones, landscape, and casino iframes. */
@@ -1560,7 +1560,7 @@ body.cabinet-game-surface .reels :is(.link-chain-icon, .link-meter-icon, .hold-c
 }
 @media (max-width: 380px) {
   .buy-bonus-panel { padding: 12px; }
-  .buy-bonus-types button { font-size: .85rem; }
+  .buy-bonus-types button { font-size: 10.2pt; }
   .diamond-collector-board { gap: .25rem; }
 }
 /* Constrain the overlay grid track itself when a vertical scrollbar is present. */
@@ -1624,7 +1624,7 @@ body:not(.cabinet-game-surface) > .game > .card {
   padding: 4px;
   text-align: center;
   overflow-wrap: anywhere;
-  font-size: clamp(.65rem, 2.2vw, 1rem);
+  font-size: clamp(7.8pt, 2.2vw, 12pt);
   line-height: 1.3;
 }
 html { scrollbar-gutter: stable both-edges; }
@@ -1682,7 +1682,7 @@ html:has(body:is(.slot-game-pretty-penny, .slot-game-treasurepots)) { color-sche
 [hidden] { display: none !important; }
 /* Let the board share vertical space with its instructions and actions. */
 .diamond-collector-board { width: min(100%, 360px, 40dvh); }
-.diamond-collector-cell { font-size: clamp(.625rem, calc(4rem / var(--diamond-size)), 1rem); }
+.diamond-collector-cell { font-size: clamp(7.5pt, calc(48pt / var(--diamond-size)), 12pt); }
 @media (max-height: 500px) {
   .diamond-collector-board { width: min(100%, 240px); }
 }
@@ -1716,10 +1716,10 @@ html:has(body:is(.slot-game-pretty-penny, .slot-game-treasurepots)) { color-sche
   overflow-y: auto;
 }
 .feature-win-panel > * { flex: 0 0 auto; min-width: 0; max-width: 100%; margin: 0; }
-.feature-win-panel h2 { color: #fff9e8; font-size: clamp(24px, 5vw, 42px); line-height: 1.15; }
-.feature-win-mark { color: #ffdf8a; font-size: 48px; line-height: 1; }
+.feature-win-panel h2 { color: #fff9e8; font-size: clamp(18pt, 5vw, 31.5pt); line-height: 1.15; }
+.feature-win-mark { color: #ffdf8a; font-size: 36pt; line-height: 1; }
 .feature-win-caption, .feature-win-note { color: #eef6ff; line-height: 1.5; }
-.feature-win-amount { color: #ffdf8a; font-size: clamp(32px, 8vw, 72px); line-height: 1.15; overflow-wrap: anywhere; }
+.feature-win-amount { color: #ffdf8a; font-size: clamp(24pt, 8vw, 54pt); line-height: 1.15; overflow-wrap: anywhere; }
 .feature-win-breakdown { list-style: none; padding: 0; width: 100%; }
 .feature-win-breakdown li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 10px 0; border-top: 1px solid #ffffff40; color: #fff9e8; overflow-wrap: anywhere; }
 .feature-win-panel .feature-win-close { width: min(100%, 300px); min-height: 48px; background: #ffdf8a; color: #102030; border-color: #ffdf8a; touch-action: manipulation; }
@@ -1731,36 +1731,36 @@ body:not(.cabinet-game-surface) .bet-presets{container-type:inline-size}
 body:not(.cabinet-game-surface) :is(.hud,.hud > .left,.hud > .right,.slot-wager-row,.credit-row){min-width:0;max-width:100%}
 body:not(.cabinet-game-surface) button{box-sizing:border-box;min-width:0;white-space:normal;overflow-wrap:normal;line-height:1.2}
 body:not(.cabinet-game-surface) :is(button,input,select){max-width:100%}
-body:not(.cabinet-game-surface) .bet-presets > .bet-preset{overflow:hidden;font-size:clamp(12px,4cqw,14px)!important;letter-spacing:0;white-space:nowrap}
+body:not(.cabinet-game-surface) .bet-presets > .bet-preset{overflow:hidden;font-size:clamp(9pt,4cqw,10.5pt)!important;letter-spacing:0;white-space:nowrap}
 body:not(.cabinet-game-surface) .overlay-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
 body:not(.cabinet-game-surface) .overlay-head :is(h2,h3){min-width:0;white-space:normal;overflow-wrap:break-word}
 body:not(.cabinet-game-surface) .overlay-head .overlay-close{flex:0 0 auto;width:auto;min-width:64px;min-height:44px;padding:8px 12px}
-.settings-panel .settings-toolbar :is(button,select){min-width:0;min-height:44px;padding:8px;font-size:14px;white-space:normal}
+.settings-panel .settings-toolbar :is(button,select){min-width:0;min-height:44px;padding:8px;font-size:10.5pt;white-space:normal}
 .settings-panel :is(.settings-stage,.settings-pin-row,.settings-toolbar){min-width:0}
 .settings-stage :is(input,select){min-width:0;max-width:100%;box-sizing:border-box}
 .settings-stage :is(.slot-wheel-setting,.jackpot-config-setting){overflow-wrap:break-word}
 @media(max-width:700px){
  body:not(.cabinet-game-surface) .game > .card{padding:6px!important;gap:4px!important}
- body:not(.cabinet-game-surface) .title{font-size:clamp(20px,5.5vw,30px)!important;letter-spacing:0;line-height:1.15;min-height:32px!important;flex-wrap:nowrap}
+ body:not(.cabinet-game-surface) .title{font-size:clamp(15pt,5.5vw,22.5pt)!important;letter-spacing:0;line-height:1.15;min-height:32px!important;flex-wrap:nowrap}
  body:not(.cabinet-game-surface) .title-mark{width:36px;height:36px;object-fit:contain}
  body:not(.cabinet-game-surface) .reels{--reel-row-h:clamp(30px,8vw,38px)!important;--reel-row-gap:3px!important;min-height:0!important;gap:3px!important;padding:3px!important}
  body:not(.cabinet-game-surface) .reels-wrap{padding:4px!important;gap:4px!important}
  body:not(.cabinet-game-surface) .jackpot-pills > .jackpot-pill{min-height:30px!important;padding-block:2px!important}
- body:not(.cabinet-game-surface) .jackpot-pills > .jackpot-pill > span{font-size:10px!important}
- body:not(.cabinet-game-surface) .jackpot-pills > .jackpot-pill > :is(b,strong){font-size:12px!important}
+ body:not(.cabinet-game-surface) .jackpot-pills > .jackpot-pill > span{font-size:7.5pt!important}
+ body:not(.cabinet-game-surface) .jackpot-pills > .jackpot-pill > :is(b,strong){font-size:9pt!important}
  body:not(.cabinet-game-surface) .pot-feature > .pots > .pot{min-height:52px!important;padding:3px!important;gap:1px!important}
  body:not(.cabinet-game-surface) .pot-feature > .pots > .pot .pot-meter{width:24px!important;height:24px!important}
- body:not(.cabinet-game-surface) .pot-feature > .pots > .pot > b{font-size:12px!important}
- body:not(.cabinet-game-surface) .pot-feature > .pots > .pot > small{font-size:10px!important}
+ body:not(.cabinet-game-surface) .pot-feature > .pots > .pot > b{font-size:9pt!important}
+ body:not(.cabinet-game-surface) .pot-feature > .pots > .pot > small{font-size:7.5pt!important}
  body:not(.cabinet-game-surface) .hud{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
  body:not(.cabinet-game-surface) .hud > .left{display:contents!important}
  body:not(.cabinet-game-surface) .hud > .right{grid-column:1/-1;grid-row:1;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%;gap:4px!important}
- body:not(.cabinet-game-surface) .hud > .right > button{width:100%!important;max-width:none!important;min-height:44px!important;padding:6px!important;font-size:12px!important;letter-spacing:0!important}
+ body:not(.cabinet-game-surface) .hud > .right > button{width:100%!important;max-width:none!important;min-height:44px!important;padding:6px!important;font-size:9pt!important;letter-spacing:0!important}
  body:not(.cabinet-game-surface) .slot-wager-row{grid-column:1/-1;grid-template-columns:minmax(0,1fr) 64px!important;width:100%!important}
- body:not(.cabinet-game-surface) .hud .stat{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px;padding:4px!important;font-size:11px;line-height:1.2}
+ body:not(.cabinet-game-surface) .hud .stat{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px;padding:4px!important;font-size:8.25pt;line-height:1.2}
  body:not(.cabinet-game-surface) .hud .stat :is(b,strong){white-space:nowrap}
  body:not(.cabinet-game-surface) .hud > .credit-controls{grid-column:1/-1;display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;padding:0!important}
- body:not(.cabinet-game-surface) .hud .credit-controls > .overlay-note{grid-column:1/-1;font-size:11px!important;margin:0!important}
+ body:not(.cabinet-game-surface) .hud .credit-controls > .overlay-note{grid-column:1/-1;font-size:8.25pt!important;margin:0!important}
  body:not(.cabinet-game-surface) .hud .credit-row{display:grid!important;grid-template-columns:minmax(0,1fr) 44px 44px!important;gap:4px!important}
  body:not(.cabinet-game-surface) .hud .credit-row > *{width:100%!important;min-width:0!important;min-height:44px!important;padding:4px!important}
  body:not(.cabinet-game-surface) .hud > .select{grid-column:1/-1}
@@ -1779,7 +1779,7 @@ body:not(.cabinet-game-surface) .overlay-head .overlay-close{flex:0 0 auto;width
  body:not(.cabinet-game-surface) .hud > .left > .stat{grid-column:auto!important}
  body:not(.cabinet-game-surface) .hud > .left > .credit-controls{grid-column:1/-1;display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;padding:0!important}
  body:not(.cabinet-game-surface) .hud > .left > .select{grid-column:1/-1}
- body:not(.cabinet-game-surface) .hud .credit-controls > label{font-size:11px;white-space:normal}
+ body:not(.cabinet-game-surface) .hud .credit-controls > label{font-size:8.25pt;white-space:normal}
  body:not(.cabinet-game-surface) .hud .credit-controls > .overlay-note{display:none}
  .settings-stage .wheel-prize-card{grid-template-columns:minmax(0,1fr)}
  .settings-stage .wheel-prize-card > *{grid-column:1!important}
@@ -1811,7 +1811,7 @@ body:not(.cabinet-game-surface) .overlay-head .overlay-close{flex:0 0 auto;width
  body:not(.cabinet-game-surface) .hud > .left > .credit-controls{grid-column:1/-1;grid-template-columns:minmax(0,1fr)}
  body:not(.cabinet-game-surface) .slot-wager-row{grid-template-columns:minmax(0,1fr) 70px}
  body:not(.cabinet-game-surface) .hud > .right{grid-template-columns:repeat(3,minmax(0,1fr))!important}
- body:not(.cabinet-game-surface) .hud > .right > button{width:100%;max-width:none;min-height:44px;padding:6px;font-size:12px;letter-spacing:0}
+ body:not(.cabinet-game-surface) .hud > .right > button{width:100%;max-width:none;min-height:44px;padding:6px;font-size:9pt;letter-spacing:0}
 }
 @media(max-width:700px) and (max-height:740px){
  body:not(.cabinet-game-surface) .game > .card{gap:1px!important}
@@ -1821,36 +1821,36 @@ body:not(.cabinet-game-surface) .overlay-head .overlay-close{flex:0 0 auto;width
 }
 @media(max-width:700px){
  body:not(.cabinet-game-surface) .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-coin){padding:1px!important;gap:0!important}
- body:not(.cabinet-game-surface) .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-coin) > strong{font-size:12px!important;line-height:1!important}
- body:not(.cabinet-game-surface) .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-coin) > span{font-size:9px!important;line-height:1!important}
+ body:not(.cabinet-game-surface) .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-coin) > strong{font-size:9pt!important;line-height:1!important}
+ body:not(.cabinet-game-surface) .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-coin) > span{font-size:6.75pt!important;line-height:1!important}
 }
 @media(max-width:389px){
  body:not(.cabinet-game-surface) .bet-presets{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(orientation:landscape) and (max-height:600px) and (min-width:701px){
  body:not(.cabinet-game-surface) .hud .credit-controls{grid-column:1/-1;grid-template-columns:minmax(0,1fr)!important}
- body:not(.cabinet-game-surface) .hud .credit-controls > .overlay-note{white-space:normal;overflow-wrap:break-word;margin:0;font-size:12px}
+ body:not(.cabinet-game-surface) .hud .credit-controls > .overlay-note{white-space:normal;overflow-wrap:break-word;margin:0;font-size:9pt}
  body:not(.cabinet-game-surface) .hud .credit-row{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:4px}
  body:not(.cabinet-game-surface) .hud .credit-row > *{width:100%;min-width:0;min-height:44px;padding:4px}
- body:not(.cabinet-game-surface) .reels .cell{font-size:24px;line-height:1}
+ body:not(.cabinet-game-surface) .reels .cell{font-size:18pt;line-height:1}
 }
 /* Use the overlay's available width when desktop scrollbars reserve gutters. */
 .settings-overlay > .settings-panel{width:100%!important;max-width:100%!important;min-width:0}
 @media(max-width:700px){
  body:not(.cabinet-game-surface) .slot-wager-row > .slot-denomination-control{padding:0!important;gap:0}
- body:not(.cabinet-game-surface) .slot-denomination-control > label{margin:0!important;font-size:10px;line-height:1}
+ body:not(.cabinet-game-surface) .slot-denomination-control > label{margin:0!important;font-size:7.5pt;line-height:1}
  body:not(.cabinet-game-surface) .bet-presets > .bet-preset{height:44px;min-height:44px!important;align-self:end}
 }
 /* A short landscape phone uses both halves of the viewport for the machine. */
 @media(orientation:landscape) and (max-height:600px) and (min-width:701px){
  body:not(.cabinet-game-surface) .game > .card{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important;grid-template-rows:repeat(6,max-content)!important;gap:3px 8px!important;padding:6px!important;align-content:start}
- body:not(.cabinet-game-surface) .title{grid-column:1;grid-row:1;font-size:24px!important;min-height:32px;line-height:1.1}
+ body:not(.cabinet-game-surface) .title{grid-column:1;grid-row:1;font-size:18pt!important;min-height:32px;line-height:1.1}
  body:not(.cabinet-game-surface) .title-mark{width:30px;height:30px}
  body:not(.cabinet-game-surface) .jackpot-board{grid-column:1;grid-row:2;margin:0!important;padding:3px!important}
  body:not(.cabinet-game-surface) .jackpot-pill{min-height:28px!important;padding-block:2px!important}
  body:not(.cabinet-game-surface) .pot-feature{grid-column:1;grid-row:3;padding:2px!important;margin:0!important}
  body:not(.cabinet-game-surface) .pot-feature > .pots > .pot{min-height:44px!important;padding:2px!important}
- body:not(.cabinet-game-surface) .pot-feature > .pots > .pot > b{font-size:12px!important}
+ body:not(.cabinet-game-surface) .pot-feature > .pots > .pot > b{font-size:9pt!important}
  body:not(.cabinet-game-surface) .pot-feature > .pots > .pot .pot-meter{width:24px!important;height:24px!important}
  body:not(.cabinet-game-surface) .reels-wrap{display:contents!important}
  body:not(.cabinet-game-surface) .reels-wrap > .reels{grid-column:1;grid-row:4;--reel-row-h:26px!important;--reel-row-gap:3px!important;padding:3px!important;gap:3px!important}
@@ -1859,12 +1859,12 @@ body:not(.cabinet-game-surface) .overlay-head .overlay-close{flex:0 0 auto;width
  body:not(.cabinet-game-surface) .reels-wrap > .hud{grid-column:2;grid-row:1/7;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;align-self:start}
  body:not(.cabinet-game-surface) .hud > .left{display:contents!important}
  body:not(.cabinet-game-surface) .hud > .right{grid-column:1/-1;grid-row:1;gap:4px!important}
- body:not(.cabinet-game-surface) .hud > .left > .stat{grid-column:auto!important;display:flex;flex-wrap:wrap;gap:2px;padding:4px!important;font-size:11px;line-height:1.2}
+ body:not(.cabinet-game-surface) .hud > .left > .stat{grid-column:auto!important;display:flex;flex-wrap:wrap;gap:2px;padding:4px!important;font-size:8.25pt;line-height:1.2}
  body:not(.cabinet-game-surface) .hud > .left > :is(.credit-controls,.select){grid-column:1/-1}
  body:not(.cabinet-game-surface) .hud .credit-controls{grid-template-columns:auto minmax(0,1fr)!important;padding:0!important}
- body:not(.cabinet-game-surface) .hud .credit-controls > label{font-size:11px;white-space:normal}
+ body:not(.cabinet-game-surface) .hud .credit-controls > label{font-size:8.25pt;white-space:normal}
  body:not(.cabinet-game-surface) .hud .credit-controls > .overlay-note{display:none}
- body:not(.cabinet-game-surface) .hud > .right > button{width:100%!important;max-width:none!important;min-height:44px!important;padding:6px!important;letter-spacing:0!important;font-size:12px!important}
+ body:not(.cabinet-game-surface) .hud > .right > button{width:100%!important;max-width:none!important;min-height:44px!important;padding:6px!important;letter-spacing:0!important;font-size:9pt!important}
  body:not(.cabinet-game-surface) .slot-wager-row > .slot-denomination-control{padding:0!important}
  body:not(.cabinet-game-surface) .footer{grid-column:1/-1}
 }
@@ -1872,18 +1872,18 @@ body:not(.cabinet-game-surface) .overlay-head .overlay-close{flex:0 0 auto;width
  body:not(.cabinet-game-surface) .pot-feature > .pots > .pot{display:grid!important;grid-template-columns:24px minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:0!important;align-content:center}
  body:not(.cabinet-game-surface) .pot-feature > .pots > .pot .pot-meter{grid-column:1!important;grid-row:1/3!important}
  body:not(.cabinet-game-surface) .pot-feature > .pots > .pot > b{grid-column:2!important;grid-row:1!important;white-space:normal!important}
- body:not(.cabinet-game-surface) .pot-feature > .pots > .pot > small{grid-column:2!important;grid-row:2!important;font-size:11px!important}
- body:not(.cabinet-game-surface) .reels .cell{padding:0!important;font-size:20px;line-height:1}
+ body:not(.cabinet-game-surface) .pot-feature > .pots > .pot > small{grid-column:2!important;grid-row:2!important;font-size:8.25pt!important}
+ body:not(.cabinet-game-surface) .reels .cell{padding:0!important;font-size:15pt;line-height:1}
  body:not(.cabinet-game-surface) .reels-wrap > :is(.reel-result,.slot-feature-indicator){box-sizing:border-box}
 }
 @media(orientation:landscape) and (max-height:600px) and (min-width:701px){
  body.slot-game-treasurepots .game > .card{border-block:0!important}
  body.slot-game-treasurepots .jackpot-pill{padding-inline:32px 3px!important}
  body:not(.cabinet-game-surface) .reels .icon-container{height:100%!important;min-height:0;max-height:100%;padding:0}
- body:not(.cabinet-game-surface) .reels .symbol-art::before{font-size:20px!important;line-height:1}
+ body:not(.cabinet-game-surface) .reels .symbol-art::before{font-size:15pt!important;line-height:1}
  body:not(.cabinet-game-surface) .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-coin){padding:1px!important;gap:0!important}
- body:not(.cabinet-game-surface) .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-coin) > strong{font-size:12px!important;line-height:1!important}
- body:not(.cabinet-game-surface) .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-coin) > span{font-size:9px!important;line-height:1!important}
+ body:not(.cabinet-game-surface) .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-coin) > strong{font-size:9pt!important;line-height:1!important}
+ body:not(.cabinet-game-surface) .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-coin) > span{font-size:6.75pt!important;line-height:1!important}
 }
 @media(orientation:landscape) and (max-height:600px) and (min-width:701px){
  body:not(.cabinet-game-surface) .reels .cell{border-width:1px!important}
@@ -1895,16 +1895,16 @@ body.slot-phone-play{height:100%;min-height:0!important;overflow:hidden!importan
 html:has(body.slot-phone-play){height:100%;overflow:hidden}
 body.slot-phone-play .game{height:100dvh!important;min-height:0!important;padding:4px!important;max-width:100%!important;display:flex!important;flex-direction:column}
 body.slot-phone-play .game > .card{height:100%!important;min-height:0!important;display:flex!important;flex-direction:column!important;gap:6px!important;padding:8px!important;overflow:hidden}
-body.slot-phone-play .title{flex:none;min-height:28px!important;margin:0!important;font-size:24px!important}
+body.slot-phone-play .title{flex:none;min-height:28px!important;margin:0!important;font-size:18pt!important}
 body.slot-phone-play .title #payInfo{display:none}
 body.slot-phone-play :is(.jackpot-board,.pot-feature){flex:none;margin:0!important}
 body.slot-phone-play .reels-wrap{flex:1 1 auto;min-height:0!important;display:flex!important;flex-direction:column!important;gap:4px!important;padding:4px!important;margin:0!important}
 body.slot-phone-play .reels-wrap > .reels{flex:1 1 auto;width:100%;height:auto!important;min-height:0!important;grid-template-rows:repeat(5,minmax(0,1fr))!important;grid-auto-rows:0;gap:4px!important;padding:4px!important;align-content:stretch}
-body.slot-phone-play .reels .cell{min-height:0!important;height:100%!important;font-size:clamp(28px,9vw,48px)!important}
-body.slot-phone-play .reels .symbol-art::before{font-size:clamp(28px,9vw,48px)!important}
+body.slot-phone-play .reels .cell{min-height:0!important;height:100%!important;font-size:clamp(21pt,9vw,36pt)!important}
+body.slot-phone-play .reels .symbol-art::before{font-size:clamp(21pt,9vw,36pt)!important}
 body.slot-phone-play .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-coin){padding:2px!important;gap:2px!important;max-height:100%}
-body.slot-phone-play .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-coin)>strong{font-size:clamp(13px,3.8vw,18px)!important;line-height:1.05!important}
-body.slot-phone-play .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-coin)>span{font-size:clamp(11px,3.3vw,16px)!important;line-height:1.05!important}
+body.slot-phone-play .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-coin)>strong{font-size:clamp(9.75pt,3.8vw,13.5pt)!important;line-height:1.05!important}
+body.slot-phone-play .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-coin)>span{font-size:clamp(8.25pt,3.3vw,12pt)!important;line-height:1.05!important}
 body.slot-phone-play .reels-wrap > .reel-result {
   flex: none;
   display: block;
@@ -1915,20 +1915,20 @@ body.slot-phone-play .reels-wrap > .reel-result {
   overflow: visible;
   overflow-wrap: anywhere;
   white-space: normal;
-  font-size: 14px !important;
+  font-size: 10.5pt !important;
   line-height: 1.4;
   text-align: center;
 }
-body.slot-phone-play .reels-wrap > .slot-feature-indicator{flex:none;height:auto!important;min-height:0!important;max-height:32px!important;overflow:auto;font-size:13px!important}
+body.slot-phone-play .reels-wrap > .slot-feature-indicator{flex:none;height:auto!important;min-height:0!important;max-height:32px!important;overflow:auto;font-size:9.75pt!important}
 body.slot-phone-play .reels-wrap > :is(.reel-result,.slot-feature-indicator):empty{display:none!important}
 .slot-phone-dock{flex:none;display:grid;gap:7px;padding:8px 4px 4px;border-top:1px solid #ffffff35;color:var(--text,#fff);background:var(--card,#121828)}
 .slot-phone-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.slot-phone-summary > span{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0;font-size:13px}
-.slot-phone-summary strong{font-size:18px;white-space:nowrap}
+.slot-phone-summary > span{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0;font-size:9.75pt}
+.slot-phone-summary strong{font-size:13.5pt;white-space:nowrap}
 .slot-phone-actions{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,2fr);gap:10px}
-body.slot-phone-play .slot-phone-actions > button{width:100%!important;max-width:none!important;min-height:56px!important;padding:10px!important;margin:0!important;font-size:18px!important;letter-spacing:0!important;border-radius:14px!important}
+body.slot-phone-play .slot-phone-actions > button{width:100%!important;max-width:none!important;min-height:56px!important;padding:10px!important;margin:0!important;font-size:13.5pt!important;letter-spacing:0!important;border-radius:14px!important}
 .slot-phone-status:empty{display:none}
-.slot-phone-status{font-size:13px;text-align:center}
+.slot-phone-status{font-size:9.75pt;text-align:center}
 .slot-phone-sheet {
   box-sizing: border-box;
   position: fixed;
@@ -1947,20 +1947,20 @@ body.slot-phone-play .slot-phone-actions > button{width:100%!important;max-width
 }
 .slot-phone-sheet::backdrop{background:#0009}
 .slot-phone-sheet-heading{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 10px;background:var(--card,#121828)}
-.slot-phone-sheet-heading h2{font-size:22px;margin:0}
-.slot-phone-sheet-heading button{min-height:48px;padding:10px 18px;font-size:16px}
+.slot-phone-sheet-heading h2{font-size:16.5pt;margin:0}
+.slot-phone-sheet-heading button{min-height:48px;padding:10px 18px;font-size:12pt}
 body.slot-phone-play .slot-phone-sheet .hud{display:flex!important;flex-direction:column!important;gap:14px!important;margin:0!important;padding:0!important}
 body.slot-phone-play .slot-phone-sheet .hud > :is(.left,.right){display:flex!important;flex-direction:column!important;gap:12px!important;width:100%!important}
-body.slot-phone-play .slot-phone-sheet .hud .stat{font-size:16px!important;padding:8px!important}
-body.slot-phone-play .slot-phone-sheet .hud :is(button,input,select){min-height:48px!important;font-size:16px!important;padding:10px!important}
-body.slot-phone-play .slot-phone-sheet .hud label{font-size:15px!important;line-height:1.4}
+body.slot-phone-play .slot-phone-sheet .hud .stat{font-size:12pt!important;padding:8px!important}
+body.slot-phone-play .slot-phone-sheet .hud :is(button,input,select){min-height:48px!important;font-size:12pt!important;padding:10px!important}
+body.slot-phone-play .slot-phone-sheet .hud label{font-size:11.25pt!important;line-height:1.4}
 body.slot-phone-play .slot-phone-sheet .slot-wager-row{display:flex!important;flex-direction:column!important;gap:12px!important}
 body.slot-phone-play .slot-phone-sheet .bet-presets{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
-body.slot-phone-play .slot-phone-sheet .bet-presets > .bet-preset{font-size:18px!important;min-height:54px!important;height:auto!important}
+body.slot-phone-play .slot-phone-sheet .bet-presets > .bet-preset{font-size:13.5pt!important;min-height:54px!important;height:auto!important}
 body.slot-phone-play .slot-phone-sheet .slot-denomination-control{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:center;gap:12px;width:100%}
 body.slot-phone-play .slot-phone-sheet .credit-controls{display:flex!important;flex-direction:column!important;gap:8px!important}
 body.slot-phone-play .slot-phone-sheet .credit-controls .credit-row{grid-template-columns:minmax(0,1fr) 48px 48px!important}
-body.slot-phone-play .slot-phone-sheet .credit-controls > .overlay-note{display:block!important;font-size:14px!important}
+body.slot-phone-play .slot-phone-sheet .credit-controls > .overlay-note{display:block!important;font-size:10.5pt!important}
 /* Hidden preferences and unavailable actions retain their existing visibility. */
 body.slot-phone-play .slot-phone-sheet [hidden]{display:none!important}
 @media(orientation:landscape) and (max-height:600px){
@@ -1970,21 +1970,21 @@ body.slot-phone-play .slot-phone-sheet [hidden]{display:none!important}
  body.slot-phone-play .pot-feature{grid-column:1;grid-row:3;align-self:start}
  body.slot-phone-play .reels-wrap{grid-column:2;grid-row:1/5;align-self:stretch;height:100%}
  body.slot-phone-play .slot-phone-dock{grid-column:1;grid-row:4}
- body.slot-phone-play .reels .symbol-art::before{font-size:32px!important}
+ body.slot-phone-play .reels .symbol-art::before{font-size:24pt!important}
 }
 html.casino-standalone-slot body.slot-phone-play .game{height:calc(100dvh - var(--casino-safe-top,0px) - var(--casino-safe-bottom,0px))!important}
-body.slot-phone-play .slot-phone-actions > .slot-phone-open{font-size:16px!important}
+body.slot-phone-play .slot-phone-actions > .slot-phone-open{font-size:12pt!important}
 .slot-phone-summary > span{display:grid;justify-content:start;gap:2px;line-height:1.15}
 .slot-phone-summary > span:last-child{justify-content:end;text-align:right}
 body.slot-phone-play .jackpot-pills > .jackpot-pill{display:flex!important;flex-direction:column!important;justify-content:center;align-items:center;gap:1px;min-height:34px!important;padding:3px!important}
-body.slot-phone-play .jackpot-pills > .jackpot-pill > span{font-size:10px!important}
-body.slot-phone-play .jackpot-pills > .jackpot-pill > :is(b,strong){font-size:12px!important;white-space:nowrap}
+body.slot-phone-play .jackpot-pills > .jackpot-pill > span{font-size:7.5pt!important}
+body.slot-phone-play .jackpot-pills > .jackpot-pill > :is(b,strong){font-size:9pt!important;white-space:nowrap}
 /* Use the chip space for its readable value and caption on phones. */
 body.slot-phone-play .reels :is(.link-chain-icon,.link-meter-icon,.hold-gem > .gem-stone){display:none!important}
 body.slot-phone-play .reels .hold-gem{padding:2px!important;gap:2px!important;max-height:100%}
-body.slot-phone-play .reels .hold-gem > strong{font-size:clamp(13px,3.8vw,18px)!important;line-height:1.05!important}
-body.slot-phone-play .reels .hold-gem > .chip-caption{font-size:clamp(10px,2.8vw,13px)!important;line-height:1.05!important}
-body.slot-phone-play .reels :is(.chip-caption,.bonus-chip > span){white-space:normal!important;overflow-wrap:normal;max-width:100%;font-size:clamp(10px,2.8vw,13px)!important;line-height:1.05!important}
+body.slot-phone-play .reels .hold-gem > strong{font-size:clamp(9.75pt,3.8vw,13.5pt)!important;line-height:1.05!important}
+body.slot-phone-play .reels .hold-gem > .chip-caption{font-size:clamp(7.5pt,2.8vw,9.75pt)!important;line-height:1.05!important}
+body.slot-phone-play .reels :is(.chip-caption,.bonus-chip > span){white-space:normal!important;overflow-wrap:normal;max-width:100%;font-size:clamp(7.5pt,2.8vw,9.75pt)!important;line-height:1.05!important}
 body.slot-phone-play .reels .cell{padding:2px!important}
 body.slot-phone-play .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-gem,.hold-coin){box-sizing:border-box;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;margin:0!important;padding:2px!important;transform:none!important}
 body.slot-phone-play .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-gem,.hold-coin)::before{display:none!important}
@@ -1992,13 +1992,13 @@ body.slot-phone-play .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-gem,.
 body.slot-phone-play .jackpot-pills{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}
 body.slot-phone-play .jackpot-pills > .jackpot-pill::before{display:none!important}
 body.slot-phone-play .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-gem,.hold-coin)>:is(strong,span){font-family:system-ui,sans-serif!important;font-weight:800!important;line-height:1.05!important}
-body.slot-phone-play .reels :is(.link-chip,.hold-gem) > .chip-caption{display:block!important;font-size:10px!important}
+body.slot-phone-play .reels :is(.link-chip,.hold-gem) > .chip-caption{display:block!important;font-size:7.5pt!important}
 body.slot-phone-play .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-gem,.hold-coin){border-width:1px!important;padding:1px!important;gap:1px!important}
-body.slot-phone-play .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-gem,.hold-coin)>strong{font-size:clamp(12px,3.2vw,16px)!important}
+body.slot-phone-play .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-gem,.hold-coin)>strong{font-size:clamp(9pt,3.2vw,12pt)!important}
 body.slot-phone-play .reels .cell{padding:0!important}
 body.slot-phone-play .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-gem,.hold-coin){border-width:0!important}
 body.slot-phone-play .reels :is(.link-chip,.hold-gem) > .chip-caption{position:static!important;clip-path:none!important;height:auto!important;flex:none}
-body.slot-phone-play .reels .money-chip:not(:has(*)){font:800 clamp(16px,4vw,22px)/1.1 system-ui,sans-serif!important;text-align:center;white-space:normal!important}
+body.slot-phone-play .reels .money-chip:not(:has(*)){font:800 clamp(12pt,4vw,22px)/1.1 system-ui,sans-serif!important;text-align:center;white-space:normal!important}
 
 /* One phone Controls layout across all four themes. Only the content scrolls. */
 .slot-phone-sheet[open]{display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;isolation:isolate}
@@ -2007,22 +2007,22 @@ body.slot-phone-play .reels .money-chip:not(:has(*)){font:800 clamp(16px,4vw,22p
 body.slot-phone-play .slot-phone-sheet .hud > .right{order:0;align-items:stretch!important}
 body.slot-phone-play .slot-phone-sheet .hud > .left{order:1;align-items:stretch!important}
 body.slot-phone-play .slot-phone-sheet .hud .stat{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:100%!important;max-width:100%!important;margin:0!important;padding:12px!important;border-radius:12px;white-space:normal;box-sizing:border-box}
-body.slot-phone-play .slot-phone-sheet .hud > .right > button{width:100%!important;max-width:none!important;min-height:48px!important;height:auto!important;font-size:16px!important;line-height:1.2!important;padding:12px!important;margin:0!important;letter-spacing:0!important}
-body.slot-phone-play .slot-phone-sheet .hud #buyBonus{font-size:16px!important;order:100;align-self:stretch!important}
-.hud > .right > #buyBonus{order:100;grid-column:auto!important;font-size:14px!important}
+body.slot-phone-play .slot-phone-sheet .hud > .right > button{width:100%!important;max-width:none!important;min-height:48px!important;height:auto!important;font-size:12pt!important;line-height:1.2!important;padding:12px!important;margin:0!important;letter-spacing:0!important}
+body.slot-phone-play .slot-phone-sheet .hud #buyBonus{font-size:12pt!important;order:100;align-self:stretch!important}
+.hud > .right > #buyBonus{order:100;grid-column:auto!important;font-size:10.5pt!important}
 .slot-history-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(680px,calc(100% - 24px));max-width:100%;height:min(85dvh,800px);max-height:calc(100dvh - 24px);padding:16px;border:1px solid #ffffff66;border-radius:18px;background:var(--card,#121828);color:var(--text,#fff);overflow:hidden;color-scheme:dark}
 .slot-history-dialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:12px}
 .slot-history-dialog::backdrop{background:#000a}
 .slot-history-dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.slot-history-dialog h2{font-size:24px;margin:0}
-.slot-history-dialog button{min-height:48px;padding:10px 16px;font-size:16px}
-.slot-history-dialog > p{font-size:14px;line-height:1.5;margin:0}
+.slot-history-dialog h2{font-size:18pt;margin:0}
+.slot-history-dialog button{min-height:48px;padding:10px 16px;font-size:12pt}
+.slot-history-dialog > p{font-size:10.5pt;line-height:1.5;margin:0}
 #slot-history-list{overflow:auto;overscroll-behavior:contain;min-height:0}
 #slot-history-list article{border:1px solid #ffffff35;border-radius:12px;padding:12px;margin-bottom:10px}
-#slot-history-list h3{font-size:18px;margin:0 0 5px}
-#slot-history-list time{font-size:13px;opacity:.8}
-#slot-history-list p{font-size:16px;line-height:1.5;margin:8px 0 0;overflow-wrap:anywhere}
-body:not(.cabinet-game-surface):not(.slot-phone-play) .hud > .right > :is(#spin,#max,#resetSession,#settingsButton,#buyBonus,#withdrawalButton,.slot-history-button){font-size:14px!important}
+#slot-history-list h3{font-size:13.5pt;margin:0 0 5px}
+#slot-history-list time{font-size:9.75pt;opacity:.8}
+#slot-history-list p{font-size:12pt;line-height:1.5;margin:8px 0 0;overflow-wrap:anywhere}
+body:not(.cabinet-game-surface):not(.slot-phone-play) .hud > .right > :is(#spin,#max,#resetSession,#settingsButton,#buyBonus,#withdrawalButton,.slot-history-button){font-size:10.5pt!important}
 
 .slot-auto-count-dialog { width: min(92vw, 480px); max-height: 88dvh; overflow: auto; padding: 24px; border: 2px solid #65d7e9; border-radius: 16px; color: #f5f7ff; background: #101827; font: inherit; }
 .slot-auto-count-dialog::backdrop { background: #000b; }
@@ -2039,11 +2039,11 @@ body.slot-phone-play .reels .cell > .icon-container {
   height: calc(100% - 8px) !important;
   min-height: 0;
   max-height: calc(100% - 8px);
-  font-size: min(48px, 72cqh, 72cqw) !important;
+  font-size: min(36pt, 72cqh, 72cqw) !important;
   line-height: 1;
 }
 body.slot-phone-play .reels .symbol-art::before {
-  font-size: min(48px, 72cqh, 72cqw) !important;
+  font-size: min(36pt, 72cqh, 72cqw) !important;
   line-height: 1;
 }
 body.slot-phone-play .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-gem,.hold-coin,.scatter-chip) {
@@ -2052,15 +2052,15 @@ body.slot-phone-play .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-gem,.
   padding: 1px !important;
 }
 body.slot-phone-play .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-gem,.hold-coin,.scatter-chip) > strong {
-  font-size: max(12px, min(16px, 24cqh, 23cqw)) !important;
+  font-size: max(9pt, min(12pt, 24cqh, 23cqw)) !important;
   line-height: 1.05 !important;
 }
 body.slot-phone-play .reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-gem,.hold-coin,.scatter-chip) > span {
-  font-size: min(14px, 22cqh, 21cqw) !important;
+  font-size: min(10.5pt, 22cqh, 21cqw) !important;
   line-height: 1.05 !important;
 }
 body.slot-phone-play .reels .money-chip:not(:has(*)) {
-  font-size: max(12px, min(22px, 40cqh, 25cqw)) !important;
+  font-size: max(9pt, min(16.5pt, 40cqh, 25cqw)) !important;
 }
 /* Extremely short play areas retain usable reels inside their own scroll area. */
 body.slot-phone-play .reels-wrap { overflow: auto; }
@@ -2086,7 +2086,7 @@ body.slot-phone-play .reels-wrap > .reels { min-height: 200px !important; flex-s
     font-variant-numeric: tabular-nums;
 }
 .slot-reveal-result[hidden] { display: none; }
-.slot-reveal-result > span { font-size: 14px; line-height: 1.25; }
+.slot-reveal-result > span { font-size: 10.5pt; line-height: 1.25; }
 .slot-reveal-result h3,
 .slot-reveal-result p {
     margin: 0;
@@ -2094,13 +2094,13 @@ body.slot-phone-play .reels-wrap > .reels { min-height: 200px !important; flex-s
     overflow: auto;
 }
 .slot-reveal-result h3 {
-    font-size: clamp(20px, min(6cqi, 18cqh), 44px);
+    font-size: clamp(15pt, min(6cqi, 18cqh), 33pt);
     line-height: 1.1;
     block-size: min(2lh, 26cqh);
     color: #88f1c4;
 }
 .slot-reveal-result p {
-    font-size: clamp(13px, min(2vw, 10cqh), 18px);
+    font-size: clamp(9.75pt, min(2vw, 10cqh), 13.5pt);
     line-height: 1.35;
     block-size: min(3lh, 46cqh);
 }

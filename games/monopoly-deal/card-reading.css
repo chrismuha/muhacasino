@@ -20,7 +20,7 @@
  [data-theme=modern] .has-selection .draw-deck{grid-column:1/-1;grid-row:2;display:flex;align-items:center;justify-self:start;gap:10px;width:auto;max-width:100%}
  [data-theme=modern] .has-selection .draw-deck .deal-card-back{flex:0 0 34px;width:34px}
  [data-theme=modern] .has-selection .draw-deck .deck-label{margin:0}
- [data-theme=modern] .has-selection .draw-deck .card-back-city{font-size:22px}
+ [data-theme=modern] .has-selection .draw-deck .card-back-city{font-size:16.5pt}
 }
 @media(orientation:landscape) and (max-height:600px) and (min-width:480px){
  [data-theme=modern] .deal-table.has-selection{grid-template-rows:148px minmax(320px,auto) auto}
@@ -29,7 +29,7 @@
  [data-theme=modern] .has-selection .deal-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
  [data-theme=modern] .has-selection .card-stage{grid-column:1;grid-row:1}
  [data-theme=modern] .has-selection .deal-actions{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
- [data-theme=modern] .has-selection .round-action,[data-theme=modern] .has-selection #end.round-action{flex-direction:column;justify-content:center;gap:4px;font-size:12px}
+ [data-theme=modern] .has-selection .round-action,[data-theme=modern] .has-selection #end.round-action{flex-direction:column;justify-content:center;gap:4px;font-size:9pt}
  [data-theme=modern] .has-selection .action-disc{width:44px}
  [data-theme=modern] .has-selection .plays-dots{grid-column:1/-1;justify-content:center;padding-left:0}
  [data-theme=modern] .has-selection .draw-deck{grid-column:1;grid-row:3}
@@ -37,7 +37,7 @@
 
 /* Compact phone table: reserve space for cards and controls, not empty felt. */
 .game-ready{margin:16px 0;padding:24px;border:1px solid #83beff55;border-radius:16px;background:#08276f99;color:#fff}
-.game-ready h2{margin:0 0 10px;font-size:24px}.game-ready p{font-size:16px;line-height:1.5}.game-ready button{min-height:44px}
+.game-ready h2{margin:0 0 10px;font-size:18pt}.game-ready p{font-size:12pt;line-height:1.5}.game-ready button{min-height:44px}
 @media(max-width:600px){
  [data-theme=modern] .is-playing main{padding-top:0}
  [data-theme=modern] .is-playing .appearance-settings{margin-bottom:6px}
@@ -54,12 +54,12 @@
 
 /* Category navigation and content pages remain separate and always reachable. */
 .content-page-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;padding:6px 0;flex-shrink:0}
-.content-page-nav button{min-height:44px;padding:6px 10px;font-size:14px;white-space:nowrap}
-.content-page-nav span{text-align:center;font-size:14px;white-space:nowrap}
+.content-page-nav button{min-height:44px;padding:6px 10px;font-size:10.5pt;white-space:nowrap}
+.content-page-nav span{text-align:center;font-size:10.5pt;white-space:nowrap}
 #table-view-content[style*="--content-page-height"]{height:var(--content-page-height);max-height:var(--content-page-height);min-height:0;overflow:auto;overscroll-behavior:contain}
 #table-viewer .table-view-body{min-height:0;overflow:hidden}
 #table-viewer .table-view-footer{display:grid}
-@media(max-width:600px){.content-page-nav button{font-size:12px;padding-inline:6px}.content-page-nav span{font-size:12px}}
+@media(max-width:600px){.content-page-nav button{font-size:9pt;padding-inline:6px}.content-page-nav span{font-size:9pt}}
 
 #table-viewer.has-content-pages .table-view-body{display:flex;flex-direction:column;overflow:hidden}
 #table-viewer.has-content-pages #table-view-content{flex:0 1 var(--content-page-height);height:var(--content-page-height);max-height:var(--content-page-height);overflow:auto}
@@ -71,27 +71,27 @@
  [data-theme=modern] .current-assets{grid-template-columns:minmax(90px,1fr) minmax(0,2fr);height:auto;align-items:stretch;gap:8px}
  [data-theme=modern] .current-assets .current-bank,[data-theme=modern] .current-assets .current-properties{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;justify-items:start;justify-content:stretch;min-height:78px;height:auto;padding:10px 12px;gap:8px;overflow:hidden}
  [data-theme=modern] .current-bank .asset-panel-heading{justify-content:flex-start}
- [data-theme=modern] .current-assets .asset-panel-title{font-size:14px;line-height:1.3}
- [data-theme=modern] .current-bank .bank-balance{font-size:20px;line-height:1.2;justify-content:flex-start}
+ [data-theme=modern] .current-assets .asset-panel-title{font-size:10.5pt;line-height:1.3}
+ [data-theme=modern] .current-bank .bank-balance{font-size:15pt;line-height:1.2;justify-content:flex-start}
  [data-theme=modern] .current-assets .bank-miniatures,[data-theme=modern] .current-bank .asset-count,[data-theme=modern] .current-assets .own-groups,[data-theme=modern] .current-assets .asset-progress{display:none}
- [data-theme=modern] .current-properties .asset-count{font-size:12px;line-height:1.4;margin:0;white-space:nowrap}
+ [data-theme=modern] .current-properties .asset-count{font-size:9pt;line-height:1.4;margin:0;white-space:nowrap}
  [data-theme=modern] .current-stats{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;padding:8px 0}
  [data-theme=modern] .current-stats>.coin,[data-theme=modern] .current-stats>b{display:none}
- [data-theme=modern] .current-stats>span:not(.coin){flex:0 0 auto;font-size:15px}
+ [data-theme=modern] .current-stats>span:not(.coin){flex:0 0 auto;font-size:11.25pt}
  [data-theme=modern] .current-stats .table-tools{display:flex;grid-column:auto;width:auto;max-width:100%;margin-left:auto;gap:6px}
- [data-theme=modern] .table-tools button,[data-theme=modern] .table-tools #move{padding:6px 10px;gap:4px;border-radius:10px;font-size:12px}
+ [data-theme=modern] .table-tools button,[data-theme=modern] .table-tools #move{padding:6px 10px;gap:4px;border-radius:10px;font-size:9pt}
  [data-theme=modern] .table-tools .table-tool-icon{display:none}
  [data-theme=modern] .hand-hidden .deal-stage{display:block;min-height:0;padding:12px 0}
  [data-theme=modern] .hand-hidden .card-stage{height:auto;container-type:normal}
  [data-theme=modern] .hand-hidden .deal-actions{display:none}
  [data-theme=modern] .hand-hidden .table-privacy{padding:8px 12px;display:grid;gap:10px;justify-items:center;max-width:100%}
- [data-theme=modern] .hand-hidden .table-privacy h2{margin:0;font-size:20px;line-height:1.3}
- [data-theme=modern] .hand-hidden .table-privacy p{margin:0;font-size:14px;line-height:1.4}
- [data-theme=modern] .hand-hidden .table-privacy button{min-height:44px;padding:8px 16px;font-size:15px}
+ [data-theme=modern] .hand-hidden .table-privacy h2{margin:0;font-size:15pt;line-height:1.3}
+ [data-theme=modern] .hand-hidden .table-privacy p{margin:0;font-size:10.5pt;line-height:1.4}
+ [data-theme=modern] .hand-hidden .table-privacy button{min-height:44px;padding:8px 16px;font-size:11.25pt}
  [data-theme=modern] .hand-hidden .deal-hand{display:none}
  [data-theme=modern] .current-seat-heading{padding:4px 0 8px}
- [data-theme=modern] .current-seat-heading h2{font-size:18px}
- [data-theme=modern] .current-seat-heading>span{font-size:12px}
+ [data-theme=modern] .current-seat-heading h2{font-size:13.5pt}
+ [data-theme=modern] .current-seat-heading>span{font-size:9pt}
 }
 
 /* Anchor information left and action groups right across the Modern table. */
@@ -111,7 +111,7 @@
  [data-theme=modern] .hand-hidden .table-privacy{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;row-gap:6px;align-items:center;justify-items:start;padding:10px 0;text-align:left}
  [data-theme=modern] .hand-hidden .table-privacy h2{grid-column:1;grid-row:1;width:100%;text-align:left}
  [data-theme=modern] .hand-hidden .table-privacy p{grid-column:1;grid-row:2;text-align:left}
- [data-theme=modern] .hand-hidden .table-privacy button{grid-column:2;grid-row:1/3;justify-self:end;max-width:100%;font-size:14px;padding:8px 10px}
+ [data-theme=modern] .hand-hidden .table-privacy button{grid-column:2;grid-row:1/3;justify-self:end;max-width:100%;font-size:10.5pt;padding:8px 10px}
  [data-theme=modern] .deal-table:not(.has-selection).hand-visible .deal-stage{grid-template-columns:auto minmax(0,1fr) auto}
  [data-theme=modern] .deal-table:not(.has-selection) .draw-deck{justify-self:start;text-align:left}
  [data-theme=modern] .current-stats .table-tools{justify-content:flex-end}
@@ -123,43 +123,43 @@
 
 /* Reserve a real column for each setup label instead of a 100%-wide select. */
 #setup-wizard label[for=opponent-mode],#setup-wizard label[for=count]{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;min-width:0;max-width:100%;overflow:visible}
-#setup-wizard #opponent-mode,#setup-wizard #count{width:100%;min-width:0;max-width:100%;font-size:16px}
+#setup-wizard #opponent-mode,#setup-wizard #count{width:100%;min-width:0;max-width:100%;font-size:12pt}
 @media(max-width:600px){
  [data-theme=modern] body{background-attachment:scroll;min-height:100dvh}
  #setup-wizard{max-height:calc(100dvh - 16px);margin:auto;padding:12px}
  #setup-wizard .setup{margin:12px 0;padding:12px}
- #setup-wizard .setup p{font-size:16px;line-height:1.45;margin-block:12px}
- #setup-wizard h3{font-size:20px}
+ #setup-wizard .setup p{font-size:12pt;line-height:1.45;margin-block:12px}
+ #setup-wizard h3{font-size:15pt}
  #setup-wizard .wizard-actions{margin-top:14px;padding-top:12px}
- #setup-wizard #start{min-height:44px;font-size:16px}
- #setup-wizard .wizard-heading h2{font-size:24px}
+ #setup-wizard #start{min-height:44px;font-size:12pt}
+ #setup-wizard .wizard-heading h2{font-size:18pt}
 }
 
 /* Categories select sections; the sole Previous/Next pair pages their content. */
 #table-viewer .table-view-footer,[data-theme=modern] #table-viewer .table-view-footer{display:none}
 [data-theme=modern] #table-viewer[open]{grid-template-rows:auto auto auto minmax(0,1fr)}
 [data-theme=modern] #table-viewer .modern-section-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;overflow:visible;padding:0}
-[data-theme=modern] #table-viewer .modern-section-nav button{min-width:0;min-height:44px;padding:8px 6px;font-size:15px;font-weight:700;line-height:1.3;white-space:nowrap;border-radius:8px;text-align:center}
+[data-theme=modern] #table-viewer .modern-section-nav button{min-width:0;min-height:44px;padding:8px 6px;font-size:11.25pt;font-weight:700;line-height:1.3;white-space:nowrap;border-radius:8px;text-align:center}
 [data-theme=modern] #table-viewer .table-view-body{border:0;border-radius:0;box-shadow:none;background:transparent}
-[data-theme=modern] .modern-activity-list li{border:1px solid #85c2ff44;border-left-width:1px;background:transparent;box-shadow:none;border-radius:8px;padding:12px;font-size:16px;line-height:1.5}
+[data-theme=modern] .modern-activity-list li{border:1px solid #85c2ff44;border-left-width:1px;background:transparent;box-shadow:none;border-radius:8px;padding:12px;font-size:12pt;line-height:1.5}
 @media(max-width:600px){
  [data-theme=modern] #table-viewer .modern-section-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
- [data-theme=modern] #table-viewer .modern-section-nav button{font-size:15px;padding:8px 4px}
+ [data-theme=modern] #table-viewer .modern-section-nav button{font-size:11.25pt;padding:8px 4px}
 }
 
 .casino-hosted .game-topbar,.casino-hosted .appearance-settings,.casino-hosted .masthead{display:none!important}
 #appearance-dialog{max-height:calc(100dvh - 16px);overflow:auto}
 #appearance-dialog .table-settings{margin-top:12px}
-#appearance-dialog .wizard-heading h2{font-size:22px}
+#appearance-dialog .wizard-heading h2{font-size:16.5pt}
 
 .upcoming-game-settings{margin-top:20px;padding-top:16px;border-top:1px solid #91b9de55;text-align:left}
-.upcoming-game-settings h3{font-size:20px;margin:0 0 8px}
-.upcoming-game-settings p{font-size:15px;line-height:1.5;margin:0 0 16px;color:inherit}
-.upcoming-game-settings label{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}
-.upcoming-game-settings label span{font-size:12px;color:#c3d5eb;white-space:nowrap}
-.upcoming-game-settings input{width:100%;min-width:0;max-width:100%;font-size:16px;min-height:44px}
+.upcoming-game-settings h3{font-size:15pt;margin:0 0 8px}
+.upcoming-game-settings p{font-size:11.25pt;line-height:1.5;margin:0 0 16px;color:inherit}
+.upcoming-game-settings label{display:flex;justify-content:space-between;gap:12px;font-size:11.25pt;margin-bottom:6px}
+.upcoming-game-settings label span{font-size:9pt;color:#c3d5eb;white-space:nowrap}
+.upcoming-game-settings input{width:100%;min-width:0;max-width:100%;font-size:12pt;min-height:44px}
 .upcoming-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.upcoming-actions button{min-width:0;min-height:44px;padding:8px;font-size:15px;white-space:nowrap;opacity:.55;cursor:default}
+.upcoming-actions button{min-width:0;min-height:44px;padding:8px;font-size:11.25pt;white-space:nowrap;opacity:.55;cursor:default}
 
 /* Reading faces grow with their copy; long property names use complete lines. */
 [data-theme=modern] .has-selection .selected-table-card{max-height:none}
@@ -169,7 +169,7 @@
  [data-theme=modern] .has-selection .card-stage{grid-column:1;grid-row:1}
  [data-theme=modern] .has-selection .selected-table-card{max-width:440px}
  [data-theme=modern] .has-selection .deal-actions{grid-column:1;grid-row:2;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:8px}
- [data-theme=modern] .has-selection .round-action,[data-theme=modern] .has-selection #end.round-action{flex-direction:column;gap:4px;font-size:14px}
+ [data-theme=modern] .has-selection .round-action,[data-theme=modern] .has-selection #end.round-action{flex-direction:column;gap:4px;font-size:10.5pt}
  [data-theme=modern] .has-selection .action-disc{width:44px}
  [data-theme=modern] .has-selection .plays-dots{width:100%;justify-content:center;padding:0}
  [data-theme=modern] .has-selection .draw-deck{grid-column:1;grid-row:3}
@@ -181,8 +181,8 @@
 [data-theme=modern] .opponent-properties{flex:none;min-height:120px;gap:6px}
 [data-theme=modern] .opponent-groups{flex:none;min-height:92px;overflow-x:auto;overflow-y:hidden;padding:6px;align-items:flex-start}
 [data-theme=modern] .opponent .public-mini{width:44px}
-[data-theme=modern] .opponent .group-caption{font-size:12px;line-height:1.5}
-[data-theme=modern] .opponent .inspect-label{font-size:13px;line-height:1.4}
+[data-theme=modern] .opponent .group-caption{font-size:9pt;line-height:1.5}
+[data-theme=modern] .opponent .inspect-label{font-size:9.75pt;line-height:1.4}
 [data-theme=modern] .opponent-bank-preview{display:flex;flex-direction:column;gap:6px;width:100%;min-width:0;margin:0;padding:6px 10px;background:transparent;border:0;border-radius:0;box-shadow:none;text-align:left;white-space:normal}
 [data-theme=modern] .opponent-bank-cards{display:flex;align-items:center;width:100%;min-width:0;min-height:64px;overflow-x:auto;overflow-y:hidden;padding:2px 20px 2px 2px}
 [data-theme=modern] .opponent-bank-cards .asset-empty{margin:0}
@@ -200,24 +200,24 @@
 #setup-wizard{position:fixed;inset:var(--setup-top,8px) 0 auto;margin:0 auto;max-height:var(--setup-height,calc(100dvh - 16px));overflow-y:auto;scroll-padding:12px;box-sizing:border-box}
 @media(max-width:600px){
  #setup-wizard .wizard-heading{padding-bottom:8px;gap:8px}
- #setup-wizard .wizard-heading h2{font-size:22px}
+ #setup-wizard .wizard-heading h2{font-size:16.5pt}
  #setup-wizard .wizard-heading button{min-height:40px;padding:6px 10px}
- #setup-wizard #wizard-progress{font-size:15px;line-height:1.3;margin:10px 0}
+ #setup-wizard #wizard-progress{font-size:11.25pt;line-height:1.3;margin:10px 0}
  #setup-wizard .setup{margin:0;padding:0}
- #setup-wizard h3{font-size:18px;margin:0 0 6px}
- #setup-wizard .setup p{font-size:14px;line-height:1.35;margin:6px 0 10px}
+ #setup-wizard h3{font-size:13.5pt;margin:0 0 6px}
+ #setup-wizard .setup p{font-size:10.5pt;line-height:1.35;margin:6px 0 10px}
  #setup-wizard #names{display:grid;gap:6px}
- #setup-wizard #names label{font-size:14px;margin:0;padding:0;line-height:1.3}
- #setup-wizard #names input{font-size:16px;line-height:1.3;min-height:44px;height:44px;padding:8px 10px;margin:0 0 6px;scroll-margin:8px}
+ #setup-wizard #names label{font-size:10.5pt;margin:0;padding:0;line-height:1.3}
+ #setup-wizard #names input{font-size:12pt;line-height:1.3;min-height:44px;height:44px;padding:8px 10px;margin:0 0 6px;scroll-margin:8px}
  #setup-wizard .wizard-actions{margin-top:10px;padding-top:8px}
- #setup-wizard #start,#setup-wizard #wizard-back{min-height:44px;font-size:15px}
+ #setup-wizard #start,#setup-wizard #wizard-back{min-height:44px;font-size:11.25pt}
 }
 
 /* The draw deck stays large enough to recognize and tap, even with a selection. */
 [data-theme=modern] .draw-deck{width:clamp(64px,16cqw,110px)}
 @media(max-width:600px){
  [data-theme=modern] .has-selection .draw-deck .deal-card-back{flex-basis:64px;width:64px}
- [data-theme=modern] .has-selection .draw-deck .card-back-city{font-size:36px}
+ [data-theme=modern] .has-selection .draw-deck .card-back-city{font-size:27pt}
 }
 
 /* Browse the enlarged card without interfering with vertical table scrolling. */
@@ -225,31 +225,31 @@
 [data-theme=modern] :is(.selected-table-card,#preview-open){touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
 [data-theme=modern] .selected-table-card:focus-visible{outline:2px solid #fff69a;outline-offset:3px;border-radius:12px}
 [data-theme=modern] .selected-card-navigation{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:440px;flex-shrink:0}
-[data-theme=modern] .selected-card-navigation button{min-width:44px;min-height:44px;padding:6px 12px;font-size:22px}
-[data-theme=modern] #selected-card-help{font-size:14px;line-height:1.4;text-align:center;color:#e4efff}
+[data-theme=modern] .selected-card-navigation button{min-width:44px;min-height:44px;padding:6px 12px;font-size:16.5pt}
+[data-theme=modern] #selected-card-help{font-size:10.5pt;line-height:1.4;text-align:center;color:#e4efff}
 
 /* Phone play mode shows one modest preview instead of two large copies of the hand. */
 @media(max-width:600px){
  [data-theme=modern] .modern-hand-card{flex-basis:clamp(60px,18cqw,78px);margin-right:4px}
  [data-theme=modern] .opponent{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto auto auto}
  [data-theme=modern] .opponent-heading{grid-column:1/-1;padding:3px 5px;flex-direction:row;justify-content:space-between}
- [data-theme=modern] .opponent h3{font-size:14px;text-align:left}
- [data-theme=modern] .opponent-bank{font-size:14px;flex-shrink:0}
- [data-theme=modern] .opponent .coin{width:18px;height:18px;font-size:14px}
- [data-theme=modern] .opponent-count{grid-column:1/-1;font-size:12px;padding:2px 5px}
+ [data-theme=modern] .opponent h3{font-size:10.5pt;text-align:left}
+ [data-theme=modern] .opponent-bank{font-size:10.5pt;flex-shrink:0}
+ [data-theme=modern] .opponent .coin{width:18px;height:18px;font-size:10.5pt}
+ [data-theme=modern] .opponent-count{grid-column:1/-1;font-size:9pt;padding:2px 5px}
  [data-theme=modern] .opponent-bank-preview{grid-column:1;grid-row:3;padding:3px 5px;gap:2px}
  [data-theme=modern] .opponent-properties{grid-column:2;grid-row:3;min-height:64px;gap:0;padding:2px 5px}
  [data-theme=modern] .opponent .public-mini{width:28px}
  [data-theme=modern] .opponent-bank-cards{min-height:46px;padding-block:2px}
  [data-theme=modern] .opponent-groups{min-height:64px;padding:3px;gap:8px}
- [data-theme=modern] .opponent .group-caption{font-size:10px;line-height:1.3}
- [data-theme=modern] .opponent .inspect-label{font-size:11px;line-height:1.3;padding:0}
+ [data-theme=modern] .opponent .group-caption{font-size:7.5pt;line-height:1.3}
+ [data-theme=modern] .opponent .inspect-label{font-size:8.25pt;line-height:1.3;padding:0}
  [data-theme=modern] .has-selection .deal-hand{display:none}
  [data-theme=modern] .has-selection .deal-stage{grid-template-columns:minmax(0,1fr) 76px;grid-template-rows:auto auto;gap:4px 8px;padding-block:2px;align-items:center}
  [data-theme=modern] .has-selection .card-stage{grid-column:1;grid-row:1/3;gap:4px}
  [data-theme=modern] .has-selection .selected-table-card{width:min(100%,230px);max-width:230px}
  [data-theme=modern] .has-selection .deal-actions{grid-column:2;grid-row:1;flex-direction:column;gap:5px;align-self:end}
- [data-theme=modern] .has-selection .round-action,[data-theme=modern] .has-selection #end.round-action{flex-direction:row;gap:4px;font-size:12px;justify-content:flex-start}
+ [data-theme=modern] .has-selection .round-action,[data-theme=modern] .has-selection #end.round-action{flex-direction:row;gap:4px;font-size:9pt;justify-content:flex-start}
  [data-theme=modern] .has-selection .round-action>span:last-child{min-width:0}
  [data-theme=modern] .has-selection .action-disc{width:32px}
  [data-theme=modern] .has-selection .plays-dots{gap:6px}
@@ -257,14 +257,14 @@
  [data-theme=modern] .has-selection .draw-deck{grid-column:2;grid-row:2;align-self:start;flex-direction:column;gap:2px;justify-self:center}
  [data-theme=modern] .has-selection .draw-deck .deal-card-back{width:38px;flex-basis:auto}
  [data-theme=modern] .has-selection .draw-deck .deck-label{display:none}
- [data-theme=modern] .has-selection .draw-deck .card-back-city{font-size:22px}
- [data-theme=modern] .has-selection .deck-count{font-size:10px;margin:0;gap:0}
+ [data-theme=modern] .has-selection .draw-deck .card-back-city{font-size:16.5pt}
+ [data-theme=modern] .has-selection .deck-count{font-size:7.5pt;margin:0;gap:0}
  [data-theme=modern] .selected-card-navigation{gap:4px}
- [data-theme=modern] .selected-card-navigation button{min-width:36px;min-height:36px;padding:4px 6px;font-size:18px}
- [data-theme=modern] .selected-card-navigation #preview-close{font-size:13px}
- [data-theme=modern] #selected-card-help{font-size:11px}
+ [data-theme=modern] .selected-card-navigation button{min-width:36px;min-height:36px;padding:4px 6px;font-size:13.5pt}
+ [data-theme=modern] .selected-card-navigation #preview-close{font-size:9.75pt}
+ [data-theme=modern] #selected-card-help{font-size:8.25pt}
  [data-theme=modern] .current-seat-heading{padding:2px 0 4px}
- [data-theme=modern] .current-seat-heading h2{font-size:16px}
+ [data-theme=modern] .current-seat-heading h2{font-size:12pt}
  [data-theme=modern] .current-assets .current-bank,[data-theme=modern] .current-assets .current-properties{min-height:52px;padding:6px 8px;gap:3px}
  [data-theme=modern] .current-stats{padding:4px 0}
 }
@@ -274,8 +274,8 @@
  [data-theme=modern] .has-selection .deal-actions{padding:0;gap:2px}
  [data-theme=modern] .has-selection .draw-deck{min-height:44px;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center}
  [data-theme=modern] .has-selection .draw-deck .deal-card-back{display:none}
- [data-theme=modern] .has-selection .draw-deck .deck-label{display:block;font-size:12px}
- [data-theme=modern] .has-selection .draw-deck .deck-count{font-size:10px}
+ [data-theme=modern] .has-selection .draw-deck .deck-label{display:block;font-size:9pt}
+ [data-theme=modern] .has-selection .draw-deck .deck-count{font-size:7.5pt}
 }
 
 /* Keep focus rings inside their controls and leave room around complete hand cards. */
@@ -304,17 +304,17 @@ dialog button,#preview-close{outline-offset:-4px}
 [data-theme=modern] .card-selected:not(.has-selection) #flip-card,[data-theme=modern] .card-selected:not(.has-selection) #bank-card,[data-theme=modern] .card-selected:not(.has-selection) #play-card{display:flex}
 [data-theme=modern] .card-selected:not(.has-selection) #flip-card[aria-disabled=true],[data-theme=modern] .card-selected:not(.has-selection) #bank-card[aria-disabled=true],[data-theme=modern] .card-selected:not(.has-selection) #play-card[aria-disabled=true]{display:none}
 [data-theme=modern] .selected-card-summary{width:100%;min-width:0;padding:4px 8px;text-align:left}
-[data-theme=modern] .selected-card-summary h2{font-size:16px;line-height:1.25;margin:0 0 6px;overflow-wrap:anywhere}
-[data-theme=modern] .selected-card-summary p{font-size:12px;line-height:1.3;margin:0 0 6px}
-[data-theme=modern] .selected-card-summary button{font-size:13px;min-height:36px;padding:5px 8px}
+[data-theme=modern] .selected-card-summary h2{font-size:12pt;line-height:1.25;margin:0 0 6px;overflow-wrap:anywhere}
+[data-theme=modern] .selected-card-summary p{font-size:9pt;line-height:1.3;margin:0 0 6px}
+[data-theme=modern] .selected-card-summary button{font-size:9.75pt;min-height:36px;padding:5px 8px}
 @media(max-width:600px){
  [data-theme=modern] .deal-table:not(.has-selection) .deal-stage{min-height:160px;grid-template-columns:64px minmax(0,1fr) 76px;gap:8px}
- [data-theme=modern] .card-selected:not(.has-selection) .round-action,[data-theme=modern] .card-selected:not(.has-selection) #end.round-action{font-size:12px;gap:4px}
+ [data-theme=modern] .card-selected:not(.has-selection) .round-action,[data-theme=modern] .card-selected:not(.has-selection) #end.round-action{font-size:9pt;gap:4px}
  [data-theme=modern] .card-selected:not(.has-selection) .round-action>span:last-child{min-width:0}
  [data-theme=modern] .card-selected:not(.has-selection) .action-disc{width:32px}
  [data-theme=modern] .card-selected:not(.has-selection) .plays-dots{padding:0;justify-content:center;gap:5px}
  [data-theme=modern] .card-selected:not(.has-selection) .plays-dots i{width:8px;height:8px}
- [data-theme=modern] .table-tools #hide,[data-theme=modern] .table-tools #hide-hand{font-size:11px;padding-inline:7px}
+ [data-theme=modern] .table-tools #hide,[data-theme=modern] .table-tools #hide-hand{font-size:8.25pt;padding-inline:7px}
 }
 [data-theme=modern] .card-selected:not(.has-selection) #flip-card,[data-theme=modern] .card-selected:not(.has-selection) #bank-card,[data-theme=modern] .card-selected:not(.has-selection) #play-card{visibility:visible}
 
@@ -323,23 +323,23 @@ dialog button,#preview-close{outline-offset:-4px}
  [data-theme=modern] #table-viewer[data-modern-public=true] .modern-public-grid{grid-template-columns:minmax(0,1fr);gap:10px}
  [data-theme=modern] #table-viewer[data-modern-public=true] .modern-public-card{grid-template-columns:minmax(0,90px) minmax(0,1fr);gap:12px;padding:10px;border-radius:10px;align-items:center}
  [data-theme=modern] #table-viewer[data-modern-public=true] .modern-public-face{max-width:90px}
- [data-theme=modern] #table-viewer[data-modern-public=true] .modern-public-copy h3{font-size:15px;line-height:1.25;margin-bottom:6px;white-space:normal;overflow-wrap:anywhere}
- [data-theme=modern] #table-viewer[data-modern-public=true] .modern-card-value{font-size:12px;margin-bottom:6px}
- [data-theme=modern] #table-viewer[data-modern-public=true] .modern-public-copy p{font-size:13px;line-height:1.35}
+ [data-theme=modern] #table-viewer[data-modern-public=true] .modern-public-copy h3{font-size:11.25pt;line-height:1.25;margin-bottom:6px;white-space:normal;overflow-wrap:anywhere}
+ [data-theme=modern] #table-viewer[data-modern-public=true] .modern-card-value{font-size:9pt;margin-bottom:6px}
+ [data-theme=modern] #table-viewer[data-modern-public=true] .modern-public-copy p{font-size:9.75pt;line-height:1.35}
  [data-theme=modern] #table-viewer[data-modern-public=true] .modern-view-summary{padding:12px;margin-bottom:10px;gap:10px}
- [data-theme=modern] #table-viewer[data-modern-public=true] .modern-view-summary strong{font-size:26px}
- [data-theme=modern] #table-viewer[data-modern-public=true] .modern-view-summary p{font-size:13px;line-height:1.35}
+ [data-theme=modern] #table-viewer[data-modern-public=true] .modern-view-summary strong{font-size:19.5pt}
+ [data-theme=modern] #table-viewer[data-modern-public=true] .modern-view-summary p{font-size:9.75pt;line-height:1.35}
  [data-theme=modern] #table-viewer .content-page-nav{padding:4px 0;min-height:44px}
 }
 @media(min-width:360px) and (max-width:600px){
  [data-theme=modern] #table-viewer .modern-section-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
- [data-theme=modern] #table-viewer .modern-section-nav button{font-size:12px;min-height:40px;padding:6px 2px}
+ [data-theme=modern] #table-viewer .modern-section-nav button{font-size:9pt;min-height:40px;padding:6px 2px}
 }
 /* A color group is one physical stack and one page, including its buildings. */
 [data-theme=modern] .property-stack-page{margin:0;padding-top:6px;min-width:0;--stack-card-height:min(clamp(100px,22dvh,150px),max(80px,calc(var(--content-page-height,400px) - 190px)));--stack-height:clamp(105px,calc(var(--content-page-height,400px) - 155px),300px)}
 [data-theme=modern] .property-stack-page .modern-property-heading{margin-bottom:8px;gap:4px}
-[data-theme=modern] .property-stack-page .modern-property-heading h3{font-size:18px;line-height:1.25}
-[data-theme=modern] .property-set-status{font-size:13px}
+[data-theme=modern] .property-stack-page .modern-property-heading h3{font-size:13.5pt;line-height:1.25}
+[data-theme=modern] .property-set-status{font-size:9.75pt}
 [data-theme=modern] .property-set-status.is-complete{color:#ffe297;font-weight:800}
 [data-theme=modern] .property-stack{position:relative;width:100%;height:calc(var(--stack-card-height) + var(--stack-gaps)*var(--stack-step));margin:0;--stack-step:min(24px,calc((var(--stack-height) - var(--stack-card-height))/var(--stack-gaps)))}
 [data-theme=modern] .property-stack-card{position:absolute;top:calc(var(--stack-index)*var(--stack-step));left:50%;transform:translateX(-50%);width:calc(var(--stack-card-height)*.69);height:var(--stack-card-height);padding:0;border:0;border-radius:6px;background:transparent;z-index:calc(var(--stack-index) + 1);box-shadow:0 2px 5px #001a3d66;touch-action:pan-y pinch-zoom}
@@ -347,11 +347,11 @@ dialog button,#preview-close{outline-offset:-4px}
 [data-theme=modern] .property-stack-card .deal-face{pointer-events:none}
 [data-theme=modern] .property-stack-card:focus-visible{outline-offset:-3px}
 [data-theme=modern] .property-stack-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:6px}
-[data-theme=modern] .property-stack-controls button{min-height:40px;min-width:44px;padding:4px 10px;font-size:20px}
-[data-theme=modern] .property-stack-position{font-size:13px;white-space:nowrap}
-[data-theme=modern] .property-stack-caption{font-size:13px;line-height:1.3;text-align:center;margin:4px 0 0;color:#e8f3ff}
+[data-theme=modern] .property-stack-controls button{min-height:40px;min-width:44px;padding:4px 10px;font-size:15pt}
+[data-theme=modern] .property-stack-position{font-size:9.75pt;white-space:nowrap}
+[data-theme=modern] .property-stack-caption{font-size:9.75pt;line-height:1.3;text-align:center;margin:4px 0 0;color:#e8f3ff}
 [data-theme=modern] .current-properties .asset-panel-heading{flex-wrap:wrap;gap:4px}
-[data-theme=modern] .current-properties .asset-progress{display:inline-block;font-size:11px;padding:3px 6px}
+[data-theme=modern] .current-properties .asset-progress{display:inline-block;font-size:8.25pt;padding:3px 6px}
 [data-theme=modern] .current-properties:not([data-complete-sets="0"]) .asset-progress{background:#ffe297;color:#123959;font-weight:800}
 
 [data-theme=modern] .property-stack-page .property-set-status{display:block}
@@ -363,7 +363,7 @@ dialog button,#preview-close{outline-offset:-4px}
 [data-theme=modern] .deal-hand .cards{padding-top:20px;padding-bottom:16px}
 [data-theme=modern] .deal-hand .modern-hand-card.is-selected{transform:translateY(-7px) scale(1.04);outline:1px solid #ffe297;outline-offset:1px;box-shadow:0 5px 14px #00133399;z-index:4;transition:transform 140ms ease-out,box-shadow 140ms ease-out}
 [data-theme=modern] .deal-hand .modern-hand-card.is-active{outline-color:white;z-index:5}
-[data-theme=modern] .deal-hand .modern-hand-card.is-selected::after{content:'✓';position:absolute;top:3px;right:3px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#ffe297;color:#123959;font-size:12px;font-weight:900;line-height:1;pointer-events:none}
+[data-theme=modern] .deal-hand .modern-hand-card.is-selected::after{content:'✓';position:absolute;top:3px;right:3px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#ffe297;color:#123959;font-size:9pt;font-weight:900;line-height:1;pointer-events:none}
 @media(prefers-reduced-motion:reduce){[data-theme=modern] .deal-hand .modern-hand-card.is-selected{transition:none}}
 
 /* Keep played properties visible in their collection, including on phones. */
@@ -371,7 +371,7 @@ dialog button,#preview-close{outline-offset:-4px}
 [data-theme=modern] .current-assets .own-groups{display:flex;flex:1 0 auto;min-height:76px;overflow-x:auto;overflow-y:hidden;gap:14px}
 [data-theme=modern] .current-properties .deal-property-group{flex-shrink:0}
 [data-theme=modern] .current-properties .public-mini{width:46px}
-[data-theme=modern] .property-inspect-hint{font-size:11px;color:#d3e9ff;line-height:1.4}
+[data-theme=modern] .property-inspect-hint{font-size:8.25pt;color:#d3e9ff;line-height:1.4}
 
 /* Compact only shorter phone viewports, including space lost to browser chrome. */
 @media(max-width:600px) and (max-height:850px){
@@ -387,11 +387,11 @@ dialog button,#preview-close{outline-offset:-4px}
 }
 
 /* Turn controls keep their dimensions as card actions appear and disappear. */
-[data-theme=modern] .deal-table #end.round-action{font-size:16px;min-height:44px;flex-shrink:0;column-gap:6px}
+[data-theme=modern] .deal-table #end.round-action{font-size:12pt;min-height:44px;flex-shrink:0;column-gap:6px}
 [data-theme=modern] .deal-table .plays-dots{gap:6px;padding:0;justify-content:center;flex-shrink:0;min-height:12px}
 [data-theme=modern] .deal-table .plays-dots i,[data-theme=modern] .deal-table.has-selection .plays-dots i,[data-theme=modern] .deal-table.card-selected:not(.has-selection) .plays-dots i{width:12px;height:12px;flex:0 0 12px}
 @media(max-width:600px){
- [data-theme=modern] .deal-table #end.round-action{font-size:12px}
+ [data-theme=modern] .deal-table #end.round-action{font-size:9pt}
 }
 
 @media(max-width:600px) and (max-height:780px){
@@ -408,12 +408,12 @@ dialog button,#preview-close{outline-offset:-4px}
 [data-theme=modern] #table-viewer .property-stack-card.is-active{display:block;top:auto}
 [data-theme=modern] #table-viewer .property-stack-controls{position:sticky;bottom:0;padding:8px;background:#05265e;z-index:101}
 [data-theme=modern] #table-viewer[data-modern-public=true] .modern-public-grid.is-bank{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-[data-theme=modern] #table-viewer[data-modern-public=true] .modern-public-copy h3{font-size:18px}
-[data-theme=modern] #table-viewer[data-modern-public=true] .modern-public-copy p,[data-theme=modern] #table-viewer[data-modern-public=true] .modern-card-value,[data-theme=modern] #table-viewer .property-stack-caption,[data-theme=modern] #table-viewer .property-set-status{font-size:16px;line-height:1.4}
+[data-theme=modern] #table-viewer[data-modern-public=true] .modern-public-copy h3{font-size:13.5pt}
+[data-theme=modern] #table-viewer[data-modern-public=true] .modern-public-copy p,[data-theme=modern] #table-viewer[data-modern-public=true] .modern-card-value,[data-theme=modern] #table-viewer .property-stack-caption,[data-theme=modern] #table-viewer .property-set-status{font-size:12pt;line-height:1.4}
 
 /* Setup selects stay inside their label column, including the difficulty field. */
 #setup-wizard label[for=ai-difficulty]{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;min-width:0;max-width:100%;overflow:visible}
-#setup-wizard #ai-difficulty{width:100%;min-width:0;max-width:100%;font-size:16px;padding:8px 32px 8px 10px}
+#setup-wizard #ai-difficulty{width:100%;min-width:0;max-width:100%;font-size:12pt;padding:8px 32px 8px 10px}
 @media(max-width:360px){
  #setup-wizard label[for=ai-difficulty],#setup-wizard label[for=opponent-mode],#setup-wizard label[for=count]{grid-template-columns:minmax(0,1fr);gap:6px}
 }
@@ -421,17 +421,17 @@ dialog button,#preview-close{outline-offset:-4px}
 #choice #options{min-width:0;max-width:100%}
 #choice #options button{width:100%;height:auto;max-width:100%;min-width:0;white-space:normal;overflow:visible;overflow-wrap:anywhere;word-break:normal}
 #choice #question,#choice #detail{white-space:normal;overflow:visible;overflow-wrap:anywhere;word-break:normal;min-width:0;max-width:100%}
-#choice #choice-close{display:block;min-height:44px;margin:0 0 12px auto;padding:8px 12px;font-size:16px}
+#choice #choice-close{display:block;min-height:44px;margin:0 0 12px auto;padding:8px 12px;font-size:12pt}
 #choice #choice-close[hidden]{display:none}
 @media(max-width:600px){
  [data-theme=modern] .table-tools{gap:4px}
- [data-theme=modern] .table-tools button,[data-theme=modern] .table-tools #move{padding-inline:7px;font-size:12px}
+ [data-theme=modern] .table-tools button,[data-theme=modern] .table-tools #move{padding-inline:7px;font-size:9pt}
 }
 .game-over-banner{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:0 0 10px;padding:12px;border:1px solid #9ecfff;border-radius:12px;background:#05265e;color:#fff}
-.game-over-banner h2{margin:0;font-size:20px;line-height:1.3}
-.game-over-banner p{margin:3px 0;font-size:14px;line-height:1.3}
+.game-over-banner h2{margin:0;font-size:15pt;line-height:1.3}
+.game-over-banner p{margin:3px 0;font-size:10.5pt;line-height:1.3}
 .game-over-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.game-over-controls button,.game-over-controls a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;font-size:16px;border:1px solid #9ecfff;border-radius:9px}
+.game-over-controls button,.game-over-controls a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;font-size:12pt;border:1px solid #9ecfff;border-radius:9px}
 
 /* In very short landscape windows, scroll the dialog instead of clipping its body. */
 @media(max-height:360px){
@@ -451,34 +451,34 @@ dialog button,#preview-close{outline-offset:-4px}
  [data-theme=modern] #table-viewer .property-stack-card{width:min(100%,230px)}
  [data-theme=modern] #table-viewer .property-stack-caption{display:none}
  [data-theme=modern] #table-viewer .property-stack-page .modern-property-heading{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}
- [data-theme=modern] #table-viewer .property-stack-page .modern-property-heading h3{font-size:16px}
+ [data-theme=modern] #table-viewer .property-stack-page .modern-property-heading h3{font-size:12pt}
 }
-[data-theme=modern] #table-viewer .wild-manage-action{min-height:44px;font-size:14px;padding:6px 12px;margin:0}
+[data-theme=modern] #table-viewer .wild-manage-action{min-height:44px;font-size:10.5pt;padding:6px 12px;margin:0}
 [data-theme=modern] .has-card-preview #preview-open{width:min(105px,100%);height:auto;aspect-ratio:.69}
 @media(max-width:600px){[data-theme=modern] .deal-table.card-selected:not(.has-selection) .deal-stage{min-height:160px}}
 /* Keep secondary UI copy white; card-face ink and colored status badges stay distinct. */
 [data-theme=modern] .opponent-count,[data-theme=modern] .opponent-sets,[data-theme=modern] .inspect-label,[data-theme=modern] .asset-count,[data-theme=modern] .asset-empty,[data-theme=modern] .group-caption,[data-theme=modern] .property-inspect-hint,[data-theme=modern] .deck-count,[data-theme=modern] #selected-card-help{color:#fff;opacity:1}
-[data-theme=modern] .opponent .group-caption,[data-theme=modern] .current-properties .group-caption,[data-theme=modern] .asset-count,[data-theme=modern] .asset-empty,[data-theme=modern] .opponent .inspect-label{font-size:12px;line-height:1.25}
+[data-theme=modern] .opponent .group-caption,[data-theme=modern] .current-properties .group-caption,[data-theme=modern] .asset-count,[data-theme=modern] .asset-empty,[data-theme=modern] .opponent .inspect-label{font-size:9pt;line-height:1.25}
 [data-theme=modern] #game button[aria-disabled=true]{opacity:1;color:#fff}
 [data-theme=modern] #table-viewer .modern-public-copy p,[data-theme=modern] #table-viewer .modern-view-note,[data-theme=modern] #table-viewer .modern-view-summary span{color:#fff}
 [data-theme=modern] #table-viewer button:disabled{opacity:1;color:#fff;border-style:dashed}
 [data-theme=modern] .current-bank .asset-count{color:#fff}
-[data-theme=modern] .current-bank .asset-count{font-size:12px;line-height:1.25}
-[data-theme=modern] .opponent-sets,[data-theme=modern] .deck-count,[data-theme=modern] .property-inspect-hint,[data-theme=modern] #selected-card-help,[data-theme=modern] .current-properties .asset-progress{font-size:12px}
+[data-theme=modern] .current-bank .asset-count{font-size:9pt;line-height:1.25}
+[data-theme=modern] .opponent-sets,[data-theme=modern] .deck-count,[data-theme=modern] .property-inspect-hint,[data-theme=modern] #selected-card-help,[data-theme=modern] .current-properties .asset-progress{font-size:9pt}
 [data-theme=modern] .current-properties[data-complete-sets="0"] .asset-progress{color:#fff}
 .action-history-button{display:inline-grid;place-items:center;flex-shrink:0;min-height:28px;min-width:28px;height:28px;padding:2px 5px;border:1px solid #a9d6ff;background:#07488b;color:#fff}
 .action-history-button svg{width:22px;height:22px}
 #action-history{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px;background:#05265e;color:#fff}
-#action-history h2{margin:0;font-size:22px}#action-history p,#action-history li{color:#fff;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
-#action-history ol{padding-left:24px}#action-history li{margin-block:10px}#action-history-close{min-height:44px;font-size:16px}
+#action-history h2{margin:0;font-size:16.5pt}#action-history p,#action-history li{color:#fff;font-size:12pt;line-height:1.5;overflow-wrap:anywhere}
+#action-history ol{padding-left:24px}#action-history li{margin-block:10px}#action-history-close{min-height:44px;font-size:12pt}
 /* Keep the deck label and pile counts bold and readable. */
 [data-theme=modern] .draw-deck .deck-icon{display:block;width:48px;height:48px;margin:0 auto}
 [data-theme=modern] .deck-icon svg{display:block;width:100%;height:100%}
-[data-theme=modern] .draw-deck .deck-label{font-size:15px;font-weight:800;margin-bottom:3px}
-[data-theme=modern] .draw-deck .deck-count{display:grid;gap:3px;margin-top:4px;color:#fff;font-size:15px;font-weight:650;line-height:1.2}
+[data-theme=modern] .draw-deck .deck-label{font-size:11.25pt;font-weight:800;margin-bottom:3px}
+[data-theme=modern] .draw-deck .deck-count{display:grid;gap:3px;margin-top:4px;color:#fff;font-size:11.25pt;font-weight:650;line-height:1.2}
 [data-theme=modern] .draw-deck .deck-count span{white-space:nowrap}
-[data-theme=modern] .draw-deck .deck-count b{font-size:18px;font-weight:850}
-[data-theme=modern] .table-tools button,[data-theme=modern] .table-tools #move{font-size:14px;font-weight:750;line-height:1.2}
+[data-theme=modern] .draw-deck .deck-count b{font-size:13.5pt;font-weight:850}
+[data-theme=modern] .table-tools button,[data-theme=modern] .table-tools #move{font-size:10.5pt;font-weight:750;line-height:1.2}
 @media(max-width:600px){
  [data-theme=modern] .current-stats{display:block;padding-block:1px}
  [data-theme=modern] .current-stats>span{display:none}
@@ -498,9 +498,9 @@ dialog button,#preview-close{outline-offset:-4px}
  #game .current-stats .table-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 /* Restore the recognizable orange Monopoly Deal card back in every table state. */
-#game .draw-deck .deal-card-back.deck-icon{display:flex;flex:0 0 auto;width:48px;height:68px;aspect-ratio:auto;margin:0;padding:4px;border:3px solid #fff;font-size:8px;font-weight:900;line-height:1.05;text-align:center}
-#game .draw-deck .deck-icon .card-back-city{flex:0 0 28px;height:28px;aspect-ratio:auto;font-size:24px;line-height:1;margin-bottom:3px}
-#game .draw-deck .deck-icon b{display:block;flex:0 0 auto;width:100%;font-size:6px;font-weight:900;letter-spacing:-.2px;line-height:1.2;white-space:nowrap}
+#game .draw-deck .deal-card-back.deck-icon{display:flex;flex:0 0 auto;width:48px;height:68px;aspect-ratio:auto;margin:0;padding:4px;border:3px solid #fff;font-size:6pt;font-weight:900;line-height:1.05;text-align:center}
+#game .draw-deck .deck-icon .card-back-city{flex:0 0 28px;height:28px;aspect-ratio:auto;font-size:18pt;line-height:1;margin-bottom:3px}
+#game .draw-deck .deck-icon b{display:block;flex:0 0 auto;width:100%;font-size:4.5pt;font-weight:900;letter-spacing:-.2px;line-height:1.2;white-space:nowrap}
 /* Dots identify completed plays, the current play, and unused plays. */
 [data-theme=modern] .deal-table .plays-dots i{background:#000;opacity:1;border:1px solid #fff7;box-shadow:none}
 [data-theme=modern] .deal-table .plays-dots i.used{background:#fff;opacity:1;animation:none}
@@ -521,7 +521,7 @@ dialog button,#preview-close{outline-offset:-4px}
 .face-instructions{white-space:normal}
 .ready-actions{display:flex;flex-wrap:wrap;gap:12px}
 .game-top-actions{flex-wrap:wrap}
-#game-settings{min-height:44px;font-size:14px;padding:8px 10px}
+#game-settings{min-height:44px;font-size:10.5pt;padding:8px 10px}
 .appearance-settings[hidden]{display:none!important}
 
 /* Compact action faces reserve space for the complete instructions. */
@@ -565,9 +565,9 @@ html[data-theme=modern] body{background-size:100% 100%;background-attachment:loc
 @media(min-width:768px) and (min-height:601px){
  [data-theme=modern] .opponent{display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,1fr);align-content:start}
  [data-theme=modern] .opponent-heading{grid-column:1/-1;flex-direction:row;justify-content:space-between;gap:8px}
- [data-theme=modern] .opponent h3{font-size:18px;text-align:left}
- [data-theme=modern] .opponent-bank{font-size:18px;flex-shrink:0}
- [data-theme=modern] .opponent-count{grid-column:1/-1;font-size:14px;padding:4px 6px}
+ [data-theme=modern] .opponent h3{font-size:13.5pt;text-align:left}
+ [data-theme=modern] .opponent-bank{font-size:13.5pt;flex-shrink:0}
+ [data-theme=modern] .opponent-count{grid-column:1/-1;font-size:10.5pt;padding:4px 6px}
  [data-theme=modern] .opponent-bank-preview{grid-column:1;grid-row:3;padding:4px 6px;gap:4px}
  [data-theme=modern] .opponent-properties{grid-column:2;grid-row:3;min-height:104px;gap:4px}
  [data-theme=modern] .opponent-bank-cards{min-height:64px}
@@ -585,7 +585,7 @@ html[data-theme=modern] body{background-size:100% 100%;background-attachment:loc
  [data-theme=modern] .deal-stage{grid-column:1;grid-row:2}
  [data-theme=modern] .current-seat{grid-column:2;grid-row:2;align-self:center}
  [data-theme=modern] .deal-hand{grid-column:1/-1;grid-row:3}
- [data-theme=modern] .current-stats{font-size:18px}
+ [data-theme=modern] .current-stats{font-size:13.5pt}
  /* Give the full reading card the table width when deliberately enlarged. */
  [data-theme=modern] .deal-table.has-selection{grid-template-rows:max-content auto auto auto}
  [data-theme=modern] .has-selection .deal-stage{grid-column:1/-1}
@@ -646,17 +646,17 @@ html[data-theme=modern] body{background-size:100% 100%;background-attachment:loc
 }
 @media(min-width:1024px) and (min-height:601px) and (hover:hover) and (pointer:fine){
  [data-theme=modern] .deal-table{--deal-action-size:64px;--deal-action-label:22px;--deal-action-symbol:38px;--deal-action-gap:10px}
- #game .draw-deck .deal-card-back.deck-icon{width:72px;height:104px;padding:6px;font-size:12px}
- #game .draw-deck .deck-icon .card-back-city{flex-basis:44px;height:44px;font-size:38px}
- #game .draw-deck .deck-icon b{font-size:9px}
+ #game .draw-deck .deal-card-back.deck-icon{width:72px;height:104px;padding:6px;font-size:9pt}
+ #game .draw-deck .deck-icon .card-back-city{flex-basis:44px;height:44px;font-size:28.5pt}
+ #game .draw-deck .deck-icon b{font-size:6.75pt}
 }
 
 
 /* Completed property deals name every transferred card in readable bullet lines. */
 .game-toast.has-card-details{text-align:left;max-height:min(60dvh,440px);overflow-y:auto;overscroll-behavior:contain;pointer-events:auto}
 .game-toast .toast-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.game-toast button{flex:none;width:44px;min-height:44px;padding:0;margin:-6px -8px 0 0;border:1px solid #a4c8ee;border-radius:8px;background:transparent;color:inherit;font:700 24px/1 system-ui;cursor:pointer}
-.game-toast strong{display:block;font-size:17px;line-height:1.35}
+.game-toast button{flex:none;width:44px;min-height:44px;padding:0;margin:-6px -8px 0 0;border:1px solid #a4c8ee;border-radius:8px;background:transparent;color:inherit;font:700 18pt/1 system-ui;cursor:pointer}
+.game-toast strong{display:block;font-size:12.75pt;line-height:1.35}
 .game-toast.has-card-details ul{margin:8px 0 0;padding-left:22px}
 .game-toast.has-card-details li{margin:5px 0;line-height:1.4}
 .game-toast.has-card-details p{margin:8px 0 0;color:inherit;font:inherit}
@@ -676,7 +676,7 @@ html[data-theme=modern] body{background-size:100% 100%;background-attachment:loc
 html[data-theme=modern] body{min-height:100dvh}
 html.casino-hosted[data-theme=modern] body{min-height:100%}
 .toast-settings{margin-top:20px;min-width:0}
-.toast-settings label{display:flex;align-items:center;gap:10px;white-space:normal;font-size:16px;margin:10px 0}
+.toast-settings label{display:flex;align-items:center;gap:10px;white-space:normal;font-size:12pt;margin:10px 0}
 .toast-settings input[type=checkbox]{width:22px;height:22px;flex:0 0 22px;margin:0}
 
 .game-toast{pointer-events:none}
@@ -719,20 +719,20 @@ html[data-theme=modern]{background:var(--modern-table-background,#17458a)}
 /* Draw preferences stay separate from the per-event toast switches. */
 .toast-settings .toast-duration-setting{display:grid;gap:8px;white-space:normal}
 .toast-duration-setting input{width:110px;min-height:44px}
-.toast-duration-setting small,.dealing-settings p{font-size:15px;line-height:1.5;white-space:normal}
+.toast-duration-setting small,.dealing-settings p{font-size:11.25pt;line-height:1.5;white-space:normal}
 .dealing-settings{margin-top:20px;min-width:0}
-.dealing-settings label{display:flex;align-items:center;gap:10px;white-space:normal;font-size:16px}
+.dealing-settings label{display:flex;align-items:center;gap:10px;white-space:normal;font-size:12pt}
 .dealing-settings input{width:22px;height:22px;flex:none;margin:0}
 /* A manually drawn card owns the screen until Close or Escape. */
 #drawn-card-dialog[open]{position:fixed;inset:0;box-sizing:border-box;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;border:0;border-radius:0;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:var(--modern-table-background,#17458a);color:white;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;overflow:hidden}
 #drawn-card-dialog .drawn-card-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0;border:0}
-#drawn-card-dialog h2{font-size:20px;margin:0}
-#drawn-card-dialog button{min-height:44px;padding:8px 16px;color:white;background:#07366b;border:1px solid #a4c8ee;font-size:16px}
+#drawn-card-dialog h2{font-size:15pt;margin:0}
+#drawn-card-dialog button{min-height:44px;padding:8px 16px;color:white;background:#07366b;border:1px solid #a4c8ee;font-size:12pt}
 #drawn-card-dialog .drawn-card-body{display:grid;place-items:center;min-height:0;overflow:auto}
 #drawn-card-dialog .drawn-card-face{container-type:inline-size;position:relative;display:block;width:min(100%,calc((100dvh - 150px)*.69),500px)!important;max-width:100%;height:auto!important;max-height:none!important;aspect-ratio:.69;min-height:0;transform:none;padding:0;margin:0}
 #drawn-card-dialog .deal-face{width:100%;height:100%}
 #drawn-card-dialog footer{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0}
-#drawn-card-dialog footer p{color:white;font-size:14px;line-height:1.4;margin:0}
+#drawn-card-dialog footer p{color:white;font-size:10.5pt;line-height:1.4;margin:0}
 #drawn-card-dialog [hidden]{display:none!important}
 
 /* Every toast shares one frame; only its text pane scrolls, keeping X stationary. */
@@ -747,9 +747,9 @@ html[data-theme=modern]{background:var(--modern-table-background,#17458a)}
 /* Normal phone play never pans the page; reading dialogs retain their own scroll. */
 @media(max-width:600px){html[data-theme=modern] body.is-playing:not(:has(.has-selection)){overflow:hidden}}
 .toast-placement-setting{display:grid!important;gap:8px;white-space:normal!important}
-.toast-placement-setting select{min-height:44px;width:100%;font-size:16px}
-.game-toast[data-placement=table]{font-size:13px;padding:6px;gap:4px}
-.game-toast[data-placement=table] strong{font-size:14px}
+.toast-placement-setting select{min-height:44px;width:100%;font-size:12pt}
+.game-toast[data-placement=table]{font-size:9.75pt;padding:6px;gap:4px}
+.game-toast[data-placement=table] strong{font-size:10.5pt}
 /* The drawn card is the same artwork as its hand thumbnail, enlarged uniformly. */
 #drawn-card-dialog .drawn-card-face{aspect-ratio:.69;overflow:hidden}
 #drawn-card-dialog .drawn-card-face > .deal-face{display:flex;height:100%;min-height:0;aspect-ratio:.69;overflow:hidden}
@@ -762,18 +762,18 @@ html[data-theme=modern]{background:var(--modern-table-background,#17458a)}
  [data-theme=modern] .deal-table:not(.has-selection) .opponent-bank-cards{min-height:30px}
  [data-theme=modern] .deal-table:not(.has-selection) .opponent .public-mini{width:22px}
  [data-theme=modern] .deal-table:not(.has-selection) .current-stats .table-tools{display:flex!important;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding-block:1px}
- [data-theme=modern] .deal-table:not(.has-selection) .table-tools button{flex:0 0 auto;min-height:44px;padding:6px 10px;font-size:14px;white-space:nowrap}
+ [data-theme=modern] .deal-table:not(.has-selection) .table-tools button{flex:0 0 auto;min-height:44px;padding:6px 10px;font-size:10.5pt;white-space:nowrap}
  [data-theme=modern] .deal-table:not(.has-selection) .current-seat-heading{padding-block:0}
 }
 
-@media(max-width:600px){.game-top-actions #game-settings,[data-theme=modern] .game-top-actions #game-settings{font-size:13px;min-height:44px;padding:7px 9px}}
-@media(max-width:360px){.game-top-actions #game-settings,[data-theme=modern] .game-top-actions #game-settings{font-size:11px;padding-inline:6px}}
+@media(max-width:600px){.game-top-actions #game-settings,[data-theme=modern] .game-top-actions #game-settings{font-size:9.75pt;min-height:44px;padding:7px 9px}}
+@media(max-width:360px){.game-top-actions #game-settings,[data-theme=modern] .game-top-actions #game-settings{font-size:8.25pt;padding-inline:6px}}
 
 /* Clear, high contrast browsing controls with generous mobile targets. */
-.selected-card-navigation #preview-previous,.selected-card-navigation #preview-next{min-width:52px;min-height:52px;font-size:32px;font-weight:900;border:2px solid #fff;background:#073773;box-shadow:0 3px 8px #00164180;}
+.selected-card-navigation #preview-previous,.selected-card-navigation #preview-next{min-width:52px;min-height:52px;font-size:24pt;font-weight:900;border:2px solid #fff;background:#073773;box-shadow:0 3px 8px #00164180;}
 .selected-card-navigation #preview-close{min-height:52px;font-weight:800;border:2px solid #fff;background:#073773;}
 .action-medallion .go-arrow{display:block;flex:none;width:75%;height:auto;min-height:0;overflow:visible;-webkit-text-stroke:0;}
-#elapsed-game-time{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:10;padding:0;border:1px solid #98c6ff88;border-radius:8px;background:#092c69e8;color:#fff;font:600 13px/1.3 system-ui;pointer-events:none;font-variant-numeric:tabular-nums;}
+#elapsed-game-time{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:10;padding:0;border:1px solid #98c6ff88;border-radius:8px;background:#092c69e8;color:#fff;font:600 9.75pt/1.3 system-ui;pointer-events:none;font-variant-numeric:tabular-nums;}
 #elapsed-game-time[hidden]{display:none;}
 
 [data-theme=modern] .card-selected:not(.has-selection) #play-card[data-unavailable-reason^="Pass Go"]{display:flex;visibility:visible;opacity:.65;}
@@ -787,13 +787,13 @@ html[data-theme=modern]{background:var(--modern-table-background,#17458a)}
 [data-theme=modern] .current-properties .asset-progress{white-space:normal;text-align:left}
 
 /* Move history and card browsing remain readable during and after a deal. */
-[data-theme=modern] #selected-card-help{font-size:clamp(18px,2vw,24px);font-weight:800;color:#fff}
+[data-theme=modern] #selected-card-help{font-size:clamp(13.5pt,2vw,18pt);font-weight:800;color:#fff}
 [data-theme=modern] .game-over-banner p{color:#fff}
 [data-theme=modern] .action-history-button{width:auto;display:inline-flex;align-items:center;gap:6px;color:#fff;padding:6px 10px}
 [data-theme=modern] .action-history-button svg{width:22px;height:22px;flex-shrink:0}
 #game .has-selection .deal-actions #discard-card.round-action[aria-disabled=true]{display:grid}
 [data-theme=modern] .deal-actions #discard-card .discard-label{white-space:normal;overflow-wrap:anywhere}
-[data-theme=modern] .deal-actions #discard-card.round-action{font-size:max(14px,var(--deal-action-label,14px))}
+[data-theme=modern] .deal-actions #discard-card.round-action{font-size:max(10.5pt,var(--deal-action-label,10.5pt))}
 
 @media(max-width:600px){
  [data-theme=modern] .has-selection .deal-stage{grid-template-columns:minmax(0,1fr) 96px}
@@ -810,7 +810,7 @@ html[data-theme=modern]{background:var(--modern-table-background,#17458a)}
 }
 @media(max-width:600px) and (max-height:900px){
  [data-theme=modern] .deal-table:not(.has-selection) .current-stats .table-tools{display:flex!important;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding-block:1px}
- [data-theme=modern] .deal-table:not(.has-selection) .table-tools button{flex:0 0 auto;min-height:44px;padding:6px 10px;font-size:14px;white-space:nowrap}
+ [data-theme=modern] .deal-table:not(.has-selection) .table-tools button{flex:0 0 auto;min-height:44px;padding:6px 10px;font-size:10.5pt;white-space:nowrap}
 }
 @media(min-width:1024px) and (min-height:601px){
  [data-theme=modern] .current-stats .table-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;min-width:0}
@@ -828,9 +828,9 @@ html[data-theme=modern]{background:var(--modern-table-background,#17458a)}
 /* All turn actions share one row size, label scale, and circle-to-circle gap. */
 #game .deal-table .deal-actions{gap:8px;padding-block:0;justify-content:center}
 #game .deal-table.hand-visible .deal-actions{display:flex;flex-direction:column}
-#game .deal-table .deal-actions :is(#flip-card,#bank-card,#play-card,#discard-card,#end).round-action{grid-template-columns:var(--deal-action-size,44px) minmax(0,1fr);column-gap:var(--deal-action-gap,8px);height:var(--deal-action-size,44px);min-height:var(--deal-action-size,44px);padding:0;margin:0;font-size:var(--deal-action-label,14px);line-height:1.15;align-items:center}
+#game .deal-table .deal-actions :is(#flip-card,#bank-card,#play-card,#discard-card,#end).round-action{grid-template-columns:var(--deal-action-size,44px) minmax(0,1fr);column-gap:var(--deal-action-gap,8px);height:var(--deal-action-size,44px);min-height:var(--deal-action-size,44px);padding:0;margin:0;font-size:var(--deal-action-label,10.5pt);line-height:1.15;align-items:center}
 #game .deal-table .deal-actions .round-action:not([aria-disabled=true]),#game .deal-table .deal-actions #end,#game .deal-table .deal-actions #discard-card{display:grid}
-#game .deal-table .deal-actions .action-disc{width:var(--deal-action-size,44px);height:var(--deal-action-size,44px);font-size:var(--deal-action-symbol,28px)}
+#game .deal-table .deal-actions .action-disc{width:var(--deal-action-size,44px);height:var(--deal-action-size,44px);font-size:var(--deal-action-symbol,21pt)}
 #game .deal-table .deal-actions .round-action>span:last-child{font-size:inherit;min-width:0;white-space:normal}
 @media(max-width:767px){
  #game .deal-table{--deal-action-size:44px;--deal-action-label:14px;--deal-action-symbol:28px;--deal-action-gap:8px}
@@ -861,10 +861,10 @@ html:has(#appearance-dialog[open]),body:has(#appearance-dialog[open]){overflow:h
 @media(min-width:1024px) and (min-height:601px){
  #game .current-stats .table-tools{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-#appearance-dialog label:has(input[type=checkbox]){display:flex;align-items:flex-start;gap:10px;margin:12px 0;font-size:16px;line-height:1.45}
+#appearance-dialog label:has(input[type=checkbox]){display:flex;align-items:flex-start;gap:10px;margin:12px 0;font-size:12pt;line-height:1.45}
 #appearance-dialog input[type=checkbox]{flex:0 0 22px;width:22px;height:22px;margin:1px 0 0}
-#appearance-dialog p{font-size:16px;line-height:1.5}
-#appearance-dialog legend{font-size:18px;font-weight:700}
+#appearance-dialog p{font-size:12pt;line-height:1.5}
+#appearance-dialog legend{font-size:13.5pt;font-weight:700}
 @media(max-width:600px){
  #game .deal-table .current-stats{display:block}
  #game .deal-table .current-stats .table-tools{width:100%;max-width:100%;margin:0;grid-column:1/-1}
@@ -875,16 +875,16 @@ html:has(#appearance-dialog[open]),body:has(#appearance-dialog[open]){overflow:h
 /* Finished deals replace the live table and keep all navigation in one screen. */
 body.is-finished #game{min-height:calc(100dvh - 80px);display:grid;place-items:center}
 body.is-finished .game-over-banner{position:static;width:min(100%,640px);min-width:0;margin:0;padding:24px;display:flex;flex-direction:column;align-items:stretch;gap:20px;text-align:center}
-body.is-finished .game-over-banner h2{font-size:clamp(18px,5vw,26px);overflow-wrap:anywhere}
+body.is-finished .game-over-banner h2{font-size:clamp(13.5pt,5vw,19.5pt);overflow-wrap:anywhere}
 body.is-finished .game-over-controls{justify-content:center}
 body.is-finished .game-over-controls>*{flex:1 1 140px}
-[data-theme=modern] .action-history-button{font-family:inherit;font-weight:750;font-size:14px;border:1px solid #9ecfff;border-radius:9px;background:#0b3e77;line-height:1.2}
+[data-theme=modern] .action-history-button{font-family:inherit;font-weight:750;font-size:10.5pt;border:1px solid #9ecfff;border-radius:9px;background:#0b3e77;line-height:1.2}
 .history-filters{display:flex;flex-wrap:wrap;gap:12px;margin-block:16px}
-.history-filters label{display:flex;flex:1 1 180px;flex-direction:column;gap:6px;font-size:16px}
+.history-filters label{display:flex;flex:1 1 180px;flex-direction:column;gap:6px;font-size:12pt}
 .history-filters select{width:100%;min-height:44px}
 
 /* Elapsed time belongs with turn status, clear of the hand cards. */
-[data-theme=modern] .deal-actions #elapsed-game-time{position:static;grid-column:1/-1;align-self:center;justify-self:center;flex-shrink:0;margin:4px auto 0;padding:0;font-size:16px;line-height:1.3;max-width:100%}
+[data-theme=modern] .deal-actions #elapsed-game-time{position:static;grid-column:1/-1;align-self:center;justify-self:center;flex-shrink:0;margin:4px auto 0;padding:0;font-size:12pt;line-height:1.3;max-width:100%}
 
 /* Enlarge hand artwork in its original proportions. */
 [data-theme=modern] .has-selection .selected-table-card{aspect-ratio:.69}
@@ -904,7 +904,7 @@ body.is-finished .game-over-controls>*{flex:1 1 140px}
 /* Mobile utility controls retain readable text in two rows. */
 @media(max-width:600px){
  #game .deal-table .current-stats .table-tools{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:4px}
- #game .deal-table .table-tools button{font-size:14px;min-width:0;min-height:44px;padding:4px;line-height:1.2}
+ #game .deal-table .table-tools button{font-size:10.5pt;min-width:0;min-height:44px;padding:4px;line-height:1.2}
 }
 
 /* Modest property previews; short views retain their compact footprint. */
@@ -920,18 +920,18 @@ body.is-finished .game-over-controls>*{flex:1 1 140px}
 [data-theme=modern] .deal-table .opponent{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;gap:0;border-radius:10px;overflow:hidden}
 [data-theme=modern] .opponent .opponent-heading{grid-column:1/-1;grid-row:1;padding:5px 8px}
 [data-theme=modern] .opponent .opponent-count{grid-column:1;grid-row:2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;padding:6px 8px}
-[data-theme=modern] .opponent .opponent-sets{margin:0;font-size:12px}
+[data-theme=modern] .opponent .opponent-sets{margin:0;font-size:9pt}
 [data-theme=modern] .opponent .opponent-bank-preview{grid-column:2;grid-row:2;display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:6px;min-height:44px;padding:6px 8px;white-space:nowrap}
-[data-theme=modern] .opponent .opponent-bank-preview strong{font-size:18px;color:#fff}
-[data-theme=modern] .opponent .opponent-bank-preview>span{font-size:12px;color:#fff}
+[data-theme=modern] .opponent .opponent-bank-preview strong{font-size:13.5pt;color:#fff}
+[data-theme=modern] .opponent .opponent-bank-preview>span{font-size:9pt;color:#fff}
 [data-theme=modern] .opponent .opponent-properties{grid-column:1/-1;grid-row:3;display:flex;flex-direction:column;align-items:stretch;gap:3px;min-height:0;padding:4px 8px 6px;border-top:1px solid #ffffff30}
 [data-theme=modern] .opponent .opponent-properties>.inspect-label{text-align:left}
 [data-theme=modern] .opponent .opponent-groups{min-height:0;padding:2px 0;gap:14px;width:100%}
 [data-theme=modern] .opponent .opponent-groups>.asset-empty{margin:0;min-height:22px}
 #blocked-play{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:#05265e;color:#fff;padding:18px;overflow:auto}
 #blocked-play .wizard-heading{gap:12px;align-items:center}
-#blocked-play h2{font-size:20px;line-height:1.3;margin:0}
-#blocked-play p{color:#fff;font-size:18px;line-height:1.5;overflow-wrap:anywhere}
+#blocked-play h2{font-size:15pt;line-height:1.3;margin:0}
+#blocked-play p{color:#fff;font-size:13.5pt;line-height:1.5;overflow-wrap:anywhere}
 #blocked-play button{min-height:44px;flex-shrink:0}
 
 /* Keep attempted Play available to explain blocked action/property cards. */
@@ -959,14 +959,14 @@ body.is-finished .game-over-controls>*{flex:1 1 140px}
  #game .deal-table{--deal-action-size:36px;--deal-action-symbol:24px}
  #game .deal-table:not(.has-selection) .current-properties:has(.own-groups>.asset-empty){min-height:0;grid-template-rows:auto auto}
  #game .deal-table:not(.has-selection) .own-groups:has(>.asset-empty){min-height:0;flex:0 0 auto}
- #game .deal-table:not(.has-selection) .own-groups>.asset-empty{min-height:0;margin:0;font-size:11px}
+ #game .deal-table:not(.has-selection) .own-groups>.asset-empty{min-height:0;margin:0;font-size:8.25pt}
  #game .deal-table:not(.has-selection) .current-assets:has(.own-groups>.asset-empty){min-height:0}
  #game .deal-table:not(.has-selection) .current-assets{min-height:0}
  html[data-theme=modern] .game-topbar{padding:1px 8px}
  #game .opponents{padding-bottom:0}
  #game .deal-table{row-gap:0}
  #game .deal-table .deal-actions{gap:2px}
- #game .deal-actions #elapsed-game-time{font-size:12px;padding:0;margin:0 auto}
+ #game .deal-actions #elapsed-game-time{font-size:9pt;padding:0;margin:0 auto}
 }
 
 /* Use spare phone height for readable cards and distinct circular actions. */
@@ -992,16 +992,16 @@ body.is-finished .game-over-controls>*{flex:1 1 140px}
 #setup-wizard:focus,#wizard-title:focus{outline:none}
 
 /* Larger deck artwork and independently sized property cards share a footprint. */
-#game .draw-deck .deal-card-back.deck-icon{width:72px;height:104px;padding:6px;font-size:12px}
-#game .draw-deck .deck-icon .card-back-city{flex-basis:44px;height:44px;font-size:38px}
-#game .draw-deck .deck-icon b{font-size:9px}
+#game .draw-deck .deal-card-back.deck-icon{width:72px;height:104px;padding:6px;font-size:9pt}
+#game .draw-deck .deck-icon .card-back-city{flex-basis:44px;height:44px;font-size:28.5pt}
+#game .draw-deck .deck-icon b{font-size:6.75pt}
 #game .current-properties .own-groups:has(.public-mini){flex-shrink:0;min-height:130px}
 @media(max-width:600px){
  #game .deal-table:not(.has-selection).hand-visible .deal-stage{grid-template-columns:76px minmax(0,1fr) 116px;gap:6px}
 }
 @media(min-width:1024px) and (min-height:700px) and (hover:hover) and (pointer:fine){
  #game .draw-deck .deal-card-back.deck-icon{width:88px;height:128px}
- #game .draw-deck .deck-icon .card-back-city{flex-basis:54px;height:54px;font-size:46px}
+ #game .draw-deck .deck-icon .card-back-city{flex-basis:54px;height:54px;font-size:34.5pt}
  #game .current-properties .own-groups:has(.public-mini){min-height:154px}
 }
 
@@ -1018,8 +1018,8 @@ body.is-finished .game-over-controls>*{flex:1 1 140px}
 #game .deal-table .current-assets{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:0;border:1px solid #91c9ff66;border-radius:14px;background:#06316dcc;overflow:hidden;min-height:0;height:auto}
 #game .deal-table .current-assets .current-bank{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:10px;padding:10px 12px;border:0;border-bottom:1px solid #91c9ff44;border-radius:0;background:transparent;min-height:54px;height:auto;overflow:visible}
 #game .current-assets .current-bank .asset-panel-heading{margin:0}
-#game .current-assets .current-bank .bank-balance{font-size:26px;line-height:1.2;margin:0}
-#game .current-assets .current-bank>.asset-count{justify-self:end;font-size:13px}
+#game .current-assets .current-bank .bank-balance{font-size:19.5pt;line-height:1.2;margin:0}
+#game .current-assets .current-bank>.asset-count{justify-self:end;font-size:9.75pt}
 #game .current-assets .current-bank .bank-miniatures{display:none}
 #game .deal-table .current-assets .current-properties{border:0;border-radius:0;background:transparent;padding:10px 12px;gap:8px;min-height:0;overflow:hidden}
 #game .current-assets .current-properties .own-groups{width:100%;overflow-x:auto}
@@ -1028,7 +1028,7 @@ body.is-finished .game-over-controls>*{flex:1 1 140px}
 #game .current-assets .current-bank:hover,#game .current-assets .current-properties:hover{background:#ffffff0a}
 
 /* Every utility button shares typography, spacing, and contrast. */
-#game .table-tools button,#game .table-tools #move,#game .table-tools .action-history-button{display:inline-flex;align-items:center;justify-content:center;gap:0;font-family:inherit;font-size:14px;font-weight:700;line-height:1.3;letter-spacing:normal;min-height:44px;height:auto;padding:8px 6px;color:#fff;background:#063d80;border:1px solid #91c9ff66;border-radius:10px;white-space:normal;overflow-wrap:normal;text-align:center}
+#game .table-tools button,#game .table-tools #move,#game .table-tools .action-history-button{display:inline-flex;align-items:center;justify-content:center;gap:0;font-family:inherit;font-size:10.5pt;font-weight:700;line-height:1.3;letter-spacing:normal;min-height:44px;height:auto;padding:8px 6px;color:#fff;background:#063d80;border:1px solid #91c9ff66;border-radius:10px;white-space:normal;overflow-wrap:normal;text-align:center}
 #game .table-tools button:hover{background:#10549b}
 /* Keep the same action spacing before selection and in the reading view. */
 @media(max-width:600px){
@@ -1039,14 +1039,14 @@ body.is-finished .game-over-controls>*{flex:1 1 140px}
 /* A quiet, readable time badge beneath turn progress. */
 #game .deal-actions #elapsed-game-time{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;max-width:116px;min-height:54px;margin:0;padding:0;border:1px solid #a9d2ff66;border-radius:12px;background:#052b60;color:#fff;box-shadow:none;line-height:1.2}
 #game #elapsed-game-time[hidden]{display:none}
-#elapsed-game-time .elapsed-label{font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.04em;color:#d2e7ff}
-#elapsed-game-time .elapsed-value{font:750 20px/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:#fff}
+#elapsed-game-time .elapsed-label{font:600 8.25pt/1.2 system-ui,sans-serif;letter-spacing:.04em;color:#d2e7ff}
+#elapsed-game-time .elapsed-value{font:750 15pt/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:#fff}
 
 /* Bank follows the Properties heading style, with a quieter inline balance. */
 #game .deal-table .current-assets .current-bank{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;text-align:left}
-#game .current-assets .current-bank .asset-panel-title,#game .current-assets .current-properties .asset-panel-title{font-size:14px;font-weight:700;line-height:1.3}
-#game .current-assets .current-bank .bank-balance{font-size:26px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
-#game .current-assets .current-bank>.asset-count{margin-left:auto;font-size:12px}
+#game .current-assets .current-bank .asset-panel-title,#game .current-assets .current-properties .asset-panel-title{font-size:10.5pt;font-weight:700;line-height:1.3}
+#game .current-assets .current-bank .bank-balance{font-size:19.5pt;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+#game .current-assets .current-bank>.asset-count{margin-left:auto;font-size:9pt}
 #game .current-assets .current-bank>.asset-panel-heading,#game .current-assets .current-bank>.bank-balance{flex:0 0 auto;width:auto;align-self:center}
 
 /* Settings follows the saved table color, including live preset changes. */
@@ -1063,12 +1063,12 @@ html[data-theme=modern] #appearance-dialog :is(fieldset,input:not([type=checkbox
 :is(#property-transfer-dialog,#just-say-no-dialog){width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;overflow:hidden;background:#05265e;color:#fff}
 :is(#property-transfer-dialog,#just-say-no-dialog)[open]{display:flex;flex-direction:column}
 :is(#property-transfer-dialog,#just-say-no-dialog) .wizard-heading{flex-shrink:0;align-items:center;gap:12px;margin:0;padding:16px;border-bottom:1px solid #91c9ff66}
-:is(#property-transfer-dialog,#just-say-no-dialog) h2{flex:1;min-width:0;margin:0;font-size:22px;line-height:1.3;white-space:normal;overflow-wrap:normal}
+:is(#property-transfer-dialog,#just-say-no-dialog) h2{flex:1;min-width:0;margin:0;font-size:16.5pt;line-height:1.3;white-space:normal;overflow-wrap:normal}
 :is(#property-transfer-dialog,#just-say-no-dialog) button{flex-shrink:0;min-height:44px}
 :is(#property-transfer-dialog,#just-say-no-dialog) :is(.property-transfer-body,.action-response-body){min-height:0;overflow-y:auto;padding:16px;overscroll-behavior:contain}
 :is(#property-transfer-dialog,#just-say-no-dialog) section+section{margin-top:20px}
-:is(#property-transfer-dialog,#just-say-no-dialog) h3{margin:0 0 8px;font-size:18px}
-:is(#property-transfer-dialog,#just-say-no-dialog) li,:is(#property-transfer-dialog,#just-say-no-dialog) p{font-size:16px;line-height:1.5;color:#fff;overflow-wrap:anywhere}
+:is(#property-transfer-dialog,#just-say-no-dialog) h3{margin:0 0 8px;font-size:13.5pt}
+:is(#property-transfer-dialog,#just-say-no-dialog) li,:is(#property-transfer-dialog,#just-say-no-dialog) p{font-size:12pt;line-height:1.5;color:#fff;overflow-wrap:anywhere}
 :is(#property-transfer-dialog,#just-say-no-dialog) ul{margin:0;padding-left:24px}
 :is(#property-transfer-dialog,#just-say-no-dialog) li+li{margin-top:8px}
 /* Use the same concise utility labels without wrapping desktop button text. */
@@ -1096,7 +1096,7 @@ html[data-theme=modern] #appearance-dialog :is(fieldset,input:not([type=checkbox
 #table-viewer[data-guide=true] .table-view-heading {
   padding: 6px max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
 }
-#table-viewer[data-guide=true] .table-view-heading h2 { font-size: clamp(18px, 4vw, 24px); }
+#table-viewer[data-guide=true] .table-view-heading h2 { font-size: clamp(13.5pt, 4vw, 18pt); }
 #table-viewer[data-guide=true] #table-view-close { border-radius: 8px; }
 #table-viewer[data-guide=true] .table-view-navigation {
   grid-row: 2;
@@ -1108,7 +1108,7 @@ html[data-theme=modern] #appearance-dialog :is(fieldset,input:not([type=checkbox
   grid-template-columns: auto minmax(0, 340px);
   gap: 10px;
 }
-#table-viewer[data-guide=true] .table-view-selector label { color: #f0f6ff; font-size: 15px; }
+#table-viewer[data-guide=true] .table-view-selector label { color: #f0f6ff; font-size: 11.25pt; }
 #table-viewer[data-guide=true] .table-view-selector::after {
   content: "";
   grid-area: 1 / 2;
@@ -1130,7 +1130,7 @@ html[data-theme=modern] #appearance-dialog :is(fieldset,input:not([type=checkbox
   border-radius: 8px;
   background: #0b336c;
   color: #fff;
-  font-size: 16px;
+  font-size: 12pt;
 }
 [data-theme=modern] #table-viewer[data-guide=true] .table-view-body {
   display: grid !important;
@@ -1153,7 +1153,7 @@ html[data-theme=modern] #appearance-dialog :is(fieldset,input:not([type=checkbox
   max-width: 68ch;
   margin-inline: auto;
   color: #f2f6ff;
-  font-size: clamp(16px, 2vw, 18px);
+  font-size: clamp(12pt, 2vw, 13.5pt);
   line-height: 1.6;
   text-align: left;
   overflow-wrap: anywhere;
@@ -1163,9 +1163,9 @@ html[data-theme=modern] #appearance-dialog :is(fieldset,input:not([type=checkbox
   margin: 0 0 8px;
   line-height: 1.25;
 }
-#table-viewer .guide-rules h2 { font-size: clamp(24px, 4.5vw, 32px); }
-#table-viewer .guide-rules h3 { font-size: clamp(19px, 3.5vw, 23px); }
-#table-viewer .guide-rules h4 { font-size: clamp(17px, 3vw, 20px); }
+#table-viewer .guide-rules h2 { font-size: clamp(18pt, 4.5vw, 24pt); }
+#table-viewer .guide-rules h3 { font-size: clamp(14.25pt, 3.5vw, 17.25pt); }
+#table-viewer .guide-rules h4 { font-size: clamp(12.75pt, 3vw, 15pt); }
 #table-viewer .guide-rules :is(p, li) { color: inherit; font: inherit; margin: 0 0 .55em; }
 #table-viewer .guide-rules ul { padding-inline: 1.35em 0; }
 #table-viewer .guide-rules section { padding: 14px 0; }
@@ -1193,6 +1193,6 @@ html[data-theme=modern] #appearance-dialog :is(fieldset,input:not([type=checkbox
 #table-viewer .guide-rules ::selection { background: #bee4ff; color: #062357; }
 
 body.is-finished .game-over-controls > :is(button, a) {
-  font-size: 16px;
+  font-size: 12pt;
   font-weight: 750;
 }

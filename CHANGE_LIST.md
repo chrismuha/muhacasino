@@ -6,8 +6,10 @@
 
 - Added Growing Penny Wild exclusively to Pretty Penny. On eligible paid and free reel spins, a natural Penny Wild can grow across all five cells of one random row for the current result. The saved trigger setting defaults to 3% and can be adjusted or disabled. Active paylines pay from the expanded grid; existing line awards never decrease, special-symbol rows and jackpot displays are protected, and growth increases effective returns beyond Regular Win Odds.
 - Advanced all four slots to v1.5. Press Spin to start and Stop to reveal the current result early.
+- Choose a wager and a mine count, then uncover gems and cash out in simulated credits.
 - Low hands refill to at least five cards when drawing at the start of a turn or with Pass Go, drawing the usual two when that already reaches five. Empty hands draw five, and seven remains the end-of-turn limit. Automatic dealing adds the cards immediately; manual dealing requires one deck tap per owed card. This minimum-five refill is a house rule; standard rules draw two unless the hand is empty.
 - Multicolor Wilds now have a 15M cash value in new and saved deals. They can be banked for one play, used for payments, or played in any color, including completing a set together.
+- Resume your saved round and balance after leaving the game.
 - Reveal Winnings is available in every slot. It shows each result immediately and resolves bonuses automatically using existing odds and awards.
 
 ### Help and support
@@ -22,6 +24,7 @@
 ### Interface and accessibility
 
 - All card previews use the same artwork and proportions as the hand, including dotted rent rows and both halves of two-color wilds. This applies to enlarged hand cards, drawn cards, Bank, Properties, the discard pile, and the card catalog.
+- Brighten the latest pick, dim earlier picks, and keep every unopened tile colored and blank.
 - Centered game titles and version labels in the casino header and moved Help below the title on narrower screens.
 - Consolidated Monopoly Deal's completed changes under v1.6.0, the next version after v1.5.0, while preserving older release history.
 - Dark Blue is now the default table background. Choose the original, brighter Blue in the Settings controls.
@@ -42,6 +45,7 @@
 - Property rent rows use evenly spaced round dots with consistent proportions in thumbnails, hand cards, and center previews, matching the enlarged card artwork.
 - Redesigned New game with aligned headers, consistent field sizes, a visible step indicator, and a fixed navigation row across Players, Names, and Review. Only the form content scrolls above the keyboard, without shrinking labels or hiding instructions. Switching opponent modes keeps Players in place and clears generated computer names from human seats.
 - Redesigned the Comfortable table colors panel with a fully contained heading, a responsive swatch grid, and a clear selected-color indicator. Dialogs dim the selected background across the game canvas without adding a blue tint.
+- Redesigned the featured panel and library card for Monopoly Deal with brighter red titles over dark backgrounds.
 - Reduced the casino header arrows to compact artwork while preserving their existing navigation controls and touch targets.
 - Reveal Winnings keeps the result panel and text positions steady across losses, wins, and free-spin awards.
 - Settings descriptions are centered and padded, and multiline win messages scroll with the phone reel area.

@@ -306,6 +306,7 @@ a { color: inherit; text-decoration: none; }
 .card-money .card-visual { background: radial-gradient(circle at 50% 35%, #9d721b, #162815 68%); }
 .card-neon .card-visual { background: radial-gradient(circle at 50% 35%, #d21db3, #28114e 68%); }
 .card-penny .card-visual { background: radial-gradient(circle at 50% 35%, #cf874d, #512714 68%); }
+.card-vault .card-visual { background: radial-gradient(circle at 50% 30%, #387c68, #1b433a 55%, #0c2424 85%); }
 .card-treasure .card-visual { background: radial-gradient(circle at 50% 35%, #3bd47c, #0d5033 55%, #06271a 82%); }
 .card-bingo .card-visual { background: radial-gradient(circle at 50% 35%, #42bf77, #123c27 68%); }
 .card-sorry .card-visual { background: radial-gradient(circle at 50% 35%, #f25555, #51151d 68%); }
@@ -314,6 +315,7 @@ a { color: inherit; text-decoration: none; }
 .mini-reels { z-index: 1; padding: 22px 24px; border: 6px solid rgba(255,255,255,.5); border-radius: 17px; background: #fff8de; color: #171717; box-shadow: 0 20px 50px rgba(0,0,0,.38); font-size: 21.6pt; font-weight: 1000; letter-spacing: .08em; transform: rotate(-3deg); }
 .card-neon .mini-reels { border-color: #fe55e9; background: #171027; color: #63edff; box-shadow: 0 0 28px #e92ad7; }
 .card-penny .mini-reels { border-color: #d9955d; background: #fff1dc; color: #8b451f; }
+.card-vault .mini-reels { border-color: #e6ae7e; background: #cfe8da; color: #225a49; }
 .card-treasure .mini-reels { border-color: #f0c84f; background: #fff8cf; color: #17663c; }
 .card-bingo .mini-reels { border-color: #a9eac4; background: #f1fff6; color: #197844; letter-spacing: .16em; }
 .card-sorry .mini-reels { border-color: #ffd0d0; background: #fff6ef; color: #c9252d; }
@@ -908,7 +910,7 @@ footer { display: flex; width: min(1280px, calc(100% - 48px)); align-items: cent
   color: #dce6fa;
   background: rgba(255,255,255,.055);
   box-shadow: inset 0 1px rgba(255,255,255,.06);
-  font: 1000 16px/1 system-ui, sans-serif;
+  font: 1000 12pt/1 system-ui, sans-serif;
   cursor: pointer;
 }
 
@@ -1015,24 +1017,67 @@ body.game-open .game-view.toolbar-collapsed .game-load-state { inset-block-start
 html { scrollbar-gutter: auto; }
 #launcher { width: 100%; margin-inline: auto; }
 
-.card-deal{container-type:inline-size}
-.card-deal .card-visual { background: linear-gradient(140deg, #164c3c, #0b211e); color: #eed18c; }
+.card-deal, .deal-slide { --deal-title-red: #ff8e88; }
 
-/* Monopoly Deal artwork is shared by static and dynamically created cards. */
-.card-deal .card-visual{background:linear-gradient(0deg,#071e19ed 0%,transparent 65%),url('games/monopoly-deal/assets/cover.jpg') center / contain no-repeat #0b211e}
-.card-deal .card-details strong{color:#ff5752}
-.card-deal .mini-reels,.card-deal .card-visual i{display:none}
-.card-deal .card-visual::after{content:'MONOPOLY\A DEAL';white-space:pre;position:absolute;top:6%;left:6%;padding:clamp(4px,2cqw,8px) clamp(5px,3cqw,12px);border-radius:7px;background:#c73630;color:#fff;font-size:clamp(6px,6cqw,20px);font-weight:950;line-height:1.05;letter-spacing:clamp(.3px,.3cqw,1px);box-shadow:0 4px 18px #0006;transform:rotate(-4deg)}
-.card-deal .new-game-badge{top:8px;right:8px;padding:3px 4px;font-size:clamp(7px,3cqw,11px)}
-.deal-slide{background:#09251d}
-.deal-slide .hero-content{position:relative;z-index:2}
-.deal-slide .hero-content h1 em{color:#ff5752}
-.deal-slide .deal-art{position:absolute;inset:0;width:100%;height:100%;max-width:none;transform:none;background:linear-gradient(90deg,#09251d 0%,#09251de8 30%,#09251d10 70%),url('games/monopoly-deal/assets/cover.jpg') right center / auto 100% no-repeat;pointer-events:none}
-@media(max-width:700px){.deal-slide .deal-art{background:linear-gradient(0deg,#09251df5 0%,#09251dc9 40%,#09251d44 100%),url('games/monopoly-deal/assets/cover.jpg') center top / cover no-repeat;opacity:1}.deal-slide .hero-content{text-shadow:0 2px 8px #0008}}
+.card-deal {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  border-color: #3e6758;
+  background: #10241e;
+}
 
-.new-game-badge{position:absolute;z-index:3;top:16px;right:16px;padding:5px 9px;border-radius:20px;background:#ffe297;color:#173f31;font-size:11px;font-weight:900;letter-spacing:1px;box-shadow:0 3px 12px #0005}
-/* Cover art fills the entire featured section at every aspect ratio. */
-.deal-slide .deal-art{background-size:cover;background-position:center;background-repeat:no-repeat}
+.card-deal .card-visual {
+  position: relative;
+  min-height: 95px;
+  background:
+    center / contain no-repeat url('games/monopoly-deal/assets/cover.jpg'),
+    radial-gradient(ellipse at center, #34654e, #152e26 75%);
+}
+
+.card-deal .mini-reels, .card-deal .card-visual i { display: none; }
+
+.card-deal .card-details {
+  position: relative;
+  padding: 15px 64px 17px 19px;
+  border-top: 1px solid #3e6758;
+  background: #10241e;
+}
+
+.card-deal .card-details strong {
+  min-height: 0;
+  color: var(--deal-title-red);
+}
+
+.deal-slide { background: #10241e; }
+.deal-slide .hero-content h1 em { color: var(--deal-title-red); background: none; }
+
+.deal-slide .deal-art {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  opacity: 1;
+  transform: none;
+  background:
+    linear-gradient(90deg, #10241e 0 34%, #10241ef7 44%, #10241e12 74%),
+    url('games/monopoly-deal/assets/cover.jpg') center / cover no-repeat;
+}
+
+@media (max-width: 700px) {
+  .deal-slide .deal-art {
+    background:
+      linear-gradient(90deg, #10241efa, #10241ed4 62%, #10241e70),
+      url('games/monopoly-deal/assets/cover.jpg') 62% center / cover no-repeat;
+  }
+}
+
+@media (max-width: 620px) {
+  .card-deal .card-details { padding: 7px 7px 9px; }
+  .game-card.card-deal .card-details small { font-size: clamp(8pt, 2.45vw, 9pt); }
+  .card-deal .card-play { top: 7px; bottom: auto; }
+}
+
+.new-game-badge{position:absolute;z-index:3;top:16px;right:16px;padding:5px 9px;border-radius:20px;background:#ffe297;color:#173f31;font-size:8.25pt;font-weight:900;letter-spacing:1px;box-shadow:0 3px 12px #0005}
 
 /* Equal side tracks keep the title centered regardless of the game controls. */
 #gameView:not(.toolbar-collapsed) { --casino-toolbar-height: 68px; }
@@ -1058,7 +1103,7 @@ html { scrollbar-gutter: auto; }
 }
 #gameView .game-identity > #currentGame {
   width: 100%;
-  font-size: clamp(20px, 2.8vw, 28px);
+  font-size: clamp(15pt, 2.8vw, 21pt);
   font-weight: 900;
   line-height: 1.15;
   text-align: center;
@@ -1068,7 +1113,7 @@ html { scrollbar-gutter: auto; }
 }
 #gameView .game-identity > .game-version {
   width: auto;
-  font-size: 12px;
+  font-size: 9pt;
   line-height: 1.1;
   text-align: center;
   overflow: visible;
@@ -1127,7 +1172,7 @@ html { scrollbar-gutter: auto; }
     justify-content: center;
   }
   #gameView .back-button b { display: none; }
-  #gameView .game-identity > #currentGame { font-size: clamp(20px, 3vw, 26px); }
+  #gameView .game-identity > #currentGame { font-size: clamp(15pt, 3vw, 19.5pt); }
   .game-toolbar-actions {
     grid-area: 2 / 1 / auto / -1;
     justify-self: center;
@@ -1135,14 +1180,14 @@ html { scrollbar-gutter: auto; }
     margin: 0;
   }
   #gameView .slot-mode-toolbar { flex-direction: row; width: auto; min-height: 44px; padding: 5px 12px; gap: 10px; }
-  #gameView .slot-mode-toolbar span { min-width: auto; width: auto; font-size: 12px; }
+  #gameView .slot-mode-toolbar span { min-width: auto; width: auto; font-size: 9pt; }
 }
 /* Compact arrow artwork inside the shared touch target. */
-#gameView .back-button>span{display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;line-height:1;-webkit-text-stroke:0}
+#gameView .back-button>span{display:inline-flex;align-items:center;justify-content:center;font-size:15pt;font-weight:600;line-height:1;-webkit-text-stroke:0}
 #gameView .back-button{min-height:44px}
 /* Keep the selected Planet Hall 2 name fully visible. */
-#gameView #bingoThemeSelect{box-sizing:border-box;width:190px;min-width:190px;max-width:190px;font-size:16px;padding-inline:12px 32px;text-overflow:clip}
-@media(max-width:600px){#gameView #bingoThemeSelect{width:170px;min-width:170px;max-width:170px;font-size:15px;padding-inline:10px 28px}}
+#gameView #bingoThemeSelect{box-sizing:border-box;width:190px;min-width:190px;max-width:190px;font-size:12pt;padding-inline:12px 32px;text-overflow:clip}
+@media(max-width:600px){#gameView #bingoThemeSelect{width:170px;min-width:170px;max-width:170px;font-size:11.25pt;padding-inline:10px 28px}}
 
 @media (max-width: 400px) {
   .game-toolbar-actions { gap: 8px; }
@@ -1153,12 +1198,12 @@ html { scrollbar-gutter: auto; }
     min-width: 130px;
     max-width: 130px;
     padding-inline: 8px 18px;
-    font-size: 14px;
+    font-size: 10.5pt;
   }
 }
 
 @media(max-width:760px){
- .topbar .nav-links{text-align:center;font-size:18px;gap:4px;}
+ .topbar .nav-links{text-align:center;font-size:13.5pt;gap:4px;}
  .topbar .nav-links a{display:flex;justify-content:center;align-items:center;min-height:52px;padding:12px 16px;}
 }
 

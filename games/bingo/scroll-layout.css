@@ -66,10 +66,10 @@ html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-pattern-copy
  min-width:0!important;width:auto!important;height:auto!important;overflow:visible!important;
 }
 html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-pattern-copy .footer-pattern strong{
- display:block!important;font-size:28px!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:normal!important;
+ display:block!important;font-size:21pt!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:normal!important;
 }
 html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-pattern-copy .footer-pattern small{
- display:block!important;font-size:20px!important;line-height:1.45!important;white-space:normal!important;overflow:visible!important;
+ display:block!important;font-size:15pt!important;line-height:1.45!important;white-space:normal!important;overflow:visible!important;
 }
 html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-pattern-box>.planet-pattern-legend{
  grid-column:1!important;grid-row:2!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:10px 18px!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;
@@ -91,12 +91,12 @@ html:is([data-bingo-theme="classic"],[data-bingo-theme="current"]):not(.native-p
  width:120px!important;height:120px!important;min-width:120px!important;min-height:120px!important;position:static!important;
 }
 html:is([data-bingo-theme="classic"],[data-bingo-theme="current"]):not(.native-pattern-collapsed) body #app .app-footer .footer-pattern>div:not(.pattern-preview){min-width:0!important;overflow:visible!important}
-html:is([data-bingo-theme="classic"],[data-bingo-theme="current"]):not(.native-pattern-collapsed) body #app .app-footer .footer-pattern strong{font-size:28px!important;line-height:1.2!important;white-space:normal!important}
-html:is([data-bingo-theme="classic"],[data-bingo-theme="current"]):not(.native-pattern-collapsed) body #app .app-footer .footer-pattern small{font-size:20px!important;line-height:1.45!important;white-space:normal!important}
+html:is([data-bingo-theme="classic"],[data-bingo-theme="current"]):not(.native-pattern-collapsed) body #app .app-footer .footer-pattern strong{font-size:21pt!important;line-height:1.2!important;white-space:normal!important}
+html:is([data-bingo-theme="classic"],[data-bingo-theme="current"]):not(.native-pattern-collapsed) body #app .app-footer .footer-pattern small{font-size:15pt!important;line-height:1.45!important;white-space:normal!important}
 @media(max-width:600px){
  html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-pattern-copy>.footer-pattern{grid-template-columns:100px minmax(0,1fr)!important;gap:12px!important}
  html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-pattern-copy .pattern-preview{width:100px!important;height:100px!important;min-height:100px!important;max-height:100px!important}
- html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-pattern-copy .footer-pattern strong{font-size:24px!important}
+ html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-pattern-copy .footer-pattern strong{font-size:18pt!important}
  html[data-bingo-theme="planet"] body>main.planet-hall-shell:not(.planet-footer-collapsed)>.planet-status-bar{grid-template-columns:minmax(0,1fr)!important;padding-inline:12px!important}
  html[data-bingo-theme="planet"] body>main.planet-hall-shell:not(.planet-footer-collapsed)>.planet-status-bar>.planet-current-ball{grid-column:1!important;grid-row:2!important}
  html[data-bingo-theme="planet"] body>main.planet-hall-shell:not(.planet-footer-collapsed)>.planet-status-bar>.planet-footer-controls{grid-column:1!important;grid-row:3!important;justify-self:center!important;width:100%!important}
@@ -146,7 +146,7 @@ html[data-bingo-theme="planet"] body>main.planet-hall-shell:not(.planet-footer-c
 /* Compact footer groups, without the old free-floating placeholder decoration. */
 html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-current-ball.has-placeholder::before{content:none!important;display:none!important}
 html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-current-ball>small.is-placeholder{
- position:static!important;inset:auto!important;transform:none!important;display:block!important;width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:transparent!important;font-size:24px!important;line-height:1!important;
+ position:static!important;inset:auto!important;transform:none!important;display:block!important;width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:transparent!important;font-size:18pt!important;line-height:1!important;
 }
 html[data-bingo-theme="planet"] body>main.planet-hall-shell:not(.planet-footer-collapsed)>.planet-status-bar{
  gap:12px!important;padding:34px 12px 12px!important;
@@ -168,8 +168,8 @@ html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-pattern-box>
 @media(min-width:700px) and (max-width:1099px){
  html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-pattern-copy>.footer-pattern{grid-template-columns:100px minmax(0,1fr)!important;gap:12px!important}
  html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-pattern-copy>.footer-pattern>.pattern-preview{min-width:100px!important;max-width:100px!important;width:100px!important;min-height:100px!important;max-height:100px!important;height:100px!important}
- html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-pattern-copy .footer-pattern strong{font-size:24px!important}
- html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-pattern-box>.planet-pattern-legend>.planet-legend-item .planet-legend-label{font-size:16px!important}
+ html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-pattern-copy .footer-pattern strong{font-size:18pt!important}
+ html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-pattern-box>.planet-pattern-legend>.planet-legend-item .planet-legend-label{font-size:12pt!important}
 }
 @media(max-width:600px){
  html[data-bingo-theme="planet"] body>main.planet-hall-shell:not(.planet-footer-collapsed)>.planet-status-bar{grid-template-columns:70px minmax(0,1fr)!important;grid-template-rows:max-content max-content!important;gap:12px!important}
@@ -194,10 +194,10 @@ html[data-bingo-theme="planet"] body>main.planet-hall-shell:not(.planet-footer-c
  display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;align-content:center!important;justify-items:center!important;align-self:center!important;justify-self:center!important;gap:2px!important;box-sizing:border-box!important;width:80px!important;height:80px!important;min-width:80px!important;min-height:80px!important;padding:7px!important;text-align:center!important;
 }
 html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-current-ball>small{
- position:static!important;inset:auto!important;transform:none!important;margin:0!important;padding:0!important;width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;font-size:16px!important;line-height:1!important;text-align:center!important;background:transparent!important;
+ position:static!important;inset:auto!important;transform:none!important;margin:0!important;padding:0!important;width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;font-size:12pt!important;line-height:1!important;text-align:center!important;background:transparent!important;
 }
-html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-current-ball>strong{display:block!important;width:100%!important;margin:0!important;font-size:28px!important;line-height:1!important;text-align:center!important}
-@media(max-width:600px){html[data-bingo-theme="planet"] body>main.planet-hall-shell:not(.planet-footer-collapsed)>.planet-status-bar>.planet-current-ball{width:64px!important;height:64px!important;min-width:64px!important;min-height:64px!important;padding:4px!important}html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-current-ball>small{font-size:14px!important}html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-current-ball>strong{font-size:22px!important}}
+html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-current-ball>strong{display:block!important;width:100%!important;margin:0!important;font-size:21pt!important;line-height:1!important;text-align:center!important}
+@media(max-width:600px){html[data-bingo-theme="planet"] body>main.planet-hall-shell:not(.planet-footer-collapsed)>.planet-status-bar>.planet-current-ball{width:64px!important;height:64px!important;min-width:64px!important;min-height:64px!important;padding:4px!important}html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-current-ball>small{font-size:10.5pt!important}html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-current-ball>strong{font-size:16.5pt!important}}
 /* Keep the footer docked in each theme without clipping its contents on short screens. */
 html:is([data-bingo-theme="classic"],[data-bingo-theme="current"]) body #app>.app-shell:has(>.game-layout)>.app-footer{
  position:sticky!important;bottom:0!important;z-index:40!important;
@@ -232,19 +232,19 @@ html:is([data-bingo-theme="classic"],[data-bingo-theme="current"]):not(.native-p
  grid-column:1!important;grid-row:1 / span 4!important;align-self:center!important;flex:none!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;
 }
 html:is([data-bingo-theme="classic"],[data-bingo-theme="current"]):not(.native-pattern-collapsed) body #app>.app-shell:has(>.game-layout)>.app-footer>span{
- grid-column:3!important;display:flex!important;align-items:center!important;justify-self:start!important;width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;padding:0!important;margin:0!important;gap:8px!important;font-size:18px!important;line-height:1.3!important;
+ grid-column:3!important;display:flex!important;align-items:center!important;justify-self:start!important;width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;padding:0!important;margin:0!important;gap:8px!important;font-size:13.5pt!important;line-height:1.3!important;
 }
 html:is([data-bingo-theme="classic"],[data-bingo-theme="current"]):not(.native-pattern-collapsed) body #app>.app-shell:has(>.game-layout)>.app-footer>span:nth-of-type(1){grid-row:1!important}
 html:is([data-bingo-theme="classic"],[data-bingo-theme="current"]):not(.native-pattern-collapsed) body #app>.app-shell:has(>.game-layout)>.app-footer>span:nth-of-type(2){grid-row:2!important}
 html:is([data-bingo-theme="classic"],[data-bingo-theme="current"]):not(.native-pattern-collapsed) body #app>.app-shell:has(>.game-layout)>.app-footer>span:nth-of-type(3){grid-row:3!important}
 html:is([data-bingo-theme="classic"],[data-bingo-theme="current"]):not(.native-pattern-collapsed) body #app>.app-shell:has(>.game-layout)>.app-footer>small{
- grid-column:3!important;grid-row:4!important;justify-self:start!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;font-size:16px!important;line-height:1.3!important;
+ grid-column:3!important;grid-row:4!important;justify-self:start!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;font-size:12pt!important;line-height:1.3!important;
 }
 html:is([data-bingo-theme="classic"],[data-bingo-theme="current"]) body>.native-footer-ball{
  position:fixed;left:50%;transform:translateX(-50%);z-index:41;display:grid;grid-template-rows:auto auto;align-content:center;justify-items:center;box-sizing:border-box;width:80px;height:80px;gap:2px;border:6px solid #b72825;border-radius:50%;background:#fff8e5;box-shadow:0 3px 12px #0004;color:#14213a;text-align:center;pointer-events:none;
 }
 body>.native-footer-ball[hidden]{display:none!important}
-.native-footer-ball .native-footer-letter{font-size:16px;line-height:1}.native-footer-ball>strong{font-size:28px;line-height:1}
+.native-footer-ball .native-footer-letter{font-size:12pt;line-height:1}.native-footer-ball>strong{font-size:21pt;line-height:1}
 @media(max-width:699px){
  html:is([data-bingo-theme="classic"],[data-bingo-theme="current"]):not(.native-pattern-collapsed) body #app>.app-shell:has(>.game-layout)>.app-footer{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:max-content 80px repeat(4,max-content)!important;gap:8px!important;padding-inline:12px!important}
  html:is([data-bingo-theme="classic"],[data-bingo-theme="current"]):not(.native-pattern-collapsed) body #app>.app-shell:has(>.game-layout)>.app-footer>.footer-pattern{grid-column:1!important;grid-row:1!important}
@@ -273,20 +273,20 @@ html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-idle-flashbo
 html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-idle-number-board{
  height:100%!important;min-height:0!important;max-height:100%!important;grid-template-columns:repeat(15,minmax(0,1fr))!important;grid-template-rows:repeat(5,minmax(0,1fr))!important;overflow:hidden!important;container-type:size;
 }
-html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-idle-number-board>span{font-size:clamp(8px,min(4cqw,12cqh),30px)!important;line-height:1!important;overflow:hidden!important}
+html[data-bingo-theme="planet"] body>main.planet-hall-shell .planet-idle-number-board>span{font-size:clamp(6pt,min(4cqw,12cqh),22.5pt)!important;line-height:1!important;overflow:hidden!important}
 .view-flashboard-panel:not([hidden]){box-sizing:border-box!important;min-height:0!important;height:100%!important;max-height:100dvh!important;overflow:hidden!important;grid-template-rows:auto minmax(0,1fr) auto!important}
 .view-flashboard-grid{
  box-sizing:border-box!important;min-width:0!important;min-height:0!important;overflow:hidden!important;grid-template-columns:repeat(15,minmax(0,1fr))!important;grid-template-rows:repeat(5,minmax(0,1fr))!important;gap:clamp(2px,.4vw,7px)!important;padding:clamp(4px,1vw,18px)!important;container-type:size;
 }
-.view-flashboard-grid>span{min-width:0!important;min-height:0!important;font-size:clamp(8px,min(4cqw,12cqh),32px)!important;line-height:1!important;overflow:hidden!important}
+.view-flashboard-grid>span{min-width:0!important;min-height:0!important;font-size:clamp(6pt,min(4cqw,12cqh),24pt)!important;line-height:1!important;overflow:hidden!important}
 @media(max-width:600px) and (min-height:500px){
  .view-flashboard-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(15,minmax(0,1fr))!important}
- .view-flashboard-grid>span{font-size:clamp(8px,min(8cqw,4cqh),28px)!important}
+ .view-flashboard-grid>span{font-size:clamp(6pt,min(8cqw,4cqh),21pt)!important}
 }
 .other-theme-waiting-flashboard{grid-template-rows:minmax(0,30%) minmax(0,1fr)!important;overflow:hidden!important}
 .other-theme-waiting-flashboard>header{min-height:0!important;overflow:hidden!important}
 .other-theme-number-board{height:100%!important;min-height:0!important;overflow:hidden!important;container-type:size}
-.other-theme-number-board>span{font-size:clamp(8px,min(4cqw,12cqh),30px)!important;line-height:1!important;overflow:hidden!important}
+.other-theme-number-board>span{font-size:clamp(6pt,min(4cqw,12cqh),22.5pt)!important;line-height:1!important;overflow:hidden!important}
 
 /* Footer arrows show the direction of the next action. */
 html[data-bingo-theme] body :is(#app,main.planet-hall-shell) :is(.planet-footer-collapse,.native-pattern-collapse)[aria-expanded="true"]>span{

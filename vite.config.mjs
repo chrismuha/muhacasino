@@ -5,6 +5,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        mineVault: resolve(import.meta.dirname, "games/mine-vault/index.html"),
         monopolyDeal: resolve(import.meta.dirname, "games/monopoly-deal/index.html"),
         gameGuides: resolve(import.meta.dirname, "game-guides.html"),
         home: resolve(import.meta.dirname, "index.html"),

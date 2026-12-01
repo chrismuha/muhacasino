@@ -6,5 +6,5 @@
     </linearGradient>
   </defs>
   <circle cx="96" cy="96" r="94" fill="url(#background)"/>
-  <text x="96" y="137" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="112" font-weight="900" text-anchor="middle">M</text>
+  <text x="96" y="137" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="84pt" font-weight="900" text-anchor="middle">M</text>
 </svg>

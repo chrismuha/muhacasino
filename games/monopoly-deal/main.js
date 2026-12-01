@@ -309,10 +309,13 @@ function fitResponsiveLabels() {
   labelMeasureCanvas ||= document.createElement('canvas');
   const ctx=labelMeasureCanvas.getContext('2d');
   if(!ctx)continue;
-  ctx.font=`${style.fontWeight} ${base}px ${style.fontFamily}`;
+  ctx.font=`${style.fontWeight} ${base * 0.75}pt ${style.fontFamily}`;
   const width=ctx.measureText(node.textContent).width;
   const minimum=Math.min(base,node.matches('.opponent h3')?10:14);
-  if(width>available)node.style.fontSize=`${Math.max(minimum,Math.min(base,base*available/width-.2))}px`;
+  if (width > available) {
+   const fittedPixels = Math.max(minimum, Math.min(base, base * available / width - .2));
+   node.style.fontSize = `${fittedPixels * 0.75}pt`;
+  }
   if(node.scrollWidth>node.clientWidth+1){node.tabIndex=0;node.title=node.textContent;node.dataset.scrollLabel='true';}
   else if(node.dataset.scrollLabel){node.removeAttribute('tabindex');node.removeAttribute('title');delete node.dataset.scrollLabel;}
  }

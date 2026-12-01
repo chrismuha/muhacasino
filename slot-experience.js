@@ -1534,15 +1534,15 @@
           .cabinet-live-stats { position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
           .cabinet-live-stat { min-width:0; padding:20px 12px; border:2px solid var(--slot-cabinet-accent); border-radius:14px; color:var(--slot-cabinet-text); background:color-mix(in srgb,var(--slot-cabinet-card) 88%,transparent); text-align:center; }
           .cabinet-live-stat span,.cabinet-live-stat strong { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-          .cabinet-live-stat span { color:var(--slot-cabinet-accent); font-size:max(12px,calc(var(--cabinet-width)*.014)); text-transform:uppercase; }
-          .cabinet-live-stat strong { margin-top:8px; font-size:max(18px,calc(var(--cabinet-width)*.026)); }
+          .cabinet-live-stat span { color:var(--slot-cabinet-accent); font-size:max(9pt,calc(var(--cabinet-width)*.014)); text-transform:uppercase; }
+          .cabinet-live-stat strong { margin-top:8px; font-size:max(13.5pt,calc(var(--cabinet-width)*.026)); }
           .cabinet-live-stat.is-game-status strong { overflow:visible; text-overflow:clip; white-space:normal; overflow-wrap:anywhere; line-height:1.15; }
           .cabinet-buttons .cabinet-game-action { border-color:var(--slot-cabinet-accent2); background:var(--slot-cabinet-card); color:var(--slot-cabinet-text); }
           .cabinet-live-prizes { position:relative; display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; }
           .cabinet-live-prize { min-width:0; padding:10px 8px; border:2px solid var(--slot-cabinet-accent2); border-radius:12px; background:color-mix(in srgb,var(--slot-cabinet-card) 92%,transparent); text-align:center; }
           .cabinet-live-prize span,.cabinet-live-prize strong { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-          .cabinet-live-prize span { color:var(--slot-cabinet-accent); font-size:max(10px,calc(var(--cabinet-width)*.011)); font-weight:900; text-transform:uppercase; }
-          .cabinet-live-prize strong { margin-top:4px; color:var(--slot-cabinet-text); font-size:max(15px,calc(var(--cabinet-width)*.019)); }
+          .cabinet-live-prize span { color:var(--slot-cabinet-accent); font-size:max(7.5pt,calc(var(--cabinet-width)*.011)); font-weight:900; text-transform:uppercase; }
+          .cabinet-live-prize strong { margin-top:4px; color:var(--slot-cabinet-text); font-size:max(11.25pt,calc(var(--cabinet-width)*.019)); }
         `;
 
         const setTheme = () => {

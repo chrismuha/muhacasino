@@ -45,6 +45,17 @@ const games = {
     icon: "🏆",
     categories: ["feature", "jackpot"],
   },
+  "mine-vault": {
+    title: "Mine Vault",
+    version: "v1.0",
+    subtitle: "Gem Wager Game",
+    isNew: true,
+    path: "games/mine-vault/index.html",
+    className: "card-vault",
+    reels: "◆ ◆ ◆",
+    icon: "◆",
+    categories: ["feature"],
+  },
   bingo: {
     title: "Muha Bingo",
     version: "v1.2.1",

@@ -9374,7 +9374,7 @@ html[data-bingo-theme="planet"] body #app .app-shell .dealer-layout > .dealer-he
   border-radius: 8px;
   color: #fff;
   background: #247f22;
-  font: 800 1rem/1 inherit;
+  font: 800 12pt/1 inherit;
   cursor: pointer;
 }
 
@@ -9549,7 +9549,7 @@ html[data-bingo-theme="planet"] #app .app-shell.theme-light .bingo-schedule-form
   border-radius: 8px;
   color: #fff;
   background: #9a5b08;
-  font: 800 1rem/1 inherit;
+  font: 800 12pt/1 inherit;
   cursor: pointer;
 }
 

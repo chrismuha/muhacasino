@@ -46,10 +46,10 @@ body.game-open #gameView.toolbar-collapsed { --casino-toolbar-height:28px; }
 @media (max-width: 600px) { :root { --casino-toolbar-height: 68px; } }
 @media (max-height: 500px) {
   #launcher .topbar { height: 64px; }
-  #launcher .brand { font-size: 16px; }
+  #launcher .brand { font-size: 12pt; }
   #launcher .hero-content { padding-top: 20px; }
   body.game-open #gameView .game-toolbar { max-height: var(--casino-toolbar-height); overflow-y: auto; }
-  body.game-open #gameView #currentGame { font-size: clamp(14px, 3vw, 20px); line-height: 1.1; }
+  body.game-open #gameView #currentGame { font-size: clamp(10.5pt, 3vw, 15pt); line-height: 1.1; }
 }
 /* Direct slot URLs also reserve space; hosted games use their parent's safe rectangle. */
 html.casino-standalone-slot body {
@@ -62,12 +62,12 @@ html.casino-standalone-slot body {
 
 .toolbar-deal-controls[hidden]{display:none}
 .toolbar-deal-controls{display:flex;gap:8px;align-items:center;justify-content:flex-end;min-width:0}
-.toolbar-deal-controls button{min-height:44px;padding:8px 12px;border:1px solid #7283a4;border-radius:8px;background:#17233b;color:#fff;font:700 14px/1.2 system-ui;white-space:nowrap;cursor:pointer}
+.toolbar-deal-controls button{min-height:44px;padding:8px 12px;border:1px solid #7283a4;border-radius:8px;background:#17233b;color:#fff;font:700 10.5pt/1.2 system-ui;white-space:nowrap;cursor:pointer}
 .toolbar-deal-controls button:hover{background:#263c60}
 .toolbar-deal-controls button:focus-visible{outline:2px solid #ffe297;outline-offset:2px}
 @media(max-width:480px){
  .toolbar-deal-controls{gap:6px}
- .toolbar-deal-controls button{padding:6px 5px;font-size:13px;white-space:normal}
+ .toolbar-deal-controls button{padding:6px 5px;font-size:9.75pt;white-space:normal}
 }
 
 /* Browser chrome already ends the visual viewport above its bottom bar. */

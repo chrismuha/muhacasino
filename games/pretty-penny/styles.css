@@ -3021,7 +3021,7 @@ label {
 
 .reels .hold-gem .gem-stone {
   color: #fff8d5;
-  font-size: clamp(15px, 2.8vw, 27px);
+  font-size: clamp(11.25pt, 2.8vw, 20.25pt);
   line-height: 1;
   text-shadow: 0 1px 1px #71345f, 0 0 5px #fff4b8;
 }
@@ -3031,7 +3031,7 @@ label {
   padding: 0;
   color: #35152d;
   background: transparent;
-  font: 950 clamp(8px, 1.25vw, 13px)/1 system-ui, sans-serif;
+  font: 950 clamp(6pt, 1.25vw, 13px)/1 system-ui, sans-serif;
   white-space: nowrap;
 }
 
@@ -3060,7 +3060,7 @@ label {
   border-radius: 50%;
   color: #873522;
   background: #fff2ca;
-  font: 950 clamp(10px, 1.4vw, 15px)/1 system-ui, sans-serif;
+  font: 950 clamp(7.5pt, 1.4vw, 15px)/1 system-ui, sans-serif;
 }
 
 .reels .link-chip.link-value {
@@ -3079,7 +3079,7 @@ label {
   grid-column: 2;
   align-self: center;
   color: #3d2718;
-  font-size: clamp(7px, 1.1vw, 12px);
+  font-size: clamp(5.25pt, 1.1vw, 9pt);
 }
 
 .reels .hold-gem .chip-caption,
@@ -3205,7 +3205,7 @@ label {
   color: #42220e;
   background: linear-gradient(145deg, #fff1bb, #c56a35 70%);
   box-shadow: inset 0 0 0 1px rgba(89,39,12,.25), 0 2px 3px rgba(91,42,15,.38);
-  font: normal clamp(20px, 2.5vw, 28px)/1 "Apple Color Emoji", "Segoe UI Emoji", system-ui, sans-serif;
+  font: normal clamp(15pt, 2.5vw, 28px)/1 "Apple Color Emoji", "Segoe UI Emoji", system-ui, sans-serif;
   text-shadow: 0 1px rgba(255,255,255,.58);
 }
 .jackpot-pills > .jackpot-mini::before {
@@ -3282,7 +3282,7 @@ label {
     inset-inline-start: 6px;
     width: clamp(30px, 8vw, 38px);
     height: clamp(30px, 8vw, 38px);
-    font-size: clamp(20px, 6vw, 26px);
+    font-size: clamp(15pt, 6vw, 19.5pt);
   }
 }
 
@@ -3485,11 +3485,11 @@ label {
 
 .match-win-dialog { width: min(92vw, 560px); text-align: center; }
 .match-win-grid { display: grid; grid-template-columns: repeat(3, minmax(74px, 1fr)); gap: 12px; margin: 20px auto; max-width: 440px; }
-.match-win-grid button { min-height: 92px; border: 2px solid rgba(255,255,255,.4); border-radius: 14px; background: rgba(10,16,30,.9); color: #fff; font-size: 1.7rem; cursor: pointer; }
+.match-win-grid button { min-height: 92px; border: 2px solid rgba(255,255,255,.4); border-radius: 14px; background: rgba(10,16,30,.9); color: #fff; font-size: 20.4pt; cursor: pointer; }
 .match-win-grid button:disabled { opacity: 1; cursor: default; }
 .match-win-grid button strong, .match-win-grid button span { display: block; }
-.match-win-grid button strong { font-size: 1rem; text-transform: uppercase; }
-.match-win-grid button span { margin-top: 5px; font-size: .9rem; }
+.match-win-grid button strong { font-size: 12pt; text-transform: uppercase; }
+.match-win-grid button span { margin-top: 5px; font-size: 10.8pt; }
 .match-win-grid .jackpot-mini { background: #8a4d22; }
 .match-win-grid .jackpot-minor { background: #65717a; }
 .match-win-grid .jackpot-major { background: #8f2434; }
@@ -3797,7 +3797,7 @@ body {
   align-self: center;
   justify-self: center;
   color: inherit;
-  font-size: clamp(11px, 1.55vw, 17px);
+  font-size: clamp(8.25pt, 1.55vw, 12.75pt);
 }
 
 .reels .hold-gem {
@@ -3809,14 +3809,14 @@ body {
 }
 
 .reels .hold-gem .gem-stone {
-  font-size: clamp(22px, 3.5vw, 36px);
+  font-size: clamp(16.5pt, 3.5vw, 27pt);
   place-self: center;
 }
 
 .reels .hold-gem strong {
   overflow: visible;
   place-self: center;
-  font-size: clamp(12px, 1.75vw, 19px);
+  font-size: clamp(9pt, 1.75vw, 14.25pt);
   letter-spacing: -.02em;
   text-overflow: clip;
 }
@@ -3887,7 +3887,7 @@ body {
   color: #fff5b7;
   background: #174e76;
   box-shadow: inset 0 0 0 2px rgba(255,255,255,.62), 0 1px 2px rgba(30,48,58,.28);
-  font: 900 clamp(14px, 2vw, 22px)/1 system-ui, sans-serif;
+  font: 900 clamp(10.5pt, 2vw, 22px)/1 system-ui, sans-serif;
 }
 
 .reels .jackpot-chip.jackpot-mini::before { content: "★"; }
@@ -3914,13 +3914,13 @@ body {
 
 .reels .jackpot-chip:not(.bonus-chip) > strong {
   align-self: end;
-  font-size: clamp(8px, 1.15vw, 13px);
+  font-size: clamp(6pt, 1.15vw, 9.75pt);
   letter-spacing: .04em;
 }
 
 .reels .jackpot-chip:not(.bonus-chip) > span {
   align-self: start;
-  font-size: clamp(8px, 1.1vw, 12px);
+  font-size: clamp(6pt, 1.1vw, 9pt);
   font-weight: 900;
 }
 
@@ -3942,7 +3942,7 @@ body {
 .reel-result .win-result-primary {
   flex: 0 0 auto;
   color: #9a3f2e;
-  font: 950 clamp(15px, 2vw, 22px)/1 system-ui, sans-serif;
+  font: 950 clamp(11.25pt, 2vw, 22px)/1 system-ui, sans-serif;
   letter-spacing: -.025em;
   white-space: nowrap;
 }
@@ -3950,7 +3950,7 @@ body {
 .reel-result .win-result-details {
   min-width: 0;
   color: #174e48;
-  font: 800 clamp(9px, 1.1vw, 12px)/1.12 system-ui, sans-serif;
+  font: 800 clamp(6.75pt, 1.1vw, 12px)/1.12 system-ui, sans-serif;
   overflow-wrap: anywhere;
   text-align: left;
 }
@@ -3960,8 +3960,8 @@ body {
     gap: 5px;
     padding-inline: 6px !important;
   }
-  .reel-result .win-result-primary { font-size: clamp(12px, 3.7vw, 16px); }
-  .reel-result .win-result-details { font-size: clamp(7px, 2.25vw, 10px); }
+  .reel-result .win-result-primary { font-size: clamp(9pt, 3.7vw, 12pt); }
+  .reel-result .win-result-details { font-size: clamp(5.25pt, 2.25vw, 7.5pt); }
 }
 
 /* Pretty Penny uses a flat visual language: color and borders carry the
@@ -4053,7 +4053,7 @@ button:not(.info-btn) {
 .feature-dialog { background-image: none; }
 
 /* Penny Wilds travel between cells without changing the reel layout. */
-.penny-spread-spark { position: fixed; z-index: 10000; pointer-events: none; color: #fff5dc; background: #9a4929; border: 2px solid #ffd18a; border-radius: 50%; width: 42px; height: 42px; display: grid; place-items: center; font: bold 30px Georgia, serif; }
+.penny-spread-spark { position: fixed; z-index: 10000; pointer-events: none; color: #fff5dc; background: #9a4929; border: 2px solid #ffd18a; border-radius: 50%; width: 42px; height: 42px; display: grid; place-items: center; font: bold 22.5pt Georgia, serif; }
 .penny-spread-source { outline: 3px solid #f6be72; outline-offset: -4px; }
 .penny-spread-target { animation: penny-spread-arrive 450ms ease-out; }
 @keyframes penny-spread-arrive { from { filter: brightness(1.8); } to { filter: brightness(1); } }

@@ -7,7 +7,7 @@ const path=require('node:path');
 const {webkit,chromium,devices}=require('playwright');
 const phone={isMobile:true,hasTouch:true,deviceScaleFactor:3,userAgent:devices['iPhone 13 Pro Max'].userAgent};
 const root=path.resolve(__dirname,'..');
-const games=['neon-slots','big-money-deluxe','pretty-penny','treasurepots','monopoly-deal','bingo','sorry','yahtzee'];
+const games=['neon-slots','big-money-deluxe','pretty-penny','treasurepots','monopoly-deal','bingo','sorry','yahtzee','mine-vault'];
 let server,browser,origin;
 before(async()=>{
  server=createServer(async(req,res)=>{try{let f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://local').pathname));if(new URL(req.url,'http://local').pathname.endsWith('/'))f=path.join(f,'index.html');if(!f.startsWith(root+path.sep))throw Error();res.setHeader('Content-Type',({'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'})[path.extname(f)]||'application/octet-stream');res.end(await readFile(f))}catch{res.writeHead(404);res.end()}});

@@ -8,53 +8,53 @@
  #game .deal-table:not(.has-selection) .has-card-preview{min-width:0;max-width:100%;padding:0}
  #game .deal-table:not(.has-selection) .has-card-preview #preview-open{width:min(144px,100%);max-width:100%;height:auto}
  #game .deal-table:not(.has-selection) .deal-actions{gap:6px;padding:0;align-self:center}
- #game .deal-table:not(.has-selection) .deal-actions :is(#flip-card,#bank-card,#play-card,#discard-card,#end).round-action{grid-template-columns:36px minmax(0,1fr);column-gap:7px;height:44px;min-height:44px;font-size:14px;flex-shrink:0}
- #game .deal-table:not(.has-selection) .deal-actions .action-disc{width:36px;height:36px;font-size:25px}
+ #game .deal-table:not(.has-selection) .deal-actions :is(#flip-card,#bank-card,#play-card,#discard-card,#end).round-action{grid-template-columns:36px minmax(0,1fr);column-gap:7px;height:44px;min-height:44px;font-size:10.5pt;flex-shrink:0}
+ #game .deal-table:not(.has-selection) .deal-actions .action-disc{width:36px;height:36px;font-size:18.75pt}
  #game .deal-table:not(.card-selected):not(.has-selection) :is(#flip-card,#bank-card,#play-card){display:none}
  #game .deal-table:not(.has-selection) #flip-card[aria-disabled=true],#game .deal-table:not(.has-selection) #bank-card[aria-disabled=true]{display:none}
  #game .deal-table:not(.has-selection)[data-selected-type=money] #play-card[aria-disabled=true]{display:none}
  #game .deal-table .draw-deck{width:56px;min-width:0;max-width:100%}
  #game .deal-table .draw-deck .deal-card-back.deck-icon{width:52px;height:75px;padding:3px;border-width:2px;margin-inline:auto}
- #game .deal-table .draw-deck .deck-icon .card-back-city{flex-basis:30px;height:30px;font-size:26px;margin-bottom:2px}
- #game .deal-table .draw-deck .deck-icon b{font-size:6px}
- #game .deal-table .deck-label{font-size:14px}
- #game .deal-table .draw-deck .deck-count{margin-top:4px;font-size:12px;line-height:1.2}
- #game .deal-table .draw-deck .deck-count b{font-size:20px}
+ #game .deal-table .draw-deck .deck-icon .card-back-city{flex-basis:30px;height:30px;font-size:19.5pt;margin-bottom:2px}
+ #game .deal-table .draw-deck .deck-icon b{font-size:4.5pt}
+ #game .deal-table .deck-label{font-size:10.5pt}
+ #game .deal-table .draw-deck .deck-count{margin-top:4px;font-size:9pt;line-height:1.2}
+ #game .deal-table .draw-deck .deck-count b{font-size:15pt}
  #game .deal-table .current-seat-heading{padding:2px 0 4px}
- #game .deal-table .current-seat-heading h2{font-size:16px;line-height:1.3}
+ #game .deal-table .current-seat-heading h2{font-size:12pt;line-height:1.3}
  #game .deal-table .current-assets .current-bank{min-height:34px;padding:3px 8px;gap:7px}
- #game .deal-table .current-assets .current-bank .bank-balance{font-size:24px;line-height:1.2}
+ #game .deal-table .current-assets .current-bank .bank-balance{font-size:18pt;line-height:1.2}
  #game .deal-table .current-assets .current-properties{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:5px 8px;gap:3px}
  #game .deal-table .current-properties .asset-panel-heading{flex-wrap:nowrap;gap:6px}
- #game .deal-table .current-properties .asset-panel-title{font-size:14px}
- #game .deal-table .current-properties .asset-progress{font-size:12px;line-height:1.2;padding:2px 5px}
+ #game .deal-table .current-properties .asset-panel-title{font-size:10.5pt}
+ #game .deal-table .current-properties .asset-progress{font-size:9pt;line-height:1.2;padding:2px 5px}
  #game .deal-table .current-properties .own-groups{flex:0 0 auto;min-height:0;padding:0;gap:12px;overflow-x:auto}
  #game .deal-table .current-properties .public-mini{width:52px;aspect-ratio:52/75}
- #game .deal-table .current-properties .group-caption{font-size:12px;line-height:1.25}
- #game .deal-table .current-properties .asset-count{font-size:12px;line-height:1.3}
+ #game .deal-table .current-properties .group-caption{font-size:9pt;line-height:1.25}
+ #game .deal-table .current-properties .asset-count{font-size:9pt;line-height:1.3}
  #game .deal-table .property-inspect-hint{display:none}
  #game .deal-table .current-stats{display:block;padding:2px 0 0}
  #game .deal-table .current-stats>.coin,#game .deal-table .current-stats>b,#game .deal-table .current-stats>span{display:none}
  #game .deal-table .current-stats .table-tools{gap:4px;padding:0;margin:0}
- #game .deal-table .table-tools button,#game .deal-table .table-tools #move{min-height:44px;padding:4px 3px;font-size:13px;line-height:1.2}
+ #game .deal-table .table-tools button,#game .deal-table .table-tools #move{min-height:44px;padding:4px 3px;font-size:9.75pt;line-height:1.2}
  #game .deal-table .deal-hand .cards{padding:12px 6px 18px;gap:8px}
  /* Keep footer cards readable and the same size in every selection state. */
  #game .deal-table .deal-hand .modern-hand-card{flex-basis:clamp(68.4px,19vw,87.4px)}
  #game .deal-table .opponent .opponent-heading{padding:3px 8px}
- #game .deal-table .opponent h3{font-size:14px;line-height:1.2}
- #game .deal-table .opponent .opponent-count{font-size:14px;line-height:1.2;gap:1px;padding:3px 8px}
- #game .deal-table .opponent .opponent-sets{font-size:12px;line-height:1.2}
+ #game .deal-table .opponent h3{font-size:10.5pt;line-height:1.2}
+ #game .deal-table .opponent .opponent-count{font-size:10.5pt;line-height:1.2;gap:1px;padding:3px 8px}
+ #game .deal-table .opponent .opponent-sets{font-size:9pt;line-height:1.2}
  #game .deal-table .opponent .opponent-bank-preview{min-height:32px;padding:3px 8px;gap:4px}
- #game .deal-table .opponent .opponent-bank-preview strong{font-size:18px}
+ #game .deal-table .opponent .opponent-bank-preview strong{font-size:13.5pt}
  #game .deal-table .opponent .opponent-properties{padding:2px 8px;gap:2px;min-height:0}
  #game .deal-table .opponent .opponent-properties:has(.asset-empty){flex-direction:row;align-items:center;gap:8px}
  #game .deal-table .opponent .opponent-groups{min-height:0;padding:0}
  #game .deal-table .opponent .opponent-groups:has(.asset-empty){width:auto}
  #game .deal-table .opponent .opponent-groups>.asset-empty{min-height:0;margin:0}
- #game .deal-table .opponent .opponent-properties>.inspect-label{font-size:12px;line-height:1.2;padding:0}
+ #game .deal-table .opponent .opponent-properties>.inspect-label{font-size:9pt;line-height:1.2;padding:0}
  #game .deal-table:not(.has-selection) .deal-actions #elapsed-game-time{max-width:108px;min-height:38px;margin:0;padding:0;gap:0}
- #game .deal-table:not(.has-selection) .elapsed-label{font-size:11px;line-height:1.2}
- #game .deal-table:not(.has-selection) .elapsed-value{font-size:18px;line-height:1.2}
+ #game .deal-table:not(.has-selection) .elapsed-label{font-size:8.25pt;line-height:1.2}
+ #game .deal-table:not(.has-selection) .elapsed-value{font-size:13.5pt;line-height:1.2}
 }
 @media(max-width:600px){
  #game .deal-table.hand-visible:not(.has-selection) .deal-actions{gap:6px}
@@ -115,16 +115,16 @@
 }
 
 /* Tools live in their own page-sized dialog, outside the table's row sizing. */
-#game #table-tools-open{min-height:44px;padding:8px 18px;font-size:15px;border-radius:999px}
+#game #table-tools-open{min-height:44px;padding:8px 18px;font-size:11.25pt;border-radius:999px}
 #game #table-tools-dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:20px;overflow:auto;background:var(--modern-table-background,#17458a);color:#fff}
 #game #table-tools-dialog .table-tools{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0;padding:0;width:100%}
-#game #table-tools-dialog .table-tools button,#game #table-tools-dialog .table-tools #move{min-height:52px;font-size:16px;white-space:normal}
+#game #table-tools-dialog .table-tools button,#game #table-tools-dialog .table-tools #move{min-height:52px;font-size:12pt;white-space:normal}
 /* Reserve every action slot while browsing. Unavailable actions remain visible
    with their existing explanations and disabled state, so nothing shifts. */
 #game .deal-table.card-selected .deal-actions :is(#flip-card,#bank-card,#play-card,#discard-card,#end).round-action{display:grid!important}
 @media(max-width:600px){
- html[data-theme=modern] #game .deal-table .deal-actions :is(#flip-card,#bank-card,#play-card,#discard-card,#end).round-action{grid-template-columns:48px minmax(0,1fr);height:48px;min-height:48px;font-size:16px;column-gap:8px;flex-shrink:0}
- html[data-theme=modern] #game .deal-table .deal-actions .action-disc{width:48px;height:48px;font-size:30px}
+ html[data-theme=modern] #game .deal-table .deal-actions :is(#flip-card,#bank-card,#play-card,#discard-card,#end).round-action{grid-template-columns:48px minmax(0,1fr);height:48px;min-height:48px;font-size:12pt;column-gap:8px;flex-shrink:0}
+ html[data-theme=modern] #game .deal-table .deal-actions .action-disc{width:48px;height:48px;font-size:22.5pt}
  #game .deal-table.hand-visible .deal-actions{gap:8px}
  #game .deal-table .current-stats{padding:0;text-align:right}
 }
@@ -166,10 +166,10 @@
 }
 
 /* Deck and timer captions share the same white label typography. */
-#game .draw-deck .deck-label,#game #elapsed-game-time .elapsed-label{font:800 15px/1.3 Inter,system-ui,sans-serif;color:#fff;letter-spacing:0}
+#game .draw-deck .deck-label,#game #elapsed-game-time .elapsed-label{font:800 11.25pt/1.3 Inter,system-ui,sans-serif;color:#fff;letter-spacing:0}
 #game #elapsed-game-time .elapsed-label{align-self:flex-start;width:max-content;text-align:left}
 @media(max-width:600px){
- #game .draw-deck .deck-label,#game #elapsed-game-time .elapsed-label{font-size:14px}
+ #game .draw-deck .deck-label,#game #elapsed-game-time .elapsed-label{font-size:10.5pt}
 }
 
 /* The clock belongs to the player heading, clear of deck counts and previews.
@@ -178,8 +178,8 @@
  #game .deal-table:not(.has-selection) .current-seat-heading{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;min-height:54px}
  #game .current-seat-heading #elapsed-game-time{position:static;inset:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;width:96px;max-width:96px;min-height:50px;margin:0;padding:0;border:0;background:transparent;color:#fff;pointer-events:none}
  #game .current-seat-heading #elapsed-game-time[hidden]{display:none}
- #game .current-seat-heading #elapsed-game-time .elapsed-label{align-self:center;font-size:13px;margin-bottom:2px}
- #game .current-seat-heading #elapsed-game-time .elapsed-value{box-sizing:border-box;font-size:18px;line-height:1.2}
+ #game .current-seat-heading #elapsed-game-time .elapsed-label{align-self:center;font-size:9.75pt;margin-bottom:2px}
+ #game .current-seat-heading #elapsed-game-time .elapsed-value{box-sizing:border-box;font-size:13.5pt;line-height:1.2}
  #game .deal-table.hand-visible:not(.has-selection) .deal-stage .deal-actions{gap:4px}
  html[data-theme=modern] #game .deal-table:not(.has-selection) .deal-actions :is(#flip-card,#bank-card,#play-card,#discard-card,#end).round-action{height:48px;min-height:48px;grid-template-columns:48px minmax(0,1fr)}
  html[data-theme=modern] #game .deal-table:not(.has-selection) .deal-actions .action-disc{width:48px;height:48px}
@@ -189,15 +189,15 @@
 @media(min-width:390px) and (max-width:600px){
  #game .deal-table.hand-visible:not(.has-selection) .deal-stage{grid-template-columns:60px minmax(0,1fr) 212px;gap:8px}
  #game .deal-table.hand-visible:not(.has-selection) .deal-stage .deal-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
- html[data-theme=modern] #game .deal-table:not(.has-selection) .deal-actions :is(#flip-card,#bank-card,#play-card,#discard-card,#end).round-action{grid-template-columns:48px minmax(0,1fr);column-gap:4px;font-size:14px}
+ html[data-theme=modern] #game .deal-table:not(.has-selection) .deal-actions :is(#flip-card,#bank-card,#play-card,#discard-card,#end).round-action{grid-template-columns:48px minmax(0,1fr);column-gap:4px;font-size:10.5pt}
  #game .deal-table:not(.has-selection) .deal-actions .plays-dots{grid-column:2;grid-row:3;align-self:center;justify-self:center}
 }
 /* Very short desktop windows keep action text readable above the hand. */
 @media(min-width:601px) and (max-height:480px){
  #game .deal-table.hand-visible:not(.has-selection) .deal-stage .deal-actions{gap:4px}
  #game .deal-table:not(.has-selection) .deal-actions :is(#flip-card,#bank-card,#play-card,#discard-card,#end).round-action{min-height:52px}
- #game .deal-table:not(.has-selection) #elapsed-game-time .elapsed-label{font-size:13px;margin-bottom:2px}
- #game .deal-table:not(.has-selection) #elapsed-game-time .elapsed-value{font-size:18px}
+ #game .deal-table:not(.has-selection) #elapsed-game-time .elapsed-label{font-size:9.75pt;margin-bottom:2px}
+ #game .deal-table:not(.has-selection) #elapsed-game-time .elapsed-value{font-size:13.5pt}
 }
 
 /* Discard is a selection action; an empty hand selection offers Pass only. */
@@ -260,7 +260,7 @@
 @media(max-width:389px){
  #game .deal-table.hand-visible.card-selected:not(.has-selection) .deal-stage{grid-template-columns:52px minmax(0,1fr) 148px;gap:6px}
  #game .deal-table.hand-visible.card-selected:not(.has-selection) .deal-stage .deal-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
- html[data-theme=modern] #game .deal-table.card-selected:not(.has-selection) .deal-actions :is(#flip-card,#bank-card,#play-card,#discard-card,#end).round-action{grid-template-columns:minmax(0,1fr);justify-items:center;height:auto;min-height:68px;gap:2px;font-size:13px}
+ html[data-theme=modern] #game .deal-table.card-selected:not(.has-selection) .deal-actions :is(#flip-card,#bank-card,#play-card,#discard-card,#end).round-action{grid-template-columns:minmax(0,1fr);justify-items:center;height:auto;min-height:68px;gap:2px;font-size:9.75pt}
  #game .deal-table.card-selected:not(.has-selection) .deal-actions .plays-dots{grid-column:2;grid-row:3;justify-self:center}
 }
 
@@ -280,7 +280,7 @@
  #game .deal-table:not(.has-selection) .draw-deck .deck-label{width:52px;justify-self:start}
  /* Full labels fit beneath the icons instead of being clipped at the right. */
  #game .deal-table.hand-visible.card-selected:not(.has-selection) .deal-stage .deal-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- html[data-theme=modern] #game .deal-table.card-selected:not(.has-selection) .deal-actions :is(#flip-card,#bank-card,#play-card,#discard-card,#end).round-action{grid-template-columns:minmax(0,1fr);grid-template-rows:48px auto;justify-items:center;align-content:start;height:auto;min-height:76px;gap:4px;font-size:14px}
+ html[data-theme=modern] #game .deal-table.card-selected:not(.has-selection) .deal-actions :is(#flip-card,#bank-card,#play-card,#discard-card,#end).round-action{grid-template-columns:minmax(0,1fr);grid-template-rows:48px auto;justify-items:center;align-content:start;height:auto;min-height:76px;gap:4px;font-size:10.5pt}
  #game .deal-table.card-selected:not(.has-selection) .deal-actions .round-action>span:last-child{width:100%;text-align:center;line-height:1.2;overflow-wrap:normal}
  #game .deal-table.card-selected:not(.has-selection) .deal-actions .plays-dots{grid-column:2;grid-row:3;justify-self:center;align-self:center}
 }
@@ -293,7 +293,7 @@
  #game .deal-table:not(.has-selection) .opponent .opponent-groups{padding-block:0}
  #game .deal-table.hand-visible.card-selected:not(.has-selection) .deal-stage{grid-template-columns:52px minmax(0,1fr) 208px;gap:6px}
  #game .deal-table.hand-visible.card-selected:not(.has-selection) .deal-stage .deal-actions{gap:4px}
- html[data-theme=modern] #game .deal-table.card-selected:not(.has-selection) .deal-actions :is(#flip-card,#bank-card,#play-card,#discard-card,#end).round-action{grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto;align-items:center;align-content:center;height:48px;min-height:48px;gap:3px;padding:0;font-size:12px}
+ html[data-theme=modern] #game .deal-table.card-selected:not(.has-selection) .deal-actions :is(#flip-card,#bank-card,#play-card,#discard-card,#end).round-action{grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto;align-items:center;align-content:center;height:48px;min-height:48px;gap:3px;padding:0;font-size:9pt}
  #game .deal-table.card-selected:not(.has-selection) .deal-actions .round-action>span:last-child{white-space:normal;overflow-wrap:anywhere}
 }
 
