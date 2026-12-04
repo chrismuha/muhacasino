@@ -81,3 +81,8 @@ The unpublished v1.6.0 release uses **TBD** until the user provides a release da
 - Use this format for every Git commit you create in this workspace and its repositories. Write a short, specific subject in the imperative mood, followed by a blank line and a bulleted body. Keep any repository-required prefix or ticket ID in the subject.
 - Start each body line with `- ` and describe one concrete change or outcome. Include enough detail to understand what changed and add relevant verification when it helps. Keep the bullets short enough to scan quickly.
 - Follow the existing authorization rules for commits, pushes, history rewrites, and releases.
+
+## Dropbox online-only cleanup
+
+- Keep archived releases and installers online-only in Dropbox. When you make an archived installer or another Dropbox item available offline for a task, return it to online-only as soon as the task no longer needs the local copy. Do this after verifying that any new or changed files have finished syncing.
+- Use Dropbox’s Make online-only action and verify that the items are no longer downloaded and remain visible in Dropbox. If a copy cannot be returned to online-only, report the affected item and the reason. Preserve offline availability for active working folders and app-update copies that are intentionally kept offline.
