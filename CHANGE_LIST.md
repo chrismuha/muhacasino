@@ -1,5 +1,17 @@
 # Change List
 
+## Muha Casino Home v1.1.0 — TBD
+
+### Artwork and layout
+
+- Redesigned the game-library and category cards for Big Money Deluxe, Mine Vault, Muha Bingo, Neon Slots, Pretty Penny, Sorry!, Treasure Pots, and Yahtzee with artwork representing each game.
+- Removed Mine Vault’s New label and diagonal background lines from its library and category cards.
+
+### Release history
+
+- Assigned home-screen changes to the independent Home v1.1.0 release while keeping individual game versions in Game version history.
+- Kept Home v1.0.0 available under Version History and preserved the original mixed update records in a separate archive.
+
 ## Muha Casino Home v1.0.0 — TBD
 
 ### Artwork and layout
