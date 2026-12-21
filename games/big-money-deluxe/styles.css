@@ -454,6 +454,29 @@ select,
     .jackpot-pill { flex-direction: column; gap: 1px; }
 }
 
+@media (max-width: 520px) and (orientation: portrait) {
+    body.slot-game-big-money-deluxe.slot-phone-play .jackpot-pills {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 4px !important;
+    }
+
+    body.slot-game-big-money-deluxe.slot-phone-play .jackpot-pills > .jackpot-pill {
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      gap: 4px;
+      padding: 5px 8px;
+      font-size: clamp(8pt, 2.4vw, 9.5pt) !important;
+    }
+
+    body.slot-game-big-money-deluxe.slot-phone-play .jackpot-pills > .jackpot-pill > span {
+      font-size: clamp(8pt, 2.2vw, 9pt) !important;
+    }
+
+    body.slot-game-big-money-deluxe.slot-phone-play .jackpot-pills > .jackpot-pill > b {
+      font-size: clamp(9pt, 2.6vw, 10pt) !important;
+    }
+}
+
 
 .reels .icon-container {
     display: flex;
@@ -773,6 +796,11 @@ select,
     }
 }
 
+#message.message.reel-result:empty,
+#message.message.reel-result[aria-label=""]:not([data-outcome]) {
+    display: none !important;
+}
+
 #message.reel-result[data-outcome] {
     position: relative;
     isolation: isolate;
@@ -797,7 +825,7 @@ select,
     font-weight: 900 !important;
     line-height: 1.1;
     text-align: center;
-    animation: outcome-banner-in 480ms cubic-bezier(.18, .8, .25, 1) both;
+    animation: outcome-banner-in 220ms ease-out both;
 }
 
 #message.reel-result[data-outcome]::before {
@@ -865,7 +893,7 @@ select,
     border-color: #fff0b8 !important;
     background: linear-gradient(120deg, #fff7ce, #f3cf68 46%, #cf942f) !important;
     box-shadow: inset 0 1px 0 #fff, 0 0 0 3px rgba(190, 139, 43, .62), 0 0 34px rgba(255, 215, 112, .58);
-    animation-duration: 560ms;
+    animation-duration: 240ms;
 }
 
 #message.reel-result[data-outcome="jackpot"] {
@@ -873,7 +901,7 @@ select,
     color: #fff8dd !important;
     background: linear-gradient(115deg, #612d32, #25160f 52%, #8a5d19) !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 0 0 3px rgba(255, 215, 112, .62), 0 0 38px rgba(255, 215, 112, .68);
-    animation-duration: 640ms;
+    animation-duration: 260ms;
 }
 
 #message.reel-result[data-outcome="jackpot"]::before,
@@ -935,15 +963,13 @@ select,
 }
 
 @keyframes outcome-banner-in {
-    0% { opacity: .35; transform: translateY(10px) scale(.92); }
-    70% { opacity: 1; transform: translateY(-2px) scale(1.025); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
+    from { opacity: .45; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes outcome-loss-in {
-    0% { opacity: .4; transform: translateY(8px) scale(.96); }
-    70% { opacity: 1; transform: translateY(-1px) scale(1.01); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
+    from { opacity: .5; transform: translateY(2px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes outcome-banner-shine {
@@ -976,6 +1002,41 @@ select,
 
     #message.reel-result.has-win-breakdown[data-outcome] .win-result-details {
       font-size: 6.75pt;
+    }
+}
+
+@media (max-width: 360px) {
+    #message.reel-result[data-outcome] {
+      gap: 1px;
+      padding: 4px 8px !important;
+    }
+
+    #message.reel-result[data-outcome]::before {
+      font-size: 9pt;
+    }
+
+    #message.reel-result.has-win-breakdown[data-outcome] .win-result-primary {
+      font-size: 17pt !important;
+      line-height: .95;
+    }
+
+    #message.reel-result.has-win-breakdown[data-outcome] .win-result-details {
+      font-size: 6pt;
+      line-height: 1;
+    }
+
+    body.slot-game-big-money-deluxe.slot-phone-play .reels .cell > .jackpot-chip > strong {
+      font-size: 7.5pt !important;
+      line-height: 1 !important;
+      white-space: nowrap !important;
+      overflow-wrap: normal !important;
+    }
+
+    body.slot-game-big-money-deluxe.slot-phone-play .reels .cell > .jackpot-chip > span {
+      font-size: 6.5pt !important;
+      line-height: 1 !important;
+      white-space: nowrap !important;
+      overflow-wrap: normal !important;
     }
 }
 
@@ -2841,4 +2902,164 @@ button:not(.info-btn):disabled::after {
   #totalBet.is-counting {
     text-shadow: none;
   }
+}
+
+body.slot-game-big-money-deluxe .reels .money-chip {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 3.75rem);
+  height: auto;
+  aspect-ratio: 1;
+  align-self: center;
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  padding: 4px;
+  border: 3px solid var(--jackpot-metal, #f8dc91);
+  border-radius: 50%;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-shadow: inset 0 0 0 2px rgba(62, 39, 8, .48), inset 0 0 0 4px rgba(255, 255, 255, .32), inset 0 -4px 7px rgba(0, 0, 0, .28), 0 3px 6px rgba(0, 0, 0, .38);
+}
+
+body.slot-game-big-money-deluxe .reels .cell {
+  padding: 0 !important;
+}
+
+body.slot-game-big-money-deluxe .reels .money-chip::before {
+  position: absolute;
+  inset: 3px;
+  display: block;
+  content: "";
+  /* border: 1px dashed rgba(255, 248, 220, .88); */
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+body.slot-game-big-money-deluxe .reels .money-chip > :is(strong, span) {
+  position: relative;
+  z-index: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+body.slot-game-big-money-deluxe.slot-phone-play .reels .cell > .money-chip {
+  width: min(100%, 3.75rem) !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  align-self: center !important;
+  flex: 0 0 auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  padding: 1px !important;
+  border-width: 2px !important;
+}
+
+@supports (width: 1cqw) {
+  body.slot-game-big-money-deluxe .reels .cell {
+    container-type: size;
+  }
+
+  body.slot-game-big-money-deluxe .reels .cell:not(.win) > .money-chip {
+    width: min(90cqw, 250px) !important;
+    height: min(32px, 62cqh) !important;
+    aspect-ratio: auto !important;
+    border-radius: 999px !important;
+    max-width: none !important;
+    max-height: none !important;
+  }
+
+  body.slot-game-big-money-deluxe .reels .cell.win > .money-chip {
+    width: min(100cqw, 100cqh, 3.75rem) !important;
+    height: min(100cqw, 100cqh, 3.75rem) !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    max-width: none !important;
+    max-height: none !important;
+  }
+
+  body.slot-game-big-money-deluxe:not(.slot-phone-play) .reels .cell:not(.win) > .money-chip {
+    font-size: clamp(10pt, 8.5cqw, 18pt) !important;
+  }
+
+  body.slot-game-big-money-deluxe:not(.slot-phone-play) .reels .cell:not(.win) > .money-chip > strong {
+    font-size: clamp(8.5pt, 4cqw, 12pt) !important;
+    line-height: 1 !important;
+  }
+
+  body.slot-game-big-money-deluxe:not(.slot-phone-play) .reels .cell:not(.win) > .money-chip > span {
+    font-size: clamp(8pt, 3.6cqw, 10.5pt) !important;
+    line-height: 1 !important;
+  }
+
+  body.slot-game-big-money-deluxe .reels .cell:not(.win) > .money-chip {
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+  }
+
+  body.slot-game-big-money-deluxe.slot-phone-play .reels .cell > .money-chip {
+    width: min(100cqw, 100cqh, 3.75rem) !important;
+    height: min(100cqw, 100cqh, 3.75rem) !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    max-width: none !important;
+    max-height: none !important;
+  }
+}
+
+@media (min-width: 701px) and (min-height: 600px) {
+  body.slot-game-big-money-deluxe:not(.slot-phone-play):not(.cabinet-game-surface) .reels {
+    --reel-row-h: clamp(50px, 7dvh, 54px) !important;
+    grid-template-rows: repeat(5, var(--reel-row-h)) !important;
+    grid-auto-rows: var(--reel-row-h) !important;
+  }
+
+  body.slot-game-big-money-deluxe:not(.slot-phone-play):not(.cabinet-game-surface) .reels .cell:not(.win) {
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  body.slot-game-big-money-deluxe:not(.slot-phone-play):not(.cabinet-game-surface) .reels .cell > .money-chip {
+    width: min(calc(100% - 12px), 250px) !important;
+    height: min(32px, calc(100% - 10px)) !important;
+    padding: 2px 12px !important;
+    border-width: 3px !important;
+    border-radius: 999px !important;
+  }
+
+  body.slot-game-big-money-deluxe:not(.slot-phone-play):not(.cabinet-game-surface) .reels .cell:not(.win) > .money-chip {
+    width: min(calc(100% - 12px), 250px) !important;
+    height: min(32px, calc(100% - 10px)) !important;
+    padding: 2px 12px !important;
+    border-width: 3px !important;
+    border-radius: 999px !important;
+  }
+
+  body.slot-game-big-money-deluxe:not(.slot-phone-play):not(.cabinet-game-surface) .reels .cell:not(.win) > .money-chip.jackpot-chip {
+    flex-direction: row !important;
+    gap: 8px !important;
+  }
+
+  body.slot-game-big-money-deluxe:not(.slot-phone-play):not(.cabinet-game-surface) .reels .cell:not(.win) > .money-chip::before {
+    display: none !important;
+  }
+}
+
+body.slot-game-big-money-deluxe.slot-phone-play .reels .cell > .money-chip::before {
+  display: block !important;
+}
+
+body.slot-game-big-money-deluxe.slot-phone-play .reels .cell > .money-chip.bonus-chip > strong {
+  font-size: 7.5pt !important;
+  line-height: 1 !important;
+}
+
+body.slot-game-big-money-deluxe.slot-phone-play .reels .cell > .money-chip.bonus-chip > span {
+  font-size: 6.5pt !important;
+  line-height: 1 !important;
 }

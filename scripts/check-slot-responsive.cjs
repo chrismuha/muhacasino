@@ -21,6 +21,7 @@ async function checkWidth(target,selector){
 }
 async function panel(target,selector){
  const el=target.locator(selector);await el.waitFor();
+ await el.evaluate(el=>Promise.all(el.getAnimations().map(animation=>animation.finished.catch(()=>{}))));
  const g=await el.evaluate(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,w:innerWidth,h:innerHeight,client:el.clientWidth,scroll:el.scrollWidth}});
  assert.ok(g.left>=-.5&&g.right<=g.w+.5&&g.top>=-.5&&g.bottom<=g.h+.5,JSON.stringify(g));
  assert.ok(g.scroll<=g.client+1,`No horizontal dialog scrolling: ${JSON.stringify(g)}`);
@@ -31,6 +32,11 @@ for(const game of games)for(const viewport of screens)test(`${game} ${viewport.w
  try{
  await p.goto(`${origin}/games/${game}/index.html`);await p.locator('.settings-page-jump option').first().waitFor({state:'attached'});
  await checkWidth(p,'.hud button,.hud input,.hud select,.jackpot-pill,.pot');
+ if(game==='big-money-deluxe'&&viewport.width<=520&&viewport.height>viewport.width){
+  const jackpotLayout=await p.locator('.jackpot-pills').evaluate(el=>({columns:getComputedStyle(el).gridTemplateColumns.split(' ').length,pills:[...el.children].map(pill=>{const box=pill.getBoundingClientRect();return [...pill.children].every(child=>{const text=child.getBoundingClientRect();return text.left>=box.left&&text.right<=box.right})})}));
+  assert.equal(jackpotLayout.columns,2,'Narrow portrait jackpot amounts use two readable columns');
+  assert.ok(jackpotLayout.pills.every(Boolean),JSON.stringify(jackpotLayout));
+ }
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'No horizontal page overflow');
  if(viewport.width===844){const cropped=await p.locator('.reels .symbol-art').evaluateAll(es=>es.filter(e=>{const s=getComputedStyle(e,'::before');return s.content!=='none'&&s.content!=='normal'&&parseFloat(s.fontSize)>e.clientHeight+1}).map(e=>({height:e.clientHeight,font:getComputedStyle(e,'::before').fontSize})));assert.deepEqual(cropped,[],'Landscape symbols fit their cells')}
 
@@ -187,6 +193,10 @@ for(const game of games)test(`${game}: phone chip values and captions remain rea
  const p=await browser.newPage({viewport:{width:320,height:568},isMobile:true,hasTouch:true});
  try{
  await p.goto(`${origin}/games/${game}/`);await p.locator('.slot-phone-open').waitFor();
+ if(game==='big-money-deluxe'){
+  const blankDisplay=await p.locator('#message').evaluate(el=>getComputedStyle(el).display);
+  assert.equal(blankDisplay,'none','Empty result message has no visible box');
+ }
  await p.evaluate(game=>{
   const examples=[{jackpot:'GRAND',value:10000},{jackpot:'MINI',value:10}];
   if(game==='big-money-deluxe')examples.push('25 cr','10000 cr');
@@ -195,10 +205,53 @@ for(const game of games)test(`${game}: phone chip values and captions remain rea
  },game);
  const chips=await p.locator('.reels :is(.money-chip,.jackpot-chip,.link-chip,.hold-gem)').evaluateAll(es=>es.map(el=>({text:el.textContent,width:el.clientWidth,scrollWidth:el.scrollWidth,height:el.clientHeight,scrollHeight:el.scrollHeight,font:parseFloat(getComputedStyle(el.querySelector('strong')||el).fontSize)})));
  if(process.env.SLOT_QA_ARTIFACTS)await p.screenshot({path:path.join(process.env.SLOT_QA_ARTIFACTS,`${game}-phone-chips.png`)});
- assert.ok(chips.every(c=>c.font>=12&&c.scrollWidth<=c.width+1&&c.scrollHeight<=c.height+1),JSON.stringify(chips));
+ assert.ok(chips.every(c=>c.font>=(game==='big-money-deluxe'?10:12)&&c.scrollWidth<=c.width+1&&c.scrollHeight<=c.height+1),JSON.stringify(chips));
+ if(game==='big-money-deluxe'){
+  const circles=await p.locator('.reels .money-chip').evaluateAll(es=>es.map(el=>({width:el.offsetWidth,height:el.offsetHeight})));
+  assert.ok(circles.every(c=>Math.abs(c.width-c.height)<=1),JSON.stringify(circles));
+  const chipsFit=await p.locator('.reels .money-chip').evaluateAll(es=>es.every(el=>el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1));
+  assert.ok(chipsFit,'Phone chip captions fit their circles');
+ }
  const full=await p.locator('.jackpot-chip > span').first().getAttribute('title');assert.ok(full);
  await p.setViewportSize({width:1440,height:900});await p.locator('.slot-phone-open').waitFor({state:'hidden'});
  assert.equal(await p.locator('.jackpot-chip > span').first().innerText(),full);
+ if(game==='big-money-deluxe'){
+  const chips=await p.locator('.reels .money-chip').evaluateAll(es=>es.map(el=>({width:el.offsetWidth,height:el.offsetHeight})));
+  assert.ok(chips.every(chip=>chip.width>chip.height*2),JSON.stringify(chips));
+  const chipsFit=await p.locator('.reels .money-chip').evaluateAll(es=>es.map(el=>({text:el.textContent,width:el.clientWidth,scrollWidth:el.scrollWidth,height:el.clientHeight,scrollHeight:el.scrollHeight,font:getComputedStyle(el).fontSize})));
+  assert.ok(chipsFit.every(chip=>chip.scrollWidth<=chip.width+1&&chip.scrollHeight<=chip.height+1),JSON.stringify(chipsFit));
+  const reelRow=await p.locator('.reels .cell').first().evaluate(el=>el.offsetHeight);
+  assert.ok(reelRow>=50,'Desktop reel squares stay at least as tall as the phone reel squares');
+  const idleTiles=await p.locator('.reels .cell:not(.win)').evaluateAll(es=>es.map(el=>{const style=getComputedStyle(el);return {border:style.borderTopColor,background:style.backgroundColor,shadow:style.boxShadow}}));
+  assert.ok(idleTiles.every(tile=>(tile.border==='rgba(0, 0, 0, 0)'||tile.border==='transparent')&&(tile.background==='rgba(0, 0, 0, 0)'||tile.background==='transparent')&&tile.shadow==='none'),JSON.stringify(idleTiles));
+  const idleRims=await p.locator('.reels .cell:not(.win) > .money-chip').evaluateAll(es=>es.map(el=>{const ring=getComputedStyle(el,'::before');return {display:ring.display,style:ring.borderTopStyle}}));
+  assert.ok(idleRims.every(ring=>ring.display==='block'&&ring.style==='dashed'),JSON.stringify(idleRims));
+  await p.locator('.reels .cell').first().evaluate(cell=>cell.classList.add('win'));
+  const winningCircle=await p.locator('.reels .cell.win > .money-chip').first().evaluate(el=>{const ring=getComputedStyle(el,'::before');return {width:el.offsetWidth,height:el.offsetHeight,ringDisplay:ring.display,ringRadius:ring.borderRadius,ringStyle:ring.borderTopStyle}});
+  assert.ok(Math.abs(winningCircle.width-winningCircle.height)<=1&&winningCircle.ringDisplay==='block'&&winningCircle.ringRadius==='50%'&&winningCircle.ringStyle==='dashed',JSON.stringify(winningCircle));
+  if(process.env.SLOT_QA_ARTIFACTS)await p.screenshot({path:path.join(process.env.SLOT_QA_ARTIFACTS,'big-money-deluxe-desktop-chips.png')});
+ }
+ }finally{await p.close()}
+});
+
+for(const viewport of [{width:320,height:568},{width:390,height:844}])test(`big-money-deluxe ${viewport.width}×${viewport.height}: win banner remains steady and readable`,async()=>{
+ const p=await browser.newPage({viewport,isMobile:true,hasTouch:true});
+ try{
+  await p.goto(`${origin}/games/big-money-deluxe/`);await p.locator('#message').waitFor({state:'attached'});
+  const geometry=await p.evaluate(async()=>{
+   const message=document.querySelector('#message');
+   message.dataset.outcome='big';message.dataset.outcomeLabel='Big Win';message.classList.add('has-win-breakdown');
+   message.innerHTML='<span class="win-result-primary">$2,500.00</span><span class="win-result-details">Line wins · Bonus · Jackpot</span>';
+   const size=()=>{const rect=message.getBoundingClientRect();return {width:rect.width,height:rect.height}};
+   await new Promise(requestAnimationFrame);const start=size();
+   await new Promise(resolve=>setTimeout(resolve,80));const middle=size();
+   await new Promise(resolve=>setTimeout(resolve,240));
+   const end=size(),children=[...message.children].map(element=>{const rect=element.getBoundingClientRect(),box=message.getBoundingClientRect();return rect.top>=box.top&&rect.bottom<=box.bottom});
+   return {start,middle,end,scrollHeight:message.scrollHeight,clientHeight:message.clientHeight,children};
+  });
+  assert.ok(Math.abs(geometry.start.width-geometry.middle.width)<1&&Math.abs(geometry.start.height-geometry.middle.height)<1,JSON.stringify(geometry));
+  assert.ok(Math.abs(geometry.end.width-geometry.middle.width)<1&&Math.abs(geometry.end.height-geometry.middle.height)<1,JSON.stringify(geometry));
+  assert.ok(geometry.scrollHeight<=geometry.clientHeight+1&&geometry.children.every(Boolean),JSON.stringify(geometry));
  }finally{await p.close()}
 });
 
