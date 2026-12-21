@@ -189,6 +189,7 @@ const GAME_SOUND_SOURCES = {
     payout: "../../assets/Audio/Winning/coin-payout.mp3",
     loss: "../../assets/Audio/Losing/error_001.ogg",
 };
+const WIN_SOUND_NAMES = new Set(["smallWin", "bigWin", "jackpot"]);
 const gameSoundPlayers = new Map();
 
 
@@ -218,7 +219,8 @@ function playGameSound(name, { loop = false, volume = 1 } = {}) {
 
     if (!player.paused) return;
     player.loop = loop;
-    player.volume = Math.min(1, Math.max(0, volume));
+    const volumeMultiplier = WIN_SOUND_NAMES.has(name) ? 1.45 : name === "ambience" ? 1 : 1.15;
+    player.volume = Math.min(1, Math.max(0, volume * volumeMultiplier));
     player.currentTime = 0;
     try {
         const playback = player.play();
@@ -260,7 +262,7 @@ function updateSoundToggle() {
 
 function startCasinoAmbience() {
     if (!soundEffectsEl?.checked) return;
-    playGameSound("ambience", { loop: true, volume: 0.1 });
+    playGameSound("ambience", { loop: true, volume: 0.07 });
 }
 
 function setupGameAudioPreferences() {
