@@ -10,7 +10,7 @@
   <link rel="icon" href="../../icons/casino-mark-v5.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../../icons/casino-touch-v5.png" sizes="180x180" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  <link rel="stylesheet" href="styles.css?build=clean-reel-background" />
+  <link rel="stylesheet" href="styles.css?build=mobile-win-banner-casino-chips" />
     <link rel="stylesheet" href="../../safe-area.css?build=20261101-native-viewport-wilds-v114" />
     <script>if (window.self === window.top || window.frameElement?.id === "app-preview") document.documentElement.classList.add("casino-standalone-slot");</script>
 </head>
@@ -229,13 +229,29 @@
                             </label>
                             <p class="overlay-note">Auto spin continues immediately after wins while still showing the highlighted reels.</p>
                         </div>
+                        <div class="checkbox-setting">
+                            <label class="checkbox-row" for="soundEffects">
+                                <input id="soundEffects" type="checkbox" checked />
+                                <span>Sound Effects</span>
+                            </label>
+                            <p class="overlay-note">Play reel, casino ambience, interface, win, and loss sounds. This preference is saved in this browser.</p>
+                        </div>
                     </div>
 
                     <div class="right">
                         <button id="spin" type="button">Spin</button>
                         <button id="max" type="button">Max Bet</button>
                         <button id="resetSession" type="button">Reset Session</button>
-                        <button id="settingsButton" type="button" aria-haspopup="dialog" aria-expanded="false">Settings</button>
+                        <div class="settings-audio-actions">
+                            <button id="settingsButton" type="button" aria-haspopup="dialog" aria-expanded="false">Settings</button>
+                            <button id="soundToggle" class="sound-toggle" type="button" aria-label="Mute sound effects" aria-pressed="true" title="Mute sound effects">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path class="sound-speaker" d="M3 9v6h4l5 4V5L7 9H3z"></path>
+                                    <path class="sound-wave" d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"></path>
+                                    <path class="sound-muted" d="m16 9 5 6m0-6-5 6"></path>
+                                </svg>
+                            </button>
+                        </div>
                         <p id="autoSpinHint" class="auto-spin-hint" aria-live="polite" hidden></p>
                         <p id="autoSpinElapsed" class="auto-spin-countdown" aria-live="polite">Time elapsed: 00:00</p>
                     </div>
@@ -313,6 +329,7 @@
                     <p class="overlay-note"><strong>Spin:</strong> Plays one round using current settings and deducts the total bet first. On desktop, tap Spacebar for one spin or hold it for auto spin; Spacebar does not scroll the page.</p>
                     <p class="overlay-note"><strong>Time Elapsed:</strong> Tracks active play time and is hidden from the home screen by default. Pin it from Settings whenever you want it visible. On phones, pinned Time Elapsed appears inside Controls.</p>
                     <p class="overlay-note"><strong>Max Bet:</strong> Sets the highest bet per line and all 10 lines by default. If Max Bet uses available credits is enabled, it keeps your current lines and denomination, selects all available credits as one custom wager. Press Spin to play; Max Bet does not start a spin.</p>
+                    <p class="overlay-note"><strong>Sound Effects:</strong> Turns game sounds on or off. Casino ambience starts at low volume when you spin. Your preference is saved in this browser.</p>
                     <h4>Definition: Bernoulli Trial</h4>
                     <p class="overlay-note">A Bernoulli trial is a random experiment with exactly two possible outcomes: success and failure.</p>
                     <p class="overlay-note">The probability of success, p, stays constant for each independent trial. It models binary events like coin flips, pass/fail tests, purchases, and slot win/loss outcomes.</p>
@@ -424,7 +441,8 @@
     <script src="../../interaction-lock.js?build=20260808-no-double-tap"></script>
     <script src="../../slot-experience.js?v=1.20.17&amp;build=stacked-slot-layout"></script>
     <script src="../../slot-auto-spin.js?build=settings-title-case"></script>
-    <script src="main.js?v=1.5.0&amp;build=settings-title-case"></script>
+    <script src="animations.js?build=deluxe-motion"></script>
+    <script src="main.js?v=1.5.0&amp;build=audio-volume-balance-win-emphasis"></script>
 </body>
 
 </html>
