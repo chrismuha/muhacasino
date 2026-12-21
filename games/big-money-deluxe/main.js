@@ -94,6 +94,8 @@ const spinBtn = document.getElementById("spin");
 const maxBtn = document.getElementById("max");
 const resetSessionBtn = document.getElementById("resetSession");
 const settingsButtonEl = document.getElementById("settingsButton");
+const soundEffectsEl = document.getElementById("soundEffects");
+const soundToggleEl = document.getElementById("soundToggle");
 const autoSpinHintEl = document.getElementById("autoSpinHint");
 const autoSpinElapsedEl = document.getElementById("autoSpinElapsed");
 const payInfoBtn = document.getElementById("payInfo");
@@ -144,6 +146,8 @@ const SESSION_VISIBILITY_BY_MODE = {
 
 const INITIAL_CREDITS_USD = 100.0;
 let balance = INITIAL_CREDITS_USD;
+let displayedBalanceUSD = null;
+let displayedTotalBetUSD = null;
 let isSpinning = false;
 let stopReelAnimation = null;
 let overlayPageIndex = 0;
@@ -168,6 +172,24 @@ const SETTINGS_PIN_STORAGE_KEY = "bigMoneyDeluxe.settingsPins.v2";
 const LEGACY_SETTINGS_PIN_STORAGE_KEY = "bigMoneyDeluxe.settingsPins.v1";
 const IS_CABINET_SCREEN = window.slotExperience?.isCabinetScreen?.() === true;
 const ACTIVE_SETTINGS_PIN_STORAGE_KEY = `${SETTINGS_PIN_STORAGE_KEY}${IS_CABINET_SCREEN ? ".cabinet" : ""}`;
+const SOUND_EFFECTS_STORAGE_KEY = `bigMoneyDeluxe.soundEffects.v1${IS_CABINET_SCREEN ? ".cabinet" : ""}`;
+const GAME_SOUND_SOURCES = {
+    click: "../../assets/Audio/UI/click_001.ogg",
+    hover: "../../assets/Audio/UI/tick_001.ogg",
+    select: "../../assets/Audio/UI/select_001.ogg",
+    open: "../../assets/Audio/UI/open_001.ogg",
+    close: "../../assets/Audio/UI/close_001.ogg",
+    confirmation: "../../assets/Audio/UI/confirmation_001.ogg",
+    notification: "../../assets/Audio/UI/bong_001.ogg",
+    reels: "../../assets/Audio/Casino/slot-reels.mp3",
+    ambience: "../../assets/Audio/Ambience/casino-floor.mp3",
+    smallWin: "../../assets/Audio/Winning/win-small.ogg",
+    bigWin: "../../assets/Audio/Winning/win-fantasia.mp3",
+    jackpot: "../../assets/Audio/Winning/jackpot-arp.mp3",
+    payout: "../../assets/Audio/Winning/coin-payout.mp3",
+    loss: "../../assets/Audio/Losing/error_001.ogg",
+};
+const gameSoundPlayers = new Map();
 
 
 let sessionWinningsUSD = 0;
@@ -181,6 +203,127 @@ let freeSpinWagerConfig = null;
 let freeSpinWinTotalUSD = 0;
 let featureStatusEl = document.getElementById("featureStatus");
 let bonusOverlayEl = null;
+
+function playGameSound(name, { loop = false, volume = 1 } = {}) {
+    if (!soundEffectsEl?.checked) return;
+    const source = GAME_SOUND_SOURCES[name];
+    if (!source) throw new Error(`Unknown Big Money Deluxe sound: ${name}`);
+
+    let player = gameSoundPlayers.get(name);
+    if (!player) {
+        player = new Audio(source);
+        player.preload = "none";
+        gameSoundPlayers.set(name, player);
+    }
+
+    if (!player.paused) return;
+    player.loop = loop;
+    player.volume = Math.min(1, Math.max(0, volume));
+    player.currentTime = 0;
+    try {
+        const playback = player.play();
+        if (playback && typeof playback.catch === "function") {
+            playback.catch((error) => {
+                if (error?.name !== "NotAllowedError" && error?.name !== "AbortError") {
+                    console.warn(`Unable to play Big Money Deluxe sound "${name}".`, error);
+                }
+            });
+        }
+    } catch (error) {
+        console.warn(`Unable to play Big Money Deluxe sound "${name}".`, error);
+    }
+}
+
+function stopGameSound(name) {
+    const player = gameSoundPlayers.get(name);
+    if (!player) return;
+    player.pause();
+    player.currentTime = 0;
+}
+
+function stopAllGameSounds() {
+    for (const name of gameSoundPlayers.keys()) stopGameSound(name);
+}
+
+function stopSpinOutcomeSounds() {
+    ["smallWin", "bigWin", "jackpot", "payout", "loss", "notification"].forEach(stopGameSound);
+}
+
+function updateSoundToggle() {
+    if (!soundToggleEl || !soundEffectsEl) return;
+    const enabled = soundEffectsEl.checked;
+    const label = enabled ? "Mute sound effects" : "Enable sound effects";
+    soundToggleEl.setAttribute("aria-pressed", String(enabled));
+    soundToggleEl.setAttribute("aria-label", label);
+    soundToggleEl.title = label;
+}
+
+function startCasinoAmbience() {
+    if (!soundEffectsEl?.checked) return;
+    playGameSound("ambience", { loop: true, volume: 0.1 });
+}
+
+function setupGameAudioPreferences() {
+    if (!soundEffectsEl) return;
+    try {
+        const savedPreference = localStorage.getItem(SOUND_EFFECTS_STORAGE_KEY);
+        if (savedPreference === "true" || savedPreference === "false") {
+            soundEffectsEl.checked = savedPreference === "true";
+        }
+    } catch (error) {
+        console.warn("Unable to load Big Money Deluxe sound preference.", error);
+    }
+
+    soundEffectsEl.addEventListener("change", () => {
+        updateSoundToggle();
+        try {
+            localStorage.setItem(SOUND_EFFECTS_STORAGE_KEY, String(soundEffectsEl.checked));
+        } catch (error) {
+            console.warn("Unable to save Big Money Deluxe sound preference.", error);
+        }
+        if (soundEffectsEl.checked) {
+            startCasinoAmbience();
+            playGameSound("confirmation", { volume: 0.35 });
+        } else {
+            stopAllGameSounds();
+        }
+    });
+
+    updateSoundToggle();
+    soundToggleEl?.addEventListener("click", () => {
+        soundEffectsEl.checked = !soundEffectsEl.checked;
+        soundEffectsEl.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    startCasinoAmbience();
+}
+
+setupGameAudioPreferences();
+
+document.addEventListener("pointerdown", (event) => {
+    if (event.target instanceof Element && event.target.closest("#soundToggle")) return;
+    startCasinoAmbience();
+}, true);
+document.addEventListener("keydown", (event) => {
+    if (event.target instanceof Element && event.target.closest("#soundToggle")) return;
+    startCasinoAmbience();
+}, true);
+
+const SOUND_MANAGED_BUTTONS = "#spin, #settingsButton, #soundToggle, #payInfo, #previewOverlayClose, #lastChanceClose, #lastChanceCancel, #lastChanceConfirm, .settings-close, .overlay-close";
+document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest("button");
+    if (!button || button.disabled || button.matches(SOUND_MANAGED_BUTTONS)) return;
+    playGameSound("click", { volume: 0.3 });
+});
+document.addEventListener("pointerover", (event) => {
+    if (event.pointerType !== "mouse" || !(event.target instanceof Element)) return;
+    const control = event.target.closest("button, select");
+    if (!control || control.disabled || (event.relatedTarget instanceof Node && control.contains(event.relatedTarget))) return;
+    playGameSound("hover", { volume: 0.12 });
+});
+document.addEventListener("change", (event) => {
+    if (event.target instanceof HTMLSelectElement) playGameSound("select", { volume: 0.28 });
+});
 
 document.addEventListener("gesturestart", (e) => e.preventDefault());
 document.addEventListener("gesturechange", (e) => e.preventDefault());
@@ -427,9 +570,19 @@ function getHighestBetOptionValue() {
 
 function updateTotals() {
     const totalBet = getActiveTotalBetUSD();
-    totalBetEl.textContent = fmtUSD(totalBet);
+    if (displayedTotalBetUSD === null) {
+        totalBetEl.textContent = fmtUSD(totalBet);
+    } else if (displayedTotalBetUSD !== totalBet) {
+        window.bigMoneyMotion?.countValue(totalBetEl, displayedTotalBetUSD, totalBet, fmtUSD, 320);
+    }
+    displayedTotalBetUSD = totalBet;
     updateJackpotDisplay();
-    balanceEl.textContent = fmtUSD(balance);
+    if (displayedBalanceUSD === null) {
+        balanceEl.textContent = fmtUSD(balance);
+    } else if (displayedBalanceUSD !== balance) {
+        window.bigMoneyMotion?.countValue(balanceEl, displayedBalanceUSD, balance, fmtUSD, 520);
+    }
+    displayedBalanceUSD = balance;
     window.slotExperience?.setBalance(balance);
     const canSpinNow = freeSpinsRemaining > 0 || balance >= totalBet;
     const canUseLastChance = balance < totalBet && (balance > 0 || window.slotExperience?.isLuckyWheelEnabled());
@@ -446,11 +599,58 @@ function updateTotals() {
 }
 
 function clearMessage() {
+    if (messageEl) {
+        delete messageEl.dataset.outcome;
+        delete messageEl.dataset.outcomeLabel;
+    }
     window.slotExperience?.renderResultMessage(messageEl, " ");
 }
 
 function setMessage(msg) {
+    if (messageEl) {
+        delete messageEl.dataset.outcome;
+        delete messageEl.dataset.outcomeLabel;
+    }
     window.slotExperience?.renderResultMessage(messageEl, msg);
+    if (!messageEl) return;
+
+    const winMatch = /^WIN\s+(.+?)\s+—\s+(.+)$/.exec(msg);
+    if (winMatch) {
+        if (!messageEl.classList.contains("has-win-breakdown")) {
+            const amount = document.createElement("strong");
+            amount.className = "win-result-primary";
+            amount.textContent = winMatch[1];
+            const details = document.createElement("span");
+            details.className = "win-result-details";
+            winMatch[2].split(" • ").forEach((text, index) => {
+                if (index) details.append(" • ");
+                const part = document.createElement("span");
+                part.className = /(FREE SPINS|BONUS|JACKPOT|WHEEL)/i.test(text)
+                    ? "win-result-feature"
+                    : "win-result-explanation";
+                part.textContent = text;
+                details.append(part);
+            });
+            messageEl.classList.add("has-win-breakdown");
+            messageEl.replaceChildren(amount, details);
+            messageEl.setAttribute("aria-label", msg.trim());
+        }
+        const amount = messageEl.querySelector(".win-result-primary");
+        if (amount) amount.textContent = winMatch[1];
+        return;
+    }
+
+    const lossMatch = /^No win\s+—\s+(.+)$/i.exec(msg);
+    if (lossMatch) {
+        messageEl.textContent = lossMatch[1];
+        messageEl.setAttribute("aria-label", msg.trim());
+        return;
+    }
+
+    if (/^Free spin\s+—\s+no win\.?$/i.test(msg)) {
+        messageEl.textContent = "No win this spin.";
+        messageEl.setAttribute("aria-label", msg.trim());
+    }
 }
 
 function updateFeatureStatus() {
@@ -717,13 +917,18 @@ function createCell(content = "", isWinning = false) {
     return cell;
 }
 
-function renderGrid(grid, winningPositions = new Set()) {
+function renderGrid(grid, winningPositions = new Set(), { reveal = false } = {}) {
     reelsEl.innerHTML = "";
     for (let row = 0; row < ROWS; row++) {
         for (let col = 0; col < COLS; col++) {
             const key = `${row},${col}`;
             const isWin = winningPositions.has(key);
-            reelsEl.appendChild(createCell(grid[row][col], isWin));
+            const cell = createCell(grid[row][col], isWin);
+            if (reveal && grid[row][col]) {
+                cell.classList.add("is-revealing");
+                cell.style.setProperty("--reveal-delay", `${col * 42 + row * 12}ms`);
+            }
+            reelsEl.appendChild(cell);
         }
     }
 }
@@ -770,7 +975,7 @@ function renderWinningPayouts(lineWins, jackpotWins = [], bonusResult = null) {
             payoutsByPosition.set(`${row},${col}`, 0);
         }
     }
-    renderGrid(payoutGrid, new Set(payoutsByPosition.keys()));
+    renderGrid(payoutGrid, new Set(payoutsByPosition.keys()), { reveal: true });
 }
 
 function resolveJackpotWins() {
@@ -793,6 +998,51 @@ function updateJackpotDisplay() {
         if (!valueEl) continue;
         valueEl.textContent = fmtUSD(getScaledJackpotAmount(tier));
     }
+}
+
+function animateSpinOutcome(totalWinUSD, totalBetUSD, jackpotWins, { freeSpinsTriggered = false, isFreeSpin = false, bonusCompleted = false } = {}) {
+    if (!messageEl) return;
+    const winningTiers = new Set(jackpotWins.map((jackpot) => jackpot.name));
+    for (const tier of JACKPOT_TIERS) {
+        const pill = document.getElementById(tier.elementId)?.closest(".jackpot-pill");
+        if (!pill) continue;
+        pill.classList.remove("is-jackpot-hit");
+        if (winningTiers.has(tier.name)) {
+            window.requestAnimationFrame(() => pill.classList.add("is-jackpot-hit"));
+        }
+    }
+
+    if (totalWinUSD <= 0) {
+        const featureLabel = freeSpinsTriggered
+            ? "FEATURE AWARDED"
+            : bonusCompleted
+                ? "BONUS COMPLETE"
+                : isFreeSpin
+                    ? "FREE SPIN"
+                    : "";
+        messageEl.dataset.outcome = featureLabel ? "feature" : "loss";
+        messageEl.dataset.outcomeLabel = featureLabel || "NO WIN";
+        window.bigMoneyMotion?.celebrate(reelsEl, "loss");
+        return;
+    }
+
+    const multiplier = totalBetUSD > 0 ? totalWinUSD / totalBetUSD : 0;
+    const level = jackpotWins.length > 0
+        ? "jackpot"
+        : multiplier >= 10
+            ? "big"
+            : multiplier >= 3
+                ? "medium"
+                : "small";
+    messageEl.dataset.outcome = level;
+    messageEl.dataset.outcomeLabel = level === "jackpot"
+        ? "JACKPOT!"
+        : level === "big"
+            ? "BIG WIN"
+            : level === "medium"
+            ? "NICE WIN"
+            : "WIN";
+    window.bigMoneyMotion?.celebrate(reelsEl, level);
 }
 
 function spinOnce() {
@@ -961,6 +1211,9 @@ function stepOverlayPage(delta) {
 function togglePreviewOverlay(force) {
     if (!previewOverlayEl) return;
     const wantOpen = (typeof force === "boolean") ? force : previewOverlayEl.hidden;
+    if (previewOverlayEl.hidden !== !wantOpen) {
+        playGameSound(wantOpen ? "open" : "close", { volume: 0.35 });
+    }
     previewOverlayEl.hidden = !wantOpen;
     payInfoBtn?.setAttribute("aria-expanded", String(wantOpen));
     syncOverlayOpenState();
@@ -976,8 +1229,10 @@ function syncOverlayOpenState() {
 }
 
 function closeLastChanceOverlay({ restoreFocus = false } = {}) {
+    const wasOpen = Boolean(lastChanceOverlayEl && !lastChanceOverlayEl.hidden);
     pendingLastChanceSpinUSD = 0;
     if (lastChanceOverlayEl) lastChanceOverlayEl.hidden = true;
+    if (wasOpen) playGameSound("close", { volume: 0.35 });
     syncOverlayOpenState();
     if (restoreFocus) spinBtn?.focus();
 }
@@ -1014,6 +1269,7 @@ function openLastChanceOverlay() {
     pendingLastChanceSpinUSD = getActiveTotalBetUSD();
     updateLastChanceOverlayContent();
     lastChanceOverlayEl.hidden = false;
+    playGameSound("open", { volume: 0.35 });
     syncOverlayOpenState();
     lastChanceConfirmBtn?.focus();
     return true;
@@ -1163,6 +1419,7 @@ function getSettingsDefinitions() {
         { key: "lines", title: "Lines", element: linesEl?.closest(".select") },
         { key: "maxBetCredits", title: "Max Bet Credits", element: maxBetUsesAvailableCreditsEl?.closest(".checkbox-setting") },
         { key: "autoSpinCount", title: "Auto-Spin Count", element: document.getElementById("autoSpinSettings") },
+        { key: "soundEffects", title: "Sound Effects", element: soundEffectsEl?.closest(".checkbox-setting") },
         { key: "revealWinnings", title: "Reveal Winnings", element: revealWinningsEl.closest(".checkbox-setting") },
         { key: "winDelay", title: "Winning Highlight Delay", element: skipWinAnimationDelayEl?.closest(".checkbox-setting") },
         { key: "sessionStats", title: "Session Stats Display", element: sessionStatDisplayEl?.closest(".select") },
@@ -1222,7 +1479,9 @@ function showSettingsPage(index) {
 
 function openSettingsOverlay() {
     if (!settingsOverlayEl) return;
+    const wasOpen = !settingsOverlayEl.hidden;
     settingsOverlayEl.hidden = false;
+    if (!wasOpen) playGameSound("open", { volume: 0.35 });
     settingsButtonEl?.setAttribute("aria-expanded", "true");
     showSettingsPage(0);
     syncOverlayOpenState();
@@ -1230,10 +1489,12 @@ function openSettingsOverlay() {
 
 function closeSettingsOverlay() {
     if (!settingsOverlayEl) return;
+    const wasOpen = !settingsOverlayEl.hidden;
     const stageSetting = settingsOverlayEl.querySelector(".settings-stage").firstElementChild;
     if (stageSetting) settingsOverlayEl.querySelector(".settings-stash").appendChild(stageSetting);
     placeSettingsOnHome();
     settingsOverlayEl.hidden = true;
+    if (wasOpen) playGameSound("close", { volume: 0.35 });
     settingsButtonEl?.setAttribute("aria-expanded", "false");
     syncOverlayOpenState();
 }
@@ -1728,6 +1989,23 @@ async function runAutoSpin() {
     if (stoppedForInsufficientCredits) openLastChanceOverlay();
 }
 
+function playSpinOutcomeSounds(totalWinUSD, totalBetUSD, jackpotWins, freeSpinsTriggered, isFreeSpin) {
+    if (totalWinUSD > 0) {
+        const cue = jackpotWins.length
+            ? "jackpot"
+            : totalWinUSD >= totalBetUSD * 10
+                ? "bigWin"
+                : "smallWin";
+        playGameSound(cue, { volume: cue === "smallWin" ? 0.58 : 0.72 });
+        playGameSound("payout", { volume: 0.3 });
+        return;
+    }
+    if (freeSpinsTriggered) {
+        playGameSound("notification", { volume: 0.48 });
+        return;
+    }
+    if (!isFreeSpin) playGameSound("loss", { volume: 0.48 });
+}
 
 async function doSpin(options = {}) {
     if (isSpinning) {
@@ -1748,6 +2026,8 @@ async function doSpin(options = {}) {
         return { completed: false, reason: "insufficient_credits", totalWinUSD: 0 };
     }
 
+    stopSpinOutcomeSounds();
+    startCasinoAmbience();
     startSpinElapsedTimer();
     isSpinning = true;
     totalBetDisplayOverrideUSD = Number.isFinite(options.totalBetOverrideUSD) ? totalBetUSD : null;
@@ -1768,12 +2048,17 @@ async function doSpin(options = {}) {
     const instantSpin = Boolean(options.instant) || revealMode;
     let stopped = false;
     if (!instantSpin) {
+        playGameSound("reels", { volume: 0.42 });
         const animation = window.slotExperience.animateReels(renderSpinningFrame);
         if (!autoSpinRunning) {
             stopReelAnimation = animation.stop;
             updateTotals();
         }
-        stopped = await animation.finished;
+        try {
+            stopped = await animation.finished;
+        } finally {
+            stopGameSound("reels");
+        }
         stopReelAnimation = null;
         updateTotals();
     }
@@ -1799,6 +2084,7 @@ async function doSpin(options = {}) {
         updateFeatureStatus();
     }
     const totalWinUSD = roundWinUSD(regularWinUSD + jackpotWinUSD + bonusWinUSD);
+    playSpinOutcomeSounds(totalWinUSD, totalBetUSD, jackpotWins, freeSpinsTriggered, isFreeSpin);
     const lossComponentUSD = isFreeSpin ? 0 : Math.max(totalBetUSD - totalWinUSD, 0);
     addSessionLosses(lossComponentUSD);
     addNetSessionLosses(lossComponentUSD);
@@ -1831,6 +2117,15 @@ async function doSpin(options = {}) {
             ].filter(Boolean).join(" • ");
             setMessage(`${featureOutcome ? `${featureOutcome}!` : (isFreeSpin ? "Free spin — no win." : "No win — try again!")}${creditHint}`);
         }
+    }
+    if (!options.silentNoWin || totalWinUSD > 0) {
+        animateSpinOutcome(totalWinUSD, totalBetUSD, jackpotWins, {
+            freeSpinsTriggered,
+            isFreeSpin,
+            bonusCompleted: bonusResult?.count === 6,
+        });
+    } else {
+        window.bigMoneyMotion?.celebrate(reelsEl, "loss");
     }
 
     if (isFreeSpin) freeSpinWinTotalUSD = roundUSD(freeSpinWinTotalUSD + totalWinUSD);
@@ -1919,7 +2214,10 @@ function bindSpinHold() {
         clearHoldTimer();
         const wasHeld = suppressSpinClick && event.detail > 0;
         suppressSpinClick = false;
-        if (!wasHeld) handleSpinAction();
+        if (!wasHeld) {
+            playGameSound("click", { volume: 0.24 });
+            handleSpinAction();
+        }
     });
 }
 
