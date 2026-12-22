@@ -53,7 +53,8 @@
     },
     "tar": "8.1.9",
     "glob": "14.0.9",
-    "minimatch": "11.0.13"
+    "minimatch": "11.0.13",
+    "plist": "5.0.1"
   },
   "mcrBuildOutputs": [
     "dist"
