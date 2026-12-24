@@ -182,7 +182,9 @@ const GAME_SOUND_SOURCES = {
     confirmation: "../../assets/Audio/UI/confirmation_001.ogg",
     notification: "../../assets/Audio/UI/bong_001.ogg",
     reels: "../../assets/Audio/Casino/slot-reels.mp3",
-    ambience: "../../assets/Audio/Ambience/casino-floor.mp3",
+    reelStop: "../../assets/Audio/Casino/chip-lay-1.ogg",
+    bonus: "../../assets/Audio/Casino/chips-stack-1.ogg",
+    bonusWheel: "../../assets/Audio/Casino/roulette-spin.mp3",
     smallWin: "../../assets/Audio/Winning/win-small.ogg",
     bigWin: "../../assets/Audio/Winning/win-fantasia.mp3",
     jackpot: "../../assets/Audio/Winning/jackpot-arp.mp3",
@@ -219,7 +221,7 @@ function playGameSound(name, { loop = false, volume = 1 } = {}) {
 
     if (!player.paused) return;
     player.loop = loop;
-    const volumeMultiplier = WIN_SOUND_NAMES.has(name) ? 1.45 : name === "ambience" ? 1 : 1.15;
+    const volumeMultiplier = WIN_SOUND_NAMES.has(name) ? 1.45 : 1.15;
     player.volume = Math.min(1, Math.max(0, volume * volumeMultiplier));
     player.currentTime = 0;
     try {
@@ -248,7 +250,7 @@ function stopAllGameSounds() {
 }
 
 function stopSpinOutcomeSounds() {
-    ["smallWin", "bigWin", "jackpot", "payout", "loss", "notification"].forEach(stopGameSound);
+    ["reels", "reelStop", "bonus", "bonusWheel", "smallWin", "bigWin", "jackpot", "payout", "loss", "notification"].forEach(stopGameSound);
 }
 
 function updateSoundToggle() {
@@ -260,9 +262,12 @@ function updateSoundToggle() {
     soundToggleEl.title = label;
 }
 
-function startCasinoAmbience() {
-    if (!soundEffectsEl?.checked) return;
-    playGameSound("ambience", { loop: true, volume: 0.07 });
+function scheduleReelStopSounds() {
+    const timers = Array.from({ length: COLS }, (_, index) => window.setTimeout(() => {
+        stopGameSound("reelStop");
+        playGameSound("reelStop", { volume: 0.22 });
+    }, 240 + index * 85));
+    return () => timers.forEach(window.clearTimeout);
 }
 
 function setupGameAudioPreferences() {
@@ -284,7 +289,6 @@ function setupGameAudioPreferences() {
             console.warn("Unable to save Big Money Deluxe sound preference.", error);
         }
         if (soundEffectsEl.checked) {
-            startCasinoAmbience();
             playGameSound("confirmation", { volume: 0.35 });
         } else {
             stopAllGameSounds();
@@ -296,19 +300,9 @@ function setupGameAudioPreferences() {
         soundEffectsEl.checked = !soundEffectsEl.checked;
         soundEffectsEl.dispatchEvent(new Event("change", { bubbles: true }));
     });
-    startCasinoAmbience();
 }
 
 setupGameAudioPreferences();
-
-document.addEventListener("pointerdown", (event) => {
-    if (event.target instanceof Element && event.target.closest("#soundToggle")) return;
-    startCasinoAmbience();
-}, true);
-document.addEventListener("keydown", (event) => {
-    if (event.target instanceof Element && event.target.closest("#soundToggle")) return;
-    startCasinoAmbience();
-}, true);
 
 const SOUND_MANAGED_BUTTONS = "#spin, #settingsButton, #soundToggle, #payInfo, #previewOverlayClose, #lastChanceClose, #lastChanceCancel, #lastChanceConfirm, .settings-close, .overlay-close";
 document.addEventListener("click", (event) => {
@@ -803,6 +797,7 @@ async function playWheelBonusGame(totalBetUSD, automatic = false) {
             button.disabled = true;
             const index = Math.floor(Math.random() * prizes.length);
             result.textContent = "Spinning…";
+            playGameSound("bonusWheel", { volume: 0.45 });
             try {
                 await window.slotExperience.spinWheel(wheel, 2160 + 360 - (index * 120 + 60));
                 const winUSD = roundWinUSD(totalBetUSD * prizes[index] * pointerCount);
@@ -812,17 +807,23 @@ async function playWheelBonusGame(totalBetUSD, automatic = false) {
                 console.error("Bonus wheel failed", error);
                 bonusOverlayEl.hidden = true;
                 resolve(0);
+            } finally {
+                stopGameSound("bonusWheel");
             }
         };
     });
 }
 
 function playBonusGame(totalBetUSD, choice = "random", automatic = revealWinningsEnabled()) {
+    const bonuses = ["wheel", "match", "diamonds"];
+    if (!bonuses.includes(choice)) {
+        choice = bonuses[Math.floor(Math.random() * bonuses.length)];
+    }
+    stopGameSound("bonus");
+    playGameSound("bonus", { volume: 0.55 });
     if (choice === "diamonds") return window.slotExperience.playDiamondCollector(totalBetUSD, { automatic });
     if (choice === "wheel") return playWheelBonusGame(totalBetUSD, automatic);
-    if (choice === "match") return playMatchAndWinBonus(totalBetUSD, automatic);
-    const bonuses = ["wheel", "match", "diamonds"];
-    return playBonusGame(totalBetUSD, bonuses[Math.floor(Math.random() * bonuses.length)], automatic);
+    return playMatchAndWinBonus(totalBetUSD, automatic);
 }
 
 async function buyInstantBonus(option = {}) {
@@ -2029,7 +2030,6 @@ async function doSpin(options = {}) {
     }
 
     stopSpinOutcomeSounds();
-    startCasinoAmbience();
     startSpinElapsedTimer();
     isSpinning = true;
     totalBetDisplayOverrideUSD = Number.isFinite(options.totalBetOverrideUSD) ? totalBetUSD : null;
@@ -2050,7 +2050,9 @@ async function doSpin(options = {}) {
     const instantSpin = Boolean(options.instant) || revealMode;
     let stopped = false;
     if (!instantSpin) {
+        stopGameSound("reels");
         playGameSound("reels", { volume: 0.42 });
+        const cancelReelStopSounds = scheduleReelStopSounds();
         const animation = window.slotExperience.animateReels(renderSpinningFrame);
         if (!autoSpinRunning) {
             stopReelAnimation = animation.stop;
@@ -2059,6 +2061,7 @@ async function doSpin(options = {}) {
         try {
             stopped = await animation.finished;
         } finally {
+            cancelReelStopSounds();
             stopGameSound("reels");
         }
         stopReelAnimation = null;
