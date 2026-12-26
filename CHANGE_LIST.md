@@ -7,6 +7,10 @@
 - Redesigned the game-library and category cards for Big Money Deluxe, Mine Vault, Muha Bingo, Neon Slots, Pretty Penny, Sorry!, Treasure Pots, and Yahtzee with artwork representing each game.
 - Removed Mine Vault’s New label and diagonal background lines from its library and category cards.
 
+### Development
+
+- Fixed development port conflicts by reserving port 5207 consistently across launch commands, local URLs, fallback startup, and strict preview configuration where supported.
+
 ### Release history
 
 - Assigned home-screen changes to the independent Home v1.1.0 release while keeping individual game versions in Game version history.

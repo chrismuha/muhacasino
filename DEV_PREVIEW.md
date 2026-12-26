@@ -14,3 +14,7 @@ Open the project's existing web-preview command, then select a device.
 Keep `dev-preview-hardware.js` and `dev-preview-layout.js` copies identical to the portable modules maintained in Dev Tools. Game previews with their own cabinet shell use the same hardware and scale helpers.
 
 To verify, select a notched phone, scroll the app, rotate twice, switch between devices sharing the same dimensions, try a device without cutouts and a Custom size, and return to Current device. Check that the hardware remains anchored, safe areas update, the selected profile survives rotation, and the shell keeps a consistent scale. App content may intentionally scroll within the selected viewport.
+
+## Dedicated development port
+
+This project reserves port `5207` for local development and production-build preview. Renderer, desktop, and fallback launch commands use the same assignment where supported. Startup fails when that port is occupied instead of opening another project. Run `node --test scripts/dev-port.test.mjs` to verify the launch configuration.
