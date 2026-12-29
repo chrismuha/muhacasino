@@ -1,3 +1,11 @@
+## Release-note accuracy and consolidation
+
+- Review the actual source and release history since the preceding released version before describing a feature as new. A feature already present in an earlier release must be described as improved or fixed, with the specific completed behavior, rather than added again.
+- Describe each feature's net completed behavior for the pending release. Combine its initial implementation and refinements made before that release into one coherent entry or a small set of distinct outcomes. Do not narrate an added-then-fixed development sequence as separate release accomplishments.
+- Include only implemented and verified changes. Keep unresolved findings and planned work out of completed release notes; maintain them in the appropriate issue or Help content instead.
+- Reconcile current in-program notes, changelogs, and matching GitHub release notes against the same completed change set. Preserve distinct changes and historical release content, versions, and dates. Remove duplicate current entries only after verifying that the preceding release already included the claimed behavior.
+- Apply each destination's existing presentation rules: meaningful alphabetical categories and bullets in the program, and a single alphabetical bullet list on GitHub. Preparing accurate notes does not authorize a version change, build, push, or release publication.
+
 ## Monitor only on request
 
 Only monitor jobs, downloads, installs, devices, or other ongoing work when the user explicitly asks for monitoring or asks you to wait for a specific outcome. This applies to every task, workspace, and tool. A request to start background work authorizes starting it and confirming that it started. Leave periodic checks, status updates, and monitoring schedules for an explicit request. For a one-time status question, check once and report the result. Background work can continue independently.
