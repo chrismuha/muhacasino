@@ -36,19 +36,19 @@ const games = {
   },
   bingo: {
     title: "Muha Bingo",
-    version: "v1.2.1",
+    version: "v1.2.2",
     path: "games/bingo/index.html",
     categories: ["hall", "feature"],
   },
   sorry: {
     title: "Sorry!",
-    version: "v1.1.0",
+    version: "v1.1.1",
     path: "games/sorry/index.html",
     categories: ["table"],
   },
   yahtzee: {
     title: "Yahtzee",
-    version: "v1.1.0",
+    version: "v1.1.1",
     path: "games/yahtzee/index.html",
     categories: ["table"],
   },

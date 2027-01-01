@@ -1,6 +1,29 @@
 # Change List
 
+## Muha Bingo v1.2.2 — TBD
+
+### Accessibility
+
+- Standardized keyboard focus with a white inset indicator, dark contrast backing, visible custom-control frames, and operating-system high-contrast colors.
+
+## Sorry! v1.1.1 — TBD
+
+### Accessibility
+
+- Standardized keyboard focus with a white inset indicator, dark contrast backing, visible custom-control frames, and operating-system high-contrast colors.
+
+## Yahtzee v1.1.1 — TBD
+
+### Accessibility
+
+- Standardized keyboard focus with a white inset indicator, dark contrast backing, visible custom-control frames, and operating-system high-contrast colors.
+
 ## Muha Casino Home v1.1.0 — TBD
+
+### Accessibility
+
+- Standardized keyboard focus with a white inset indicator, dark contrast backing, visible custom-control frames, and operating-system high-contrast colors.
+
 
 ### Artwork and layout
 
@@ -51,6 +74,10 @@
 - Linked the home version in the library footer to the home release notes.
 
 ## Current game versions — TBD
+
+### Accessibility
+
+- Standardized keyboard focus with a white inset indicator, dark contrast backing, visible custom-control frames, and operating-system high-contrast colors.
 
 ### Gameplay
 
