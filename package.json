@@ -35,13 +35,13 @@
   },
   "devDependencies": {
     "playwright": "^1.66.1",
-    "vite": "^8.3.6"
+    "vite": "^8.4.6"
   },
   "dependencies": {
-    "@capacitor/android": "^8.7.1",
-    "@capacitor/cli": "^8.7.1",
-    "@capacitor/core": "^8.7.1",
-    "@capacitor/ios": "^8.7.1"
+    "@capacitor/android": "^8.7.2",
+    "@capacitor/cli": "^8.7.2",
+    "@capacitor/core": "^8.7.2",
+    "@capacitor/ios": "^8.7.2"
   },
   "overrides": {
     "source-map-js": "1.2.2",
