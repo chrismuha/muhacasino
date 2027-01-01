@@ -1,3 +1,7 @@
+## No pull request creation
+
+- Never create or open a pull request for repository work. A push request authorizes validated work to be pushed directly to `main`; it does not authorize creating a pull request. Keep existing tests, security checks, Code Quality, and branch protections. If direct pushing is blocked, report the blocker without opening a pull request or bypassing protections. Existing pull requests may be inspected or resolved only within the user's authorized task.
+
 ## README content and editing authorization
 
 - Never create, modify, rewrite, reformat, rename, or remove README files unless the user explicitly requests that README change for the current work. Requests for features, fixes, documentation, release notes, builds, version changes, commits, or pushes do not by themselves authorize README edits.
